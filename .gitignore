@@ -1,0 +1,21 @@
+# Benchmark & test outputs
+results/
+*.pdf
+*.json.gz
+*.trace.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Environment & editors
+.direnv/
+.env
+.env.local
+.vscode/*
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

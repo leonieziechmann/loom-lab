@@ -1,0 +1,12 @@
+# Text files use LF in the repository and in every working tree, including
+# checkouts made with Git for Windows (core.autocrlf=true would write CRLF,
+# which WSL git then reports as modified).
+* text=auto eol=lf
+
+# Binary formats, so they are never treated as text.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.otf binary
+*.ttf binary
