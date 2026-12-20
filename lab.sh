@@ -44,7 +44,7 @@ case "$cmd" in
     echo "Experiments:"
     find experiments -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort | sed 's/^/  - /' || true
     echo "--- Latest LAB_LOG entries ---"
-    grep -E '^### ' LAB_LOG.md | head -n 5 || true
+    grep -E '^### [0-9]{4}-' LAB_LOG.md | head -n 5 || true
     echo "--- Git status ---"
     git status --short 2>/dev/null || echo "(not a git repo yet)"
     ;;
