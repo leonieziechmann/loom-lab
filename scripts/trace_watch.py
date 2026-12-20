@@ -126,11 +126,12 @@ def run_watch_session(
         raise SystemExit(f"Engine '{engine}' not found. Available: {', '.join(available)}")
 
     slug = f"{engine}_{test}"
-    session_dir = out_dir / slug
-    shutil.rmtree(session_dir, ignore_errors=True)
-    session_dir.mkdir(parents=True)
+    use_shm = Path("/dev/shm").is_dir()
+    stage_dir = (Path("/dev/shm") / f"loom_lab_watch_{os.getpid()}" / slug) if use_shm else (out_dir / slug)
+    shutil.rmtree(stage_dir, ignore_errors=True)
+    stage_dir.mkdir(parents=True)
 
-    root, entry, side = inc.make_copy(out_dir, slug, engine, test)
+    root, entry, side = inc.make_copy(stage_dir, slug, engine, test)
     edits = default_edits(test)
     side.write_text(inc.sidecar(**edits[0][1]), encoding="utf-8")
 
@@ -146,13 +147,13 @@ def run_watch_session(
         "--creation-timestamp",
         inc.TIMESTAMP,
         "--timings",
-        str(session_dir / "t-{n}.json"),
+        str(stage_dir / "t-{n}.json"),
     ]
     for k, v in inputs.items():
         cmd += ["--input", f"{k}={v}"]
-    cmd += [str(entry), str(session_dir / "out.pdf")]
+    cmd += [str(entry), str(stage_dir / "out.pdf")]
 
-    log_path = session_dir / "watch.log"
+    log_path = stage_dir / "watch.log"
     rows = []
     hwm_start = None
     hwm_end = None
@@ -166,6 +167,8 @@ def run_watch_session(
                     if proc.poll() is not None:
                         raise RuntimeError(f"typst watch exited early:\n{log_path.read_text(encoding='utf-8')}")
                     text = log_path.read_text(encoding="utf-8", errors="replace")
+                    if re.search(r"^error:", text, re.M):
+                        raise RuntimeError(f"typst compile error:\n{text[-3000:]}")
                     matches = WATCH_RX.findall(text)
                     if len(matches) >= n:
                         val, unit = matches[n - 1]
@@ -173,16 +176,29 @@ def run_watch_session(
                     time.sleep(0.05)
                 raise TimeoutError(f"Timed out waiting for compile #{n} in {log_path}")
 
+            def wait_trace(trace_file: Path) -> None:
+                # Typst writes t-{n}.json (0-indexed) AFTER printing "compiled successfully".
+                t0 = time.time()
+                last_size = -1
+                while time.time() - t0 < timeout_s:
+                    size = trace_file.stat().st_size if trace_file.exists() else -1
+                    if size > 2 and size == last_size:
+                        with open(trace_file, "rb") as tf:
+                            tf.seek(-2, os.SEEK_END)
+                            tail = tf.read(2)
+                        if b"]" in tail:
+                            time.sleep(0.15)
+                            return
+                    last_size = size
+                    time.sleep(0.1)
+                raise TimeoutError(f"Timed out waiting for trace flush: {trace_file}")
+
             for idx, (label, state) in enumerate(edits, start=1):
                 if idx > 1:
                     side.write_text(inc.sidecar(**state), encoding="utf-8")
                 reported_ms = wait_for(idx)
-                trace_file = session_dir / f"t-{idx}.json"
-                # Wait briefly for trace file flush
-                for _ in range(40):
-                    if trace_file.exists() and trace_file.stat().st_size > 2:
-                        break
-                    time.sleep(0.02)
+                trace_file = stage_dir / f"t-{idx - 1}.json"
+                wait_trace(trace_file)
                 if idx == 1:
                     hwm_start = read_hwm_mib(proc.pid)
                 hwm_end = read_hwm_mib(proc.pid)
@@ -197,7 +213,12 @@ def run_watch_session(
                 proc.wait(timeout=5)
             except subprocess.TimeoutExpired:
                 proc.kill()
-            shutil.rmtree(root, ignore_errors=True)
+            shutil.rmtree(stage_dir, ignore_errors=True)
+            if use_shm:
+                try:
+                    stage_dir.parent.rmdir()
+                except OSError:
+                    pass
 
     return {
         "engine": engine,
