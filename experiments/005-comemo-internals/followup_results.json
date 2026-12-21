@@ -1,0 +1,44 @@
+{
+  "route_timings_3b": {
+    "only_depth_2": {
+      "median_ms": 157.61,
+      "heavy_loop_execs": 1
+    },
+    "only_depth_55": {
+      "median_ms": 489.23,
+      "heavy_loop_execs": 1
+    },
+    "only_depth_65": {
+      "median_ms": 559.38,
+      "heavy_loop_execs": 1
+    },
+    "shared_2_then_55": {
+      "median_ms": 160.75,
+      "heavy_loop_execs": 1
+    },
+    "shared_55_then_2": {
+      "median_ms": 489.5,
+      "heavy_loop_execs": 1
+    },
+    "distinct_2_then_55": {
+      "median_ms": 162.34,
+      "heavy_loop_execs": 1
+    },
+    "distinct_55_then_2": {
+      "median_ms": 491.95,
+      "heavy_loop_execs": 1
+    }
+  },
+  "context_styles_5b": {
+    "inline_in_context": {
+      "init_ms": 91.86,
+      "edit_non_style_med_ms": 6.79,
+      "edit_unrelated_style_med_ms": 87.66
+    },
+    "helper_firewall_in_context": {
+      "init_ms": 93.43,
+      "edit_non_style_med_ms": 5.86,
+      "edit_unrelated_style_med_ms": 6.25
+    }
+  }
+}

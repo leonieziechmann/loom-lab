@@ -1,0 +1,90 @@
+{
+  "rust_hash_impls": {
+    "Func_Hash": [
+      "139: #[derive(Clone, Hash)]\n140: pub struct Func {\n141:     /// The internal representation.\n142:     inner: FuncInner,\n143:     /// The span with which errors are reported when this function is called.\n144:     span: Span,\n145: }\n146: \n147: /// The different kinds of function representations.\n148: #[derive(Clone, PartialEq, Hash)]\n149: enum FuncInner {\n150:     /// A native Rust function.\n151:     Native(Static<NativeFuncData>),\n152:     /// A function for an element."
+    ],
+    "Args_Hash": [
+      "54: #[derive(Clone, Hash)]\n55: pub struct Args {\n56:     /// The callsite span for the function. This is not the span of the argument\n57:     /// list itself, but of the whole function call.\n58:     pub span: Span,\n59:     /// The positional and named arguments.\n60:     pub items: EcoVec<Arg>,\n61: }\n62: \n63: impl Args {\n64:     /// Create positional arguments from a span and values.\n65:     pub fn new<T: IntoValue>(span: Span, values: impl IntoIterator<Item = T>) -> Self {\n66:         let items = values\n67:             .into_iter()",
+      "513: #[derive(Clone, Hash)]\n514: pub struct Arg {\n515:     /// The span of the whole argument.\n516:     pub span: Span,\n517:     /// The name of the argument (`None` for positional arguments).\n518:     pub name: Option<Str>,\n519:     /// The value of the argument.\n520:     pub value: Spanned<Value>,\n521: }\n522: \n523: impl Debug for Arg {\n524:     fn fmt(&self, f: &mut Formatter) -> fmt::Result {\n525:         if let Some(name) = &self.name {\n526:             name.fmt(f)?;"
+    ],
+    "Arg_Hash": [
+      "54: #[derive(Clone, Hash)]\n55: pub struct Args {\n56:     /// The callsite span for the function. This is not the span of the argument\n57:     /// list itself, but of the whole function call.\n58:     pub span: Span,\n59:     /// The positional and named arguments.\n60:     pub items: EcoVec<Arg>,\n61: }\n62: \n63: impl Args {\n64:     /// Create positional arguments from a span and values.\n65:     pub fn new<T: IntoValue>(span: Span, values: impl IntoIterator<Item = T>) -> Self {\n66:         let items = values\n67:             .into_iter()",
+      "513: #[derive(Clone, Hash)]\n514: pub struct Arg {\n515:     /// The span of the whole argument.\n516:     pub span: Span,\n517:     /// The name of the argument (`None` for positional arguments).\n518:     pub name: Option<Str>,\n519:     /// The value of the argument.\n520:     pub value: Spanned<Value>,\n521: }\n522: \n523: impl Debug for Arg {\n524:     fn fmt(&self, f: &mut Formatter) -> fmt::Result {\n525:         if let Some(name) = &self.name {\n526:             name.fmt(f)?;"
+    ],
+    "Source_Hash": [
+      "23: #[derive(Clone, Hash)]\n24: pub struct Source(Arc<LazyHash<SourceInner>>);\n25: \n26: /// The internal representation of a [`Source`].\n27: #[derive(Clone, Hash)]\n28: struct SourceInner {\n29:     id: FileId,\n30:     root: SyntaxNode,\n31:     lines: Lines<String>,\n32: }\n33: \n34: impl Source {\n35:     /// Create a new source file.\n36:     pub fn new(id: FileId, text: String) -> Self {"
+    ]
+  },
+  "value_hash_matrix": {
+    "pass_2000_hits": {
+      "baseline_int": 20.5,
+      "raw_dict": 73.19,
+      "raw_array": 136.52,
+      "metadata_dict": 21.02,
+      "closure_dict": 21.23,
+      "func_with_dict": 74.02,
+      "bytes_dict": 20.17,
+      "raw_module_400": 49.63,
+      "metadata_mod_400": 20.3
+    },
+    "call_2000_misses": {
+      "call_raw_dict": 75.73,
+      "call_func_with_dict": 119.16,
+      "call_closure_cap": 24.53,
+      "call_metadata_dict": 27.76,
+      "call_bytes_dict": 25.82
+    }
+  },
+  "span_sharing": {
+    "1_call_baseline": 100.14,
+    "4_calls_same_loop_span": 95.57,
+    "4_calls_distinct_lines_direct": 343.5,
+    "4_calls_distinct_lines_via_wrapper": 102.83,
+    "2_distinct_anon_closures_same_body": 191.86
+  },
+  "route_depth": {
+    "depth_2_once": 113.48,
+    "depth_2_then_30_then_60": 113.98,
+    "rec_d6_at_depth_2_then_depth_55": 156.4,
+    "rec_d6_at_depth_55_then_depth_2": 483.76
+  },
+  "world_file_split": {
+    "split_file": {
+      "init_ms": 101.99,
+      "edit_samples_ms": [
+        1.58,
+        2.23,
+        1.13,
+        1.35
+      ],
+      "edit_median_ms": 1.47
+    },
+    "monolith_same_file": {
+      "init_ms": 95.72,
+      "edit_samples_ms": [
+        93.6,
+        92.89,
+        91.34,
+        92.92
+      ],
+      "edit_median_ms": 92.91
+    }
+  },
+  "context_coarse_styles": {
+    "init_ms": 90.74,
+    "edit_non_style_ms": [
+      5.9,
+      6.39,
+      5.49,
+      6.17
+    ],
+    "edit_non_style_median_ms": 6.04,
+    "edit_unrelated_style_ms": [
+      6.01,
+      12.2,
+      6.04,
+      5.72
+    ],
+    "edit_unrelated_style_median_ms": 6.03
+  }
+}

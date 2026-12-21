@@ -1,0 +1,866 @@
+{
+  "eviction_cliff": {
+    "gaps": {
+      "8": {
+        "refresh_ms": 0.528,
+        "return_ms": 0.82,
+        "inter_median_ms": 75.53,
+        "verdict": "HIT"
+      },
+      "9": {
+        "refresh_ms": 0.819,
+        "return_ms": 0.963,
+        "inter_median_ms": 76.01,
+        "verdict": "HIT"
+      },
+      "10": {
+        "refresh_ms": 1.24,
+        "return_ms": 75.25,
+        "inter_median_ms": 75.25,
+        "verdict": "MISS"
+      },
+      "11": {
+        "refresh_ms": 0.961,
+        "return_ms": 80.57,
+        "inter_median_ms": 75.18,
+        "verdict": "MISS"
+      }
+    },
+    "trace": [],
+    "init_miss_ms": 80.54,
+    "immediate_hit_ms": 1.16
+  },
+  "pure_ram_plateau": {
+    "edits": 22,
+    "points": [
+      {
+        "edit": 0,
+        "ms": 54.46,
+        "VmRSS": 40.0,
+        "VmHWM": 40.0,
+        "VmData": 23.39,
+        "VmSize": 209.5
+      },
+      {
+        "edit": 1,
+        "ms": 55.53,
+        "VmRSS": 54.14,
+        "VmHWM": 54.14,
+        "VmData": 42.32,
+        "VmSize": 228.4
+      },
+      {
+        "edit": 2,
+        "ms": 70.4,
+        "VmRSS": 73.29,
+        "VmHWM": 74.19,
+        "VmData": 55.44,
+        "VmSize": 241.52
+      },
+      {
+        "edit": 3,
+        "ms": 55.51,
+        "VmRSS": 80.7,
+        "VmHWM": 80.7,
+        "VmData": 77.44,
+        "VmSize": 263.52
+      },
+      {
+        "edit": 4,
+        "ms": 58.13,
+        "VmRSS": 89.4,
+        "VmHWM": 89.4,
+        "VmData": 80.11,
+        "VmSize": 266.19
+      },
+      {
+        "edit": 5,
+        "ms": 87.2,
+        "VmRSS": 117.64,
+        "VmHWM": 119.79,
+        "VmData": 102.33,
+        "VmSize": 288.41
+      },
+      {
+        "edit": 6,
+        "ms": 55.44,
+        "VmRSS": 124.05,
+        "VmHWM": 124.05,
+        "VmData": 144.33,
+        "VmSize": 330.41
+      },
+      {
+        "edit": 7,
+        "ms": 61.34,
+        "VmRSS": 132.84,
+        "VmHWM": 132.84,
+        "VmData": 147.09,
+        "VmSize": 333.17
+      },
+      {
+        "edit": 8,
+        "ms": 60.79,
+        "VmRSS": 141.72,
+        "VmHWM": 141.72,
+        "VmData": 149.96,
+        "VmSize": 336.04
+      },
+      {
+        "edit": 9,
+        "ms": 60.89,
+        "VmRSS": 150.62,
+        "VmHWM": 150.62,
+        "VmData": 152.84,
+        "VmSize": 338.91
+      },
+      {
+        "edit": 10,
+        "ms": 60.23,
+        "VmRSS": 159.55,
+        "VmHWM": 159.55,
+        "VmData": 155.73,
+        "VmSize": 341.79
+      },
+      {
+        "edit": 11,
+        "ms": 119.21,
+        "VmRSS": 208.52,
+        "VmHWM": 212.7,
+        "VmData": 198.23,
+        "VmSize": 384.29
+      },
+      {
+        "edit": 12,
+        "ms": 49.82,
+        "VmRSS": 208.9,
+        "VmHWM": 212.7,
+        "VmData": 198.23,
+        "VmSize": 384.29
+      },
+      {
+        "edit": 13,
+        "ms": 50.58,
+        "VmRSS": 209.27,
+        "VmHWM": 212.7,
+        "VmData": 198.23,
+        "VmSize": 384.29
+      },
+      {
+        "edit": 14,
+        "ms": 49.8,
+        "VmRSS": 209.27,
+        "VmHWM": 212.7,
+        "VmData": 198.23,
+        "VmSize": 384.29
+      },
+      {
+        "edit": 15,
+        "ms": 67.75,
+        "VmRSS": 209.42,
+        "VmHWM": 212.7,
+        "VmData": 198.23,
+        "VmSize": 384.29
+      },
+      {
+        "edit": 16,
+        "ms": 53.03,
+        "VmRSS": 209.66,
+        "VmHWM": 212.7,
+        "VmData": 198.23,
+        "VmSize": 384.29
+      },
+      {
+        "edit": 17,
+        "ms": 50.66,
+        "VmRSS": 210.04,
+        "VmHWM": 212.7,
+        "VmData": 198.23,
+        "VmSize": 384.29
+      },
+      {
+        "edit": 18,
+        "ms": 50.47,
+        "VmRSS": 210.43,
+        "VmHWM": 212.7,
+        "VmData": 198.23,
+        "VmSize": 384.29
+      },
+      {
+        "edit": 19,
+        "ms": 51.13,
+        "VmRSS": 210.82,
+        "VmHWM": 212.7,
+        "VmData": 198.23,
+        "VmSize": 384.29
+      },
+      {
+        "edit": 20,
+        "ms": 50.22,
+        "VmRSS": 211.2,
+        "VmHWM": 212.7,
+        "VmData": 198.23,
+        "VmSize": 384.29
+      },
+      {
+        "edit": 21,
+        "ms": 51.15,
+        "VmRSS": 211.58,
+        "VmHWM": 212.7,
+        "VmData": 198.23,
+        "VmSize": 384.29
+      },
+      {
+        "edit": 22,
+        "ms": 50.51,
+        "VmRSS": 211.63,
+        "VmHWM": 212.7,
+        "VmData": 198.23,
+        "VmSize": 384.29
+      }
+    ]
+  },
+  "t11_curves": {
+    "loom:comemo-scope:scope": {
+      "spec": "loom:comemo-scope:scope",
+      "S": 80,
+      "edits": 22,
+      "points": [
+        {
+          "edit": 0,
+          "sp": -1,
+          "ms": 878.45,
+          "VmRSS": 144.71,
+          "VmHWM": 144.71,
+          "VmData": 135.51,
+          "VmSize": 321.51
+        },
+        {
+          "edit": 1,
+          "sp": 0,
+          "ms": 120.09,
+          "VmRSS": 165.25,
+          "VmHWM": 165.25,
+          "VmData": 156.81,
+          "VmSize": 342.81
+        },
+        {
+          "edit": 2,
+          "sp": 1,
+          "ms": 165.64,
+          "VmRSS": 188.58,
+          "VmHWM": 188.58,
+          "VmData": 180.29,
+          "VmSize": 366.19
+        },
+        {
+          "edit": 3,
+          "sp": 2,
+          "ms": 133.88,
+          "VmRSS": 208.61,
+          "VmHWM": 208.61,
+          "VmData": 200.65,
+          "VmSize": 386.54
+        },
+        {
+          "edit": 4,
+          "sp": 3,
+          "ms": 159.18,
+          "VmRSS": 230.91,
+          "VmHWM": 230.91,
+          "VmData": 232.0,
+          "VmSize": 417.86
+        },
+        {
+          "edit": 5,
+          "sp": 4,
+          "ms": 129.49,
+          "VmRSS": 250.96,
+          "VmHWM": 250.96,
+          "VmData": 252.48,
+          "VmSize": 438.33
+        },
+        {
+          "edit": 6,
+          "sp": 5,
+          "ms": 140.32,
+          "VmRSS": 273.08,
+          "VmHWM": 273.08,
+          "VmData": 276.6,
+          "VmSize": 462.43
+        },
+        {
+          "edit": 7,
+          "sp": 6,
+          "ms": 132.0,
+          "VmRSS": 293.38,
+          "VmHWM": 293.38,
+          "VmData": 297.14,
+          "VmSize": 482.96
+        },
+        {
+          "edit": 8,
+          "sp": 7,
+          "ms": 167.0,
+          "VmRSS": 315.72,
+          "VmHWM": 315.72,
+          "VmData": 317.43,
+          "VmSize": 503.16
+        },
+        {
+          "edit": 9,
+          "sp": 8,
+          "ms": 143.34,
+          "VmRSS": 335.97,
+          "VmHWM": 335.97,
+          "VmData": 338.38,
+          "VmSize": 524.1
+        },
+        {
+          "edit": 10,
+          "sp": 9,
+          "ms": 137.46,
+          "VmRSS": 357.69,
+          "VmHWM": 357.69,
+          "VmData": 362.05,
+          "VmSize": 547.77
+        },
+        {
+          "edit": 11,
+          "sp": 10,
+          "ms": 132.09,
+          "VmRSS": 377.0,
+          "VmHWM": 377.0,
+          "VmData": 380.04,
+          "VmSize": 565.75
+        },
+        {
+          "edit": 12,
+          "sp": 11,
+          "ms": 150.24,
+          "VmRSS": 377.59,
+          "VmHWM": 377.59,
+          "VmData": 380.04,
+          "VmSize": 565.75
+        },
+        {
+          "edit": 13,
+          "sp": 12,
+          "ms": 182.41,
+          "VmRSS": 378.0,
+          "VmHWM": 378.0,
+          "VmData": 380.04,
+          "VmSize": 565.75
+        },
+        {
+          "edit": 14,
+          "sp": 13,
+          "ms": 127.12,
+          "VmRSS": 378.59,
+          "VmHWM": 378.59,
+          "VmData": 380.04,
+          "VmSize": 565.75
+        },
+        {
+          "edit": 15,
+          "sp": 14,
+          "ms": 125.64,
+          "VmRSS": 378.98,
+          "VmHWM": 378.98,
+          "VmData": 380.04,
+          "VmSize": 565.75
+        },
+        {
+          "edit": 16,
+          "sp": 15,
+          "ms": 124.42,
+          "VmRSS": 379.52,
+          "VmHWM": 379.52,
+          "VmData": 380.04,
+          "VmSize": 565.75
+        },
+        {
+          "edit": 17,
+          "sp": 16,
+          "ms": 138.03,
+          "VmRSS": 380.08,
+          "VmHWM": 380.08,
+          "VmData": 380.04,
+          "VmSize": 565.75
+        },
+        {
+          "edit": 18,
+          "sp": 17,
+          "ms": 125.67,
+          "VmRSS": 380.59,
+          "VmHWM": 380.59,
+          "VmData": 380.04,
+          "VmSize": 565.75
+        },
+        {
+          "edit": 19,
+          "sp": 18,
+          "ms": 137.99,
+          "VmRSS": 381.0,
+          "VmHWM": 381.0,
+          "VmData": 380.04,
+          "VmSize": 565.75
+        },
+        {
+          "edit": 20,
+          "sp": 19,
+          "ms": 147.36,
+          "VmRSS": 381.59,
+          "VmHWM": 381.59,
+          "VmData": 380.04,
+          "VmSize": 565.75
+        },
+        {
+          "edit": 21,
+          "sp": 20,
+          "ms": 161.56,
+          "VmRSS": 382.33,
+          "VmHWM": 382.33,
+          "VmData": 380.04,
+          "VmSize": 565.75
+        },
+        {
+          "edit": 22,
+          "sp": 21,
+          "ms": 129.44,
+          "VmRSS": 382.85,
+          "VmHWM": 382.85,
+          "VmData": 380.04,
+          "VmSize": 565.75
+        }
+      ]
+    },
+    "loom:escalating:local": {
+      "spec": "loom:escalating:local",
+      "S": 80,
+      "edits": 22,
+      "points": [
+        {
+          "edit": 0,
+          "sp": -1,
+          "ms": 1830.0,
+          "VmRSS": 267.98,
+          "VmHWM": 267.98,
+          "VmData": 270.17,
+          "VmSize": 456.17
+        },
+        {
+          "edit": 1,
+          "sp": 0,
+          "ms": 261.29,
+          "VmRSS": 295.12,
+          "VmHWM": 295.12,
+          "VmData": 297.11,
+          "VmSize": 483.11
+        },
+        {
+          "edit": 2,
+          "sp": 1,
+          "ms": 1240.0,
+          "VmRSS": 437.36,
+          "VmHWM": 437.36,
+          "VmData": 471.09,
+          "VmSize": 656.99
+        },
+        {
+          "edit": 3,
+          "sp": 2,
+          "ms": 1280.0,
+          "VmRSS": 603.35,
+          "VmHWM": 603.35,
+          "VmData": 721.07,
+          "VmSize": 906.96
+        },
+        {
+          "edit": 4,
+          "sp": 3,
+          "ms": 1150.0,
+          "VmRSS": 709.4,
+          "VmHWM": 709.4,
+          "VmData": 814.96,
+          "VmSize": 1000.82
+        },
+        {
+          "edit": 5,
+          "sp": 4,
+          "ms": 264.38,
+          "VmRSS": 736.2,
+          "VmHWM": 736.2,
+          "VmData": 843.23,
+          "VmSize": 1029.08
+        },
+        {
+          "edit": 6,
+          "sp": 5,
+          "ms": 1300.0,
+          "VmRSS": 851.87,
+          "VmHWM": 851.87,
+          "VmData": 912.55,
+          "VmSize": 1098.39
+        },
+        {
+          "edit": 7,
+          "sp": 6,
+          "ms": 368.66,
+          "VmRSS": 885.19,
+          "VmHWM": 885.19,
+          "VmData": 942.66,
+          "VmSize": 1128.48
+        },
+        {
+          "edit": 8,
+          "sp": 7,
+          "ms": 1480.0,
+          "VmRSS": 1099.7,
+          "VmHWM": 1104.52,
+          "VmData": 1108.45,
+          "VmSize": 1294.18
+        },
+        {
+          "edit": 9,
+          "sp": 8,
+          "ms": 1330.0,
+          "VmRSS": 1230.62,
+          "VmHWM": 1230.62,
+          "VmData": 1489.36,
+          "VmSize": 1675.08
+        },
+        {
+          "edit": 10,
+          "sp": 9,
+          "ms": 1320.0,
+          "VmRSS": 1346.62,
+          "VmHWM": 1346.62,
+          "VmData": 1560.46,
+          "VmSize": 1746.18
+        },
+        {
+          "edit": 11,
+          "sp": 10,
+          "ms": 612.26,
+          "VmRSS": 1400.41,
+          "VmHWM": 1400.41,
+          "VmData": 1598.33,
+          "VmSize": 1784.04
+        },
+        {
+          "edit": 12,
+          "sp": 11,
+          "ms": 1170.0,
+          "VmRSS": 1404.29,
+          "VmHWM": 1404.29,
+          "VmData": 1602.3,
+          "VmSize": 1788.01
+        },
+        {
+          "edit": 13,
+          "sp": 12,
+          "ms": 1120.0,
+          "VmRSS": 1410.92,
+          "VmHWM": 1410.92,
+          "VmData": 1605.95,
+          "VmSize": 1791.66
+        },
+        {
+          "edit": 14,
+          "sp": 13,
+          "ms": 1110.0,
+          "VmRSS": 1415.86,
+          "VmHWM": 1415.86,
+          "VmData": 1605.95,
+          "VmSize": 1791.66
+        },
+        {
+          "edit": 15,
+          "sp": 14,
+          "ms": 1110.0,
+          "VmRSS": 1426.55,
+          "VmHWM": 1426.55,
+          "VmData": 1610.64,
+          "VmSize": 1796.35
+        },
+        {
+          "edit": 16,
+          "sp": 15,
+          "ms": 1270.0,
+          "VmRSS": 1513.04,
+          "VmHWM": 1513.04,
+          "VmData": 1652.99,
+          "VmSize": 1838.7
+        },
+        {
+          "edit": 17,
+          "sp": 16,
+          "ms": 1110.0,
+          "VmRSS": 1514.42,
+          "VmHWM": 1514.42,
+          "VmData": 1652.99,
+          "VmSize": 1838.7
+        },
+        {
+          "edit": 18,
+          "sp": 17,
+          "ms": 1250.0,
+          "VmRSS": 1585.19,
+          "VmHWM": 1585.19,
+          "VmData": 1681.72,
+          "VmSize": 1867.43
+        },
+        {
+          "edit": 19,
+          "sp": 18,
+          "ms": 1580.0,
+          "VmRSS": 1783.48,
+          "VmHWM": 1977.07,
+          "VmData": 1880.65,
+          "VmSize": 2066.36
+        },
+        {
+          "edit": 20,
+          "sp": 19,
+          "ms": 1320.0,
+          "VmRSS": 1785.07,
+          "VmHWM": 1977.07,
+          "VmData": 1880.65,
+          "VmSize": 2066.36
+        },
+        {
+          "edit": 21,
+          "sp": 20,
+          "ms": 1100.0,
+          "VmRSS": 1786.25,
+          "VmHWM": 1977.07,
+          "VmData": 1880.65,
+          "VmSize": 2066.36
+        },
+        {
+          "edit": 22,
+          "sp": 21,
+          "ms": 1210.0,
+          "VmRSS": 1819.84,
+          "VmHWM": 1977.07,
+          "VmData": 1886.95,
+          "VmSize": 2072.66
+        }
+      ]
+    },
+    "typst:document": {
+      "spec": "typst:document",
+      "S": 80,
+      "edits": 22,
+      "points": [
+        {
+          "edit": 0,
+          "sp": -1,
+          "ms": 938.3,
+          "VmRSS": 205.41,
+          "VmHWM": 205.41,
+          "VmData": 204.77,
+          "VmSize": 390.77
+        },
+        {
+          "edit": 1,
+          "sp": 0,
+          "ms": 465.39,
+          "VmRSS": 303.99,
+          "VmHWM": 303.99,
+          "VmData": 305.91,
+          "VmSize": 491.91
+        },
+        {
+          "edit": 2,
+          "sp": 1,
+          "ms": 567.67,
+          "VmRSS": 392.55,
+          "VmHWM": 392.55,
+          "VmData": 412.09,
+          "VmSize": 597.99
+        },
+        {
+          "edit": 3,
+          "sp": 2,
+          "ms": 404.21,
+          "VmRSS": 474.36,
+          "VmHWM": 474.36,
+          "VmData": 505.95,
+          "VmSize": 691.84
+        },
+        {
+          "edit": 4,
+          "sp": 3,
+          "ms": 421.04,
+          "VmRSS": 555.34,
+          "VmHWM": 555.34,
+          "VmData": 597.51,
+          "VmSize": 783.37
+        },
+        {
+          "edit": 5,
+          "sp": 4,
+          "ms": 415.87,
+          "VmRSS": 634.56,
+          "VmHWM": 634.56,
+          "VmData": 677.86,
+          "VmSize": 863.71
+        },
+        {
+          "edit": 6,
+          "sp": 5,
+          "ms": 427.16,
+          "VmRSS": 726.85,
+          "VmHWM": 726.85,
+          "VmData": 773.48,
+          "VmSize": 959.32
+        },
+        {
+          "edit": 7,
+          "sp": 6,
+          "ms": 413.38,
+          "VmRSS": 815.63,
+          "VmHWM": 815.63,
+          "VmData": 862.59,
+          "VmSize": 1048.41
+        },
+        {
+          "edit": 8,
+          "sp": 7,
+          "ms": 522.67,
+          "VmRSS": 901.97,
+          "VmHWM": 901.97,
+          "VmData": 949.82,
+          "VmSize": 1135.55
+        },
+        {
+          "edit": 9,
+          "sp": 8,
+          "ms": 652.42,
+          "VmRSS": 983.55,
+          "VmHWM": 983.55,
+          "VmData": 1042.0,
+          "VmSize": 1227.72
+        },
+        {
+          "edit": 10,
+          "sp": 9,
+          "ms": 473.56,
+          "VmRSS": 1062.9,
+          "VmHWM": 1062.9,
+          "VmData": 1122.25,
+          "VmSize": 1307.96
+        },
+        {
+          "edit": 11,
+          "sp": 10,
+          "ms": 485.29,
+          "VmRSS": 1141.91,
+          "VmHWM": 1141.91,
+          "VmData": 1266.07,
+          "VmSize": 1451.79
+        },
+        {
+          "edit": 12,
+          "sp": 11,
+          "ms": 450.65,
+          "VmRSS": 1144.45,
+          "VmHWM": 1144.45,
+          "VmData": 1266.07,
+          "VmSize": 1451.79
+        },
+        {
+          "edit": 13,
+          "sp": 12,
+          "ms": 411.97,
+          "VmRSS": 1147.16,
+          "VmHWM": 1147.16,
+          "VmData": 1266.07,
+          "VmSize": 1451.79
+        },
+        {
+          "edit": 14,
+          "sp": 13,
+          "ms": 429.71,
+          "VmRSS": 1151.94,
+          "VmHWM": 1151.94,
+          "VmData": 1266.07,
+          "VmSize": 1451.79
+        },
+        {
+          "edit": 15,
+          "sp": 14,
+          "ms": 401.63,
+          "VmRSS": 1157.96,
+          "VmHWM": 1157.96,
+          "VmData": 1266.07,
+          "VmSize": 1451.79
+        },
+        {
+          "edit": 16,
+          "sp": 15,
+          "ms": 395.05,
+          "VmRSS": 1163.41,
+          "VmHWM": 1163.41,
+          "VmData": 1266.07,
+          "VmSize": 1451.79
+        },
+        {
+          "edit": 17,
+          "sp": 16,
+          "ms": 403.7,
+          "VmRSS": 1169.02,
+          "VmHWM": 1169.02,
+          "VmData": 1266.07,
+          "VmSize": 1451.79
+        },
+        {
+          "edit": 18,
+          "sp": 17,
+          "ms": 381.21,
+          "VmRSS": 1174.68,
+          "VmHWM": 1174.68,
+          "VmData": 1266.07,
+          "VmSize": 1451.79
+        },
+        {
+          "edit": 19,
+          "sp": 18,
+          "ms": 486.06,
+          "VmRSS": 1180.05,
+          "VmHWM": 1180.05,
+          "VmData": 1266.07,
+          "VmSize": 1451.79
+        },
+        {
+          "edit": 20,
+          "sp": 19,
+          "ms": 388.25,
+          "VmRSS": 1184.64,
+          "VmHWM": 1184.64,
+          "VmData": 1266.07,
+          "VmSize": 1451.79
+        },
+        {
+          "edit": 21,
+          "sp": 20,
+          "ms": 385.56,
+          "VmRSS": 1190.62,
+          "VmHWM": 1190.62,
+          "VmData": 1266.07,
+          "VmSize": 1451.79
+        },
+        {
+          "edit": 22,
+          "sp": 21,
+          "ms": 393.59,
+          "VmRSS": 1195.52,
+          "VmHWM": 1195.52,
+          "VmData": 1266.07,
+          "VmSize": 1451.79
+        }
+      ]
+    }
+  }
+}
