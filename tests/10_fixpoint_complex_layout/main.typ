@@ -8,24 +8,26 @@
 #let loom = construct-loom(<bench-fixpoint-complex>)
 #let weave = loom.weave
 #let managed-motif = loom.motif.managed
-#let compute-motif = loom.motif.compute
-#let data-motif = loom.motif.data
+#let v2 = loom.at("comemo-scope", default: false)
+#let sc = if v2 { loom.scope } else { none }
 
 // Complex Distributed Cluster Equilibrium & Thermal-Load Balancer
 // Multi-tier server clusters with queueing models, thermal dispersion, and dynamic bandwidth allocation.
 // Rich layout with nested tables, grids, cards, badges, rotated indicators, and styled wrappers.
 // Requires 4-5 iterations to converge to thermal & load equilibrium.
 
-#let metric-sensor(id, base-load, variance) = data-motif(
+#let metric-sensor(id, base-load, variance) = managed-motif(
   "sensor-" + id,
-  measure: ctx => {
+  ..(if v2 { (scope: { (sc.get)("cluster-traffic"); (sc.get)("ambient-temp") }) } else { (:) }),
+  measure: (ctx, _) => {
     let traffic = ctx.at("cluster-traffic", default: 1.0)
     let temp = ctx.at("ambient-temp", default: 22.0)
     // Non-linear load & thermal response curve
     let load = base-load * traffic + (variance * 0.35)
     let heat = (load * 0.72) + (temp * 0.28)
-    (load: load, heat: heat)
-  }
+    ((load: load, heat: heat), none)
+  },
+  none,
 )
 
 #let server-node(
@@ -37,6 +39,7 @@
   ..body
 ) = managed-motif(
   "server-" + id,
+  ..(if v2 { (scope: (sc.get)("server-weights", id)) } else { (:) }),
   measure: (ctx, children) => {
     let global-weights = ctx.at("server-weights", default: (:))
     let assigned-weight = global-weights.at(id, default: 1.0)

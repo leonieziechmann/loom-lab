@@ -39,7 +39,9 @@
  *           schedule its subproject passes down, the program nothing. Needs
  *           an engine with subscriptions (the prototype
  *           dbutt-folding-subscription in code/prototypes/).
- *   auto    local if the engine has local stores (`"store" in loom`),
+ *   scope   declarative two-context `scope` bytecode-DSL with local stores and
+ *           static `demand` propagation (`comemo-scope` engine).
+ *   auto    scope if `"comemo-scope" in loom`, local if `"store" in loom`,
  *           global otherwise (default).
  * All formulations render the same document (bit-identical PDF).
  *
@@ -218,17 +220,30 @@
 #let make-bench(loom, ..knobs) = {
   let k = local-defaults + knobs.named()
   assert(
-    k.mode in ("auto", "local", "global", "subscribe"),
-    message: "mode must be auto, local, global or subscribe, got " + repr(k.mode),
+    k.mode in ("auto", "local", "global", "subscribe", "scope"),
+    message: "mode must be auto, local, global, subscribe or scope, got " + repr(k.mode),
   )
   assert(k.link-dir in ("back", "forward"), message: "link-dir must be back or forward, got " + repr(k.link-dir))
-  let local = if k.mode == "auto" { "store" in loom } else { k.mode == "local" }
+  let resolved-mode = if k.mode == "auto" {
+    if loom.at("comemo-scope", default: false) { "scope" } else if "store" in loom { "local" } else { "global" }
+  } else { k.mode }
+  let local = resolved-mode == "local"
+  let scope-mode = resolved-mode == "scope"
+  let uses-local-store = local or scope-mode
   assert(not local or "store" in loom, message: "mode=local needs an engine with local stores (escalating)")
-  let subscribe = k.mode == "subscribe"
+  assert(
+    not scope-mode or loom.at("comemo-scope", default: false),
+    message: "mode=scope needs an engine with declarative scope DSL (comemo-scope)",
+  )
+  let subscribe = resolved-mode == "subscribe"
   assert(
     not subscribe or loom.at("subscriptions", default: false),
     message: "mode=subscribe needs an engine with subscriptions (the prototype dbutt-folding-subscription)",
   )
+  let sc = if scope-mode { loom.scope } else { none }
+  let task-offset-scope = if scope-mode { (sc.build)((sc.get)("offset")) } else { none }
+  let sp-unlinked-scope = if scope-mode { (sc.build)((sc.put)("schedule", (sc.from-store)(default: (:)))) } else { none }
+  let prog-empty-scope = if scope-mode { sc.empty } else { none }
   // `subscribe` is only passed on to engines that know it.
   let managed = if subscribe { loom.motif.managed } else {
     (name, subscribe: auto, ..args) => (loom.motif.managed)(name, ..args)
@@ -242,6 +257,17 @@
     // Reads the end dates of its predecessors from the inherited schedule, or
     // the start offset if it has none.
     subscribe: if t.deps.len() == 0 { (("offset",),) } else { t.deps.map(d => ("schedule", d)) },
+    ..(
+      if scope-mode {
+        (
+          scope: if t.deps.len() == 0 {
+            task-offset-scope
+          } else {
+            (sc.build)(t.deps.map(d => (sc.get)("schedule", d)).join())
+          },
+        )
+      } else { (:) }
+    ),
     measure: (ctx, children) => {
       let schedule = ctx.at("schedule", default: (:))
       let start = if t.deps.len() == 0 { ctx.at("offset", default: 0) } else { 0 }
@@ -269,7 +295,16 @@
   let subproject(sp) = managed(
     "subproject",
     subscribe: (("schedules", sp.id),) + if sp.link == none { () } else { (("ends", sp.link),) },
-    scope: if local and sp.link == none {
+    scope: if scope-mode {
+      if sp.link == none {
+        sp-unlinked-scope
+      } else {
+        (sc.build)(
+          (sc.put)("schedule", (sc.from-store)(default: (:))),
+          (sc.put)("offset", (sc.from)("ends", sp.link, default: 0)),
+        )
+      }
+    } else if local and sp.link == none {
       // Own schedule of the previous round, from the local store.
       ctx => ctx + (schedule: (loom.store.get)(ctx, default: (:)))
     } else if local {
@@ -291,7 +326,7 @@
         finish-sum += t.finish
       }
       let summary = (id: sp.id, duration: duration, tasks: children.len(), finish-sum: finish-sum)
-      if local {
+      if uses-local-store {
         (summary, summary, schedule)
       } else {
         (summary + (schedule: schedule), summary)
@@ -325,6 +360,7 @@
   let program = managed(
     "program",
     subscribe: (),
+    ..(if scope-mode { (scope: prog-empty-scope) } else { (:) }),
     measure: (ctx, children) => {
       let view = children.map(c => (
         id: c.signal.id,
@@ -332,7 +368,7 @@
         tasks: c.signal.tasks,
         finish-sum: c.signal.finish-sum,
       ))
-      if local {
+      if uses-local-store {
         // With links the end dates travel through the root.
         (if linked { children.map(c => (id: c.signal.id, end: c.signal.duration)) } else { none }, view)
       } else {
@@ -373,7 +409,27 @@
     }
     ()
   }
-  let injector = if local {
+  let injector = if scope-mode {
+    (ctx, payload) => {
+      let d = (sc.demand)(ctx)
+      let out = if catalog != none and (d == auto or "katalog" in d) { (katalog: catalog) } else { (:) }
+      if linked and (d == auto or "ends" in d) {
+        let raw-ends = program-signal(payload).map(sp => (sp.id, sp.end)).to-dict()
+        let want = if type(d) == dictionary { d.at("ends", default: true) } else { true }
+        let ends = if type(want) == dictionary {
+          let filtered = (:)
+          for id in want.keys() {
+            if id in raw-ends { filtered.insert(id, raw-ends.at(id)) }
+          }
+          filtered
+        } else {
+          raw-ends
+        }
+        out.insert("ends", ends)
+      }
+      out
+    }
+  } else if local {
     if linked {
       (ctx, payload) => static-ctx + (ends: program-signal(payload).map(sp => (sp.id, sp.end)).to-dict())
     } else {
@@ -400,7 +456,7 @@
       subprojects: summaries,
       duration: summaries.map(v => v.duration).fold(0, calc.max),
       meta: (
-        mode: if local { "local" } else if subscribe { "subscribe" } else { "global" },
+        mode: resolved-mode,
         depths: subprojects.map(sp => sp.depth),
         tasks: summaries.map(v => v.tasks).sum(default: 0),
         links: subprojects.filter(sp => sp.link != none).len(),

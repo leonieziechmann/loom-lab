@@ -8,6 +8,8 @@
 #let loom = construct-loom(<bench-fixpoint-relax>)
 #let weave = loom.weave
 #let managed-motif = loom.motif.managed
+#let v2 = loom.at("comemo-scope", default: false)
+#let sc = if v2 { loom.scope } else { none }
 
 // An iterative budget / space allocation solver
 // Each section has an ideal size, min size, and priority.
@@ -16,6 +18,7 @@
 
 #let section-block(id, title, ideal-size: 100, min-size: 20, priority: 1, ..body) = managed-motif(
   "section-" + id,
+  ..(if v2 { (scope: (sc.get)("scale-factor", default: 1.0)) } else { (:) }),
   measure: (ctx, children) => {
     let scale = ctx.at("scale-factor", default: 1.0)
     let allocated = calc.max(min-size, calc.min(ideal-size, calc.round(ideal-size * scale)))

@@ -8,9 +8,6 @@
 #let loom = construct-loom(<bench-showcase>)
 #let weave = loom.weave
 #let managed-motif = loom.motif.managed
-#let compute-motif = loom.motif.compute
-#let content-motif = loom.motif.content
-#let data-motif = loom.motif.data
 
 #let invoice(title: "Invoice", ..body) = managed-motif(
   "invoice",

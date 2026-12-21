@@ -18,7 +18,8 @@ Commands:
   watch [args...]              X-ray incremental typst watch + comemo cache hits (wraps scripts/trace_watch.py)
                                Example: ./lab.sh watch --engine escalating --test 11_local_fixpoint --input mode=local
   test [--quick]               Run full or quick verification suite (wraps run_tests.sh)
-  semantics [args...]          Run 23 semantic parity cases (wraps scripts/verify_semantics.py)
+  v2 [--quick]                 Run bare-bones Loom v2 (comemo-scope) verification suite (wraps scripts/verify_v2.py)
+  semantics [args...]          Run 23 legacy semantic parity cases (wraps scripts/verify_semantics.py)
   generators [--quick]         Verify procedural generators 06/07 (wraps scripts/verify_generators.py)
   probe comemo [args...]       Run Typst/comemo hashing & call-depth probe
   probe micro [args...]        Run context/system-field micro-benchmark suite
@@ -59,6 +60,10 @@ case "$cmd" in
 
   test)
     exec bash "$ROOT/run_tests.sh" "$@"
+    ;;
+
+  v2)
+    exec python3 "$ROOT/scripts/verify_v2.py" "$@"
     ;;
 
   semantics)

@@ -8,8 +8,6 @@
 #let loom = construct-loom(<bench-dense>)
 #let weave = loom.weave
 #let managed-motif = loom.motif.managed
-#let compute-motif = loom.motif.compute
-#let data-motif = loom.motif.data
 
 #let counter(name, ..body) = managed-motif(
   name,
@@ -23,9 +21,10 @@
   body.pos().join()
 )
 
-#let leaf(val) = data-motif(
+#let leaf(val) = managed-motif(
   "leaf",
-  measure: ctx => val
+  measure: (ctx, _) => (val, none),
+  none,
 )
 
 #weave(max-passes: 4)[

@@ -533,9 +533,38 @@
   wrapper-chain-max: 2,
   fixpoint-steps: 2,
 ) = {
-  let (managed, compute, content, plain) = (loom.motif.managed, loom.motif.compute, loom.motif.content, loom.motif.plain)
+  let v2 = loom.at("comemo-scope", default: false)
+  let sc-dsl = if v2 { loom.scope } else { none }
+  let managed = loom.motif.managed
+  let plain = loom.motif.plain
+  let compute = if v2 {
+    (name: none, scope: (), measure: none, body) => managed(
+      name,
+      scope: scope,
+      measure: (ctx, cd) => (measure(ctx, cd), none),
+      body,
+    )
+  } else { loom.motif.compute }
+  let content = if v2 {
+    (scope: (), draw: none, ..body) => plain(
+      scope: scope,
+      draw: (ctx, _, _, b) => draw(ctx, b),
+      body.pos().first(default: none),
+    )
+  } else { loom.motif.content }
   let K = fixpoint-steps
   let cx = motif-complexity
+  let scale-scope-v2 = if v2 { (sc-dsl.build)((sc-dsl.get)("scale")) } else { none }
+  let ing-scope-v2 = if v2 {
+    (sc-dsl.build)({
+      (sc-dsl.get)("scale")
+      if cx >= 1 { (sc-dsl.get)("discount") }
+    })
+  } else { none }
+  let guests-scope-v2 = if v2 { (sc-dsl.build)((sc-dsl.get)("guests")) } else { none }
+  let book-data-scope-v2 = if v2 { (sc-dsl.build)((sc-dsl.get)("book", "data")) } else { none }
+  let book-chain-scope-v2 = if v2 { (sc-dsl.build)((sc-dsl.get)("book", "chain")) } else { none }
+  let book-scope-v2 = if v2 { (sc-dsl.build)((sc-dsl.get)("book")) } else { none }
   let W = wrapper-chain-max
   let s = cm.rng(seed)
   // Independent stream for the Menükalkulation: it consumes exactly one
@@ -602,13 +631,17 @@
         sig = c.n
       }
       node = if optional {
-        content(draw: (ctx, _) => {
-          let sc = ctx.at("scale", default: (1, 1))
-          emph("nach Belieben " + _fmt-mention(c, _scaled-qty(c, base, sc.at(0), sc.at(1), cx)))
-        })
+        content(
+          ..(if v2 { (scope: scale-scope-v2) } else { (:) }),
+          draw: (ctx, _) => {
+            let sc = ctx.at("scale", default: (1, 1))
+            emph("nach Belieben " + _fmt-mention(c, _scaled-qty(c, base, sc.at(0), sc.at(1), cx)))
+          },
+        )
       } else if role == "classic" {
         managed(
           "ingredient",
+          ..(if v2 { (scope: ing-scope-v2) } else { (:) }),
           measure: (ctx, _) => {
             let sc = ctx.at("scale", default: (1, 1))
             let qq = _scaled-qty(c, base, sc.at(0), sc.at(1), cx)
@@ -623,6 +656,7 @@
         // generator-computed amount
         compute(
           name: "ingredient",
+          ..(if v2 { (scope: ing-scope-v2) } else { (:) }),
           measure: (ctx, _) => {
             let sc = ctx.at("scale", default: (1, 1))
             let qq = _scaled-qty(c, base, sc.at(0), sc.at(1), cx)
@@ -644,10 +678,13 @@
       // gb is for four servings: gb * gbase / 4 for the recipe's base
       // servings, scaled by ctx.scale = (servings, base servings) like the
       // catalog ingredients
-      node = content(draw: (ctx, _) => {
-        let sc = ctx.at("scale", default: (1, 1))
-        emph(gn + " (ca. " + str(calc.max(1, cm.mul-div(gb * gbase, sc.at(0), sc.at(1) * 4))) + _nb + "g)")
-      })
+      node = content(
+        ..(if v2 { (scope: scale-scope-v2) } else { (:) }),
+        draw: (ctx, _) => {
+          let sc = ctx.at("scale", default: (1, 1))
+          emph(gn + " (ca. " + str(calc.max(1, cm.mul-div(gb * gbase, sc.at(0), sc.at(1) * 4))) + _nb + "g)")
+        },
+      )
     }
     (s, node) = cm.wrap-chain(s, node, W, inline: true)
     (s, kind, node, sig)
@@ -827,13 +864,18 @@
     used += u
     let head = "Für " + acc + (if flabel != "" { " (" + flabel + ")" } else { "" })
     let inner-body = subs.join() + steps
+    let comp-scope = if v2 {
+      (sc-dsl.build)((sc-dsl.put)("scale", (sc-dsl.compute)((sc-dsl.from)("scale", default: (1, 1)), sv => (sv.at(0) * fa, sv.at(1) * fb))))
+    } else {
+      ctx => {
+        let sc = ctx.at("scale", default: (1, 1))
+        ctx + (scale: (sc.at(0) * fa, sc.at(1) * fb))
+      }
+    }
     let node = if role == "classic" {
       managed(
         "component",
-        scope: ctx => {
-          let sc = ctx.at("scale", default: (1, 1))
-          ctx + (scale: (sc.at(0) * fa, sc.at(1) * fb))
-        },
+        scope: comp-scope,
         measure: (ctx, cd) => (_agg-frames(cd), none),
         draw: (ctx, pub, view, body) => block(
           width: 100%,
@@ -850,27 +892,31 @@
     } else if role == "data" {
       managed(
         "component",
-        scope: ctx => {
-          let sc = ctx.at("scale", default: (1, 1))
-          ctx + (scale: (sc.at(0) * fa, sc.at(1) * fb))
-        },
+        scope: comp-scope,
         measure: (ctx, cd) => (_agg-frames(cd), none),
         block(above: 0.7em, below: 0.4em, strong(head + ":")) + inner-body,
       )
     } else if role == "neither" {
-      plain(
-        scope: ctx => {
-          let sc = ctx.at("scale", default: (1, 1))
-          ctx + (scale: (sc.at(0) * fa, sc.at(1) * fb))
-        },
-        measure: cm.pass-through,
-        block(above: 0.7em, below: 0.4em, strong(head + ":")) + inner-body,
-      )
+      if v2 {
+        plain(
+          scope: comp-scope,
+          block(above: 0.7em, below: 0.4em, strong(head + ":")) + inner-body,
+        )
+      } else {
+        plain(
+          scope: comp-scope,
+          measure: cm.pass-through,
+          block(above: 0.7em, below: 0.4em, strong(head + ":")) + inner-body,
+        )
+      }
     } else {
       // render: header from ctx, children not wrapped (no scope)
-      content(draw: (ctx, _) => block(above: 0.7em, below: 0.4em)[
-        #strong(head + ":") #_small[(Menge für #ctx.at("guests", default: 0) Portionen)]
-      ]) + inner-body
+      content(
+        ..(if v2 { (scope: guests-scope-v2) } else { (:) }),
+        draw: (ctx, _) => block(above: 0.7em, below: 0.4em)[
+          #strong(head + ":") #_small[(Menge für #ctx.at("guests", default: 0) Portionen)]
+        ],
+      ) + inner-body
     }
     (s, node) = cm.wrap-chain(s, node, W)
     (s, node, agg, used, (comps, deepest))
@@ -950,13 +996,16 @@
       let reactive = false
       (s, reactive) = cm.rand-bool(s, motif-density)
       parts.push(if reactive {
-        content(draw: (ctx, _) => {
-          let data = ctx.at("book", default: (:)).at("data", default: metadata((:))).value
-          let r = data.at("index", default: (:)).at(tid, default: none)
-          block(above: 0.6em, text(size: 8pt)[
-            #emph[Passt zu:] #if r == none [Rezept #tid] else [#r.name (Rezept #tid · #cm.fmt-int(r.kp) kcal · #cm.fmt-money(cm.div-round(r.c, calc.max(1, r.s)))/Portion)]
-          ])
-        })
+        content(
+          ..(if v2 { (scope: book-data-scope-v2) } else { (:) }),
+          draw: (ctx, _) => {
+            let data = ctx.at("book", default: (:)).at("data", default: metadata((:))).value
+            let r = data.at("index", default: (:)).at(tid, default: none)
+            block(above: 0.6em, text(size: 8pt)[
+              #emph[Passt zu:] #if r == none [Rezept #tid] else [#r.name (Rezept #tid · #cm.fmt-int(r.kp) kcal · #cm.fmt-money(cm.div-round(r.c, calc.max(1, r.s)))/Portion)]
+            ])
+          },
+        )
       } else {
         block(above: 0.6em, text(size: 8pt)[#emph[Passt zu:] #tname (Rezept #tid)])
       })
@@ -968,7 +1017,15 @@
     if cx >= 2 { digest.insert("st", cm.stats(agg.costs)) }
     let node = managed(
       "recipe",
-      scope: ctx => ctx + (scale: (ctx.at("guests", default: b), b)),
+      scope: if v2 {
+        (sc-dsl.build)({
+          (sc-dsl.get)("guests", default: b)
+          (sc-dsl.get)("book", "chain")
+          (sc-dsl.put)("scale", (sc-dsl.compute)((sc-dsl.from)("guests", default: b), gv => (gv, b)))
+        })
+      } else {
+        ctx => ctx + (scale: (ctx.at("guests", default: b), b))
+      },
       measure: (ctx, cd) => {
         let a = _agg-frames(cd)
         let sv = ctx.at("guests", default: b)
@@ -1125,7 +1182,12 @@
         let g-t = g-digests.map(r => r.t).sum()
         let head = "Anlass: " + oname
         let sub = str(og) + " Gäste" + if cx >= 1 and od != gc.d { " · Sonderkondition " + cm.fmt-pct(od) + " Rabatt" } else { "" }
-        let gscope = if cx >= 1 { ctx => ctx + (guests: og, discount: od) } else { ctx => ctx + (guests: og) }
+        let gscope = if v2 {
+          (sc-dsl.build)({
+            (sc-dsl.derive)("guests", og)
+            if cx >= 1 { (sc-dsl.put)("discount", od) }
+          })
+        } else if cx >= 1 { ctx => ctx + (guests: og, discount: od) } else { ctx => ctx + (guests: og) }
         let gmeasure = (ctx, cd) => {
           let recs = ()
           let q = ()
@@ -1169,11 +1231,18 @@
         } else if role == "data" {
           managed("group", scope: gscope, measure: gmeasure, static-head + gbody)
         } else if role == "neither" {
-          plain(scope: gscope, measure: cm.pass-through, static-head + gbody)
+          if v2 {
+            plain(scope: gscope, static-head + gbody)
+          } else {
+            plain(scope: gscope, measure: cm.pass-through, static-head + gbody)
+          }
         } else {
-          content(draw: (ctx, _) => block(above: 1.2em, below: 0.3em)[
-            #text(weight: "bold", fill: _accent)[#head] #_small[(kalkuliert für #ctx.at("guests", default: 0) Portionen je Rezept)]
-          ]) + gbody
+          content(
+            ..(if v2 { (scope: guests-scope-v2) } else { (:) }),
+            draw: (ctx, _) => block(above: 1.2em, below: 0.3em)[
+              #text(weight: "bold", fill: _accent)[#head] #_small[(kalkuliert für #ctx.at("guests", default: 0) Portionen je Rezept)]
+            ],
+          ) + gbody
         }
         (s, node) = cm.wrap-chain(s, node, W)
         items.push(node)
@@ -1214,6 +1283,7 @@
       let (fname, rate) = (step.name, step.rate)
       let fig = managed(
         "figure",
+        ..(if v2 { (scope: book-chain-scope-v2) } else { (:) }),
         measure: (ctx, _) => {
           let base = ctx.at("book", default: (:)).at("chain", default: ()).at(i - 1, default: 0)
           ((i: i, rate: rate, base: base, total: cm.add-bp(base, rate)), none)
@@ -1236,7 +1306,13 @@
       used += 1
     }
 
-    let chscope = if cx >= 1 { ctx => ctx + (guests: g, discount: d) } else { ctx => ctx + (guests: g) }
+    let chscope = if v2 {
+      (sc-dsl.build)({
+        (sc-dsl.get)("book", "chain")
+        (sc-dsl.derive)("guests", g)
+        if cx >= 1 { (sc-dsl.put)("discount", d) }
+      })
+    } else if cx >= 1 { ctx => ctx + (guests: g, discount: d) } else { ctx => ctx + (guests: g) }
     let chapter = managed(
       "chapter",
       scope: chscope,
@@ -1356,7 +1432,9 @@
   }
 
   // --- overview (render-only, reads the global state) -----------------------------------
-  let overview = content(draw: (ctx, _) => {
+  let overview = content(
+    ..(if v2 { (scope: book-scope-v2) } else { (:) }),
+    draw: (ctx, _) => {
     let book = ctx.at("book", default: (:))
     let b = book.at("data", default: metadata((:))).value
     let a = _summarize(

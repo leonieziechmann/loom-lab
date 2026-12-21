@@ -8,6 +8,8 @@
 #let loom = construct-loom(<bench-fixpoint-dag>)
 #let weave = loom.weave
 #let managed-motif = loom.motif.managed
+#let v2 = loom.at("comemo-scope", default: false)
+#let sc = if v2 { loom.scope } else { none }
 
 // A multi-stage Project Dependency Graph (DAG)
 // Each task computes its earliest start time based on the finish times of its dependencies.
@@ -15,6 +17,7 @@
 
 #let task-item(id, name, duration: 1, depends-on: ()) = managed-motif(
   "task-" + id,
+  ..(if v2 { (scope: depends-on.map(d => (sc.get)("schedule", d)).join()) } else { (:) }),
   measure: (ctx, children) => {
     let schedule = ctx.at("schedule", default: (:))
     let start-time = 0

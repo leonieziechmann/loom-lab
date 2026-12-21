@@ -281,15 +281,74 @@
   wrapper-chain-max: 2,
   fixpoint-steps: 2,
 ) = {
-  let (managed, compute, content-motif, plain) = (
-    loom.motif.managed,
-    loom.motif.compute,
-    loom.motif.content,
-    loom.motif.plain,
-  )
+  let v2 = loom.at("comemo-scope", default: false)
+  let sc-dsl = if v2 { loom.scope } else { none }
+  let managed = loom.motif.managed
+  let plain = loom.motif.plain
+  let compute = if v2 {
+    (name: none, scope: (), measure: none, body) => managed(
+      name,
+      scope: scope,
+      measure: (ctx, cd) => (measure(ctx, cd), none),
+      body,
+    )
+  } else { loom.motif.compute }
+  let content-motif = if v2 {
+    (scope: (), draw: none, ..body) => plain(
+      scope: scope,
+      draw: (ctx, _, _, b) => draw(ctx, b),
+      body.pos().first(default: none),
+    )
+  } else { loom.motif.content }
   let K = fixpoint-steps
   let cx = motif-complexity
   let wmax = wrapper-chain-max
+  let pos-scope-labor-v2 = if v2 {
+    (sc-dsl.build)({
+      if cx >= 1 { (sc-dsl.get)("rates"); (sc-dsl.get)("discount") }
+    })
+  } else { none }
+  let pos-scope-mat-v2 = if v2 {
+    (sc-dsl.build)({
+      if cx >= 1 { (sc-dsl.get)("discount") }
+    })
+  } else { none }
+  let fig-scope-v2 = if v2 { (sc-dsl.build)((sc-dsl.get)("calc", "totals")) } else { none }
+  let pkg-direct-scope-v2 = if v2 { (sc-dsl.build)((sc-dsl.get)("calc", "direct")) } else { none }
+  let cond-scope-v2 = if v2 {
+    (sc-dsl.build)({
+      (sc-dsl.get)("team")
+      if cx >= 1 {
+        (sc-dsl.get)("rates")
+        (sc-dsl.get)("rate-label")
+        (sc-dsl.get)("discount")
+        (sc-dsl.get)("discount-label")
+      }
+    })
+  } else { none }
+  let xref-scope-v2 = if v2 { (sc-dsl.build)((sc-dsl.get)("calc", "direct"), (sc-dsl.get)("calc", "index")) } else { none }
+  let summary-scope-v2 = if v2 { (sc-dsl.build)((sc-dsl.get)("calc")) } else { none }
+  let provider-scope-v2(p) = (sc-dsl.build)({
+    (sc-dsl.put)("team", p.team)
+    if p.kind == "rates" {
+      (sc-dsl.put)("rates", p.rates)
+      (sc-dsl.put)("rate-label", p.label)
+    } else if p.kind == "surcharge" {
+      (sc-dsl.put)("rates", (sc-dsl.compute)((sc-dsl.from)("rates", default: base-rates), r => (
+        lead: cm.add-bp(r.lead, p.bp),
+        senior: cm.add-bp(r.senior, p.bp),
+        dev: cm.add-bp(r.dev, p.bp),
+        junior: cm.add-bp(r.junior, p.bp),
+      )))
+      (sc-dsl.put)("rate-label", (sc-dsl.compute)((sc-dsl.from)("rate-label", default: base-rate-label), rl => rl + " " + (if p.bp < 0 { cm.minus } else { "+" }) + " " + p.label))
+    } else if p.kind == "discount-set" {
+      (sc-dsl.put)("discount", p.bp)
+      (sc-dsl.put)("discount-label", p.label)
+    } else if p.kind == "discount-add" {
+      (sc-dsl.put)("discount", (sc-dsl.compute)((sc-dsl.from)("discount", default: 0), d => d + p.bp))
+      (sc-dsl.put)("discount-label", (sc-dsl.compute)((sc-dsl.from)("discount-label", default: none), prev => if prev == none { p.label } else { prev + " + " + p.label }))
+    }
+  })
 
   let s = cm.rng(seed)
   // Independent stream for the chain (rates and keys; each figure draws its
@@ -389,9 +448,11 @@
         counted: true, motif: false, amount: amount, hours: hours, kind: "static",
       ))
     }
+    let pos-scope-v2 = if v2 { if it.level != none { pos-scope-labor-v2 } else { pos-scope-mat-v2 } } else { none }
     let cell = if role == "classic" {
       managed(
         "position",
+        ..(if v2 { (scope: pos-scope-v2) } else { (:) }),
         measure: (ctx, cd) => ((amount: pos-amount(ctx, it, cx), hours: hours), none),
         draw: (ctx, pub, view, body) => [#cm.fmt-money(pub.signal.amount)],
         none,
@@ -399,12 +460,16 @@
     } else if role == "data" {
       compute(
         name: "position",
+        ..(if v2 { (scope: pos-scope-v2) } else { (:) }),
         measure: (ctx, cd) => (amount: pos-amount(ctx, it, cx), hours: hours),
         [#cm.fmt-money(amount)],
       )
     } else {
       // render / neither: Bedarfsposition, shown from ctx but not counted
-      content-motif(draw: (ctx, body) => text(fill: col-muted)[(#cm.fmt-money(pos-amount(ctx, it, cx)))])
+      content-motif(
+        ..(if v2 { (scope: pos-scope-v2) } else { (:) }),
+        draw: (ctx, body) => text(fill: col-muted)[(#cm.fmt-money(pos-amount(ctx, it, cx)))],
+      )
     }
     let (s, cell) = cm.wrap-chain(s, cell, wmax, inline: true)
     let counted = role == "classic" or role == "data"
@@ -427,6 +492,7 @@
     let rate = st.rate
     managed(
       "figure",
+      ..(if v2 { (scope: fig-scope-v2) } else { (:) }),
       measure: (ctx, cd) => {
         let base = ctx.at("calc", default: (:)).at("totals", default: ()).at(i - 1, default: 0)
         ((step: i, rate: rate, base: base, amount: cm.apply-bp(base, rate)), none)
@@ -501,7 +567,10 @@
       s = s2
       let c = if reactive {
         motifs += 1
-        content-motif(draw: (ctx, body) => callout([Konditionen in diesem Arbeitspaket:], conditions-text(ctx, cx)))
+        content-motif(
+          ..(if v2 { (scope: cond-scope-v2) } else { (:) }),
+          draw: (ctx, body) => callout([Konditionen in diesem Arbeitspaket:], conditions-text(ctx, cx)),
+        )
       } else { callout([Konditionen in diesem Arbeitspaket:], conditions-text(isc, cx)) }
       let (s3, w) = cm.wrap-chain(s, c, wmax)
       s = s3
@@ -520,11 +589,14 @@
         let target = tops.at(if t >= top-idx { t + 1 } else { t })
         let c = if reactive {
           motifs += 1
-          content-motif(draw: (ctx, body) => {
-            let calc-state = ctx.at("calc", default: (:))
-            let e = calc-state.at("index", default: (:)).at(target.id, default: (amount: 0))
-            callout([Querverweis:], [Die Leistungen bauen auf AP #target.id »#target.name« auf (dort kalkuliert mit #cm.fmt-money(e.amount), #cm.fmt-pct(cm.share-bp(e.amount, calc-state.at("direct", default: 0))) der Direktkosten).])
-          })
+          content-motif(
+            ..(if v2 { (scope: xref-scope-v2) } else { (:) }),
+            draw: (ctx, body) => {
+              let calc-state = ctx.at("calc", default: (:))
+              let e = calc-state.at("index", default: (:)).at(target.id, default: (amount: 0))
+              callout([Querverweis:], [Die Leistungen bauen auf AP #target.id »#target.name« auf (dort kalkuliert mit #cm.fmt-money(e.amount), #cm.fmt-pct(cm.share-bp(e.amount, calc-state.at("direct", default: 0))) der Direktkosten).])
+            },
+          )
         } else {
           callout([Querverweis:], [Die Leistungen bauen auf AP #target.id »#target.name« auf.])
         }
@@ -690,6 +762,7 @@
       } else {
         managed(
           "package",
+          ..(if v2 { (scope: pkg-direct-scope-v2) } else { (:) }),
           measure: measure,
           draw: (ctx, pub, view, body) => package-frame(depth, package-header(
             depth, id, name, pub.signal, plan, ctx.at("calc", default: (:)).at("direct", default: 0), cx,
@@ -699,17 +772,24 @@
       }
     } else if kind == "render" {
       motifs += 1
-      let kpi = content-motif(draw: (ctx, body) => block(below: 0.7em, text(size: 8pt, fill: col-muted)[
-        Kennzahl aus der Gesamtkalkulation: Anteil dieses Teilpakets an den Direktkosten
-        #cm.fmt-pct(cm.share-bp(amount, ctx.at("calc", default: (:)).at("direct", default: 0))).
-      ]))
+      let kpi = content-motif(
+        ..(if v2 { (scope: pkg-direct-scope-v2) } else { (:) }),
+        draw: (ctx, body) => block(below: 0.7em, text(size: 8pt, fill: col-muted)[
+          Kennzahl aus der Gesamtkalkulation: Anteil dieses Teilpakets an den Direktkosten
+          #cm.fmt-pct(cm.share-bp(amount, ctx.at("calc", default: (:)).at("direct", default: 0))).
+        ]),
+      )
       package-frame(depth, static-header + kpi + inner)
     } else {
       package-frame(depth, static-header + inner)
     }
     if is-prov {
       motifs += 1
-      node = plain(scope: ctx => apply-spec(ctx, pv), measure: cm.pass-through, node)
+      node = if v2 {
+        plain(scope: provider-scope-v2(pv), node)
+      } else {
+        plain(scope: ctx => apply-spec(ctx, pv), measure: cm.pass-through, node)
+      }
     }
 
     (s, node, (
@@ -836,7 +916,9 @@
   }
 
   // --- Kalkulationsübersicht (render-only, reads the global state) ----------------------
-  let summary = content-motif(draw: (ctx, body) => {
+  let summary = content-motif(
+    ..(if v2 { (scope: summary-scope-v2) } else { (:) }),
+    draw: (ctx, body) => {
     let c = ctx.at("calc", default: (:))
     let direct = c.at("direct", default: 0)
     let chain = c.at("chain", default: (direct,) + ((empty-figure,) * K))
