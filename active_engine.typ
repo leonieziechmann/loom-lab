@@ -30,10 +30,10 @@
 #let default-loom = construct-loom(<bench-suite>)
 #let weave = default-loom.weave
 #let motif = default-loom.motif
-#let prebuild-motif = default-loom.prebuild-motif
+#let prebuild-motif = default-loom.at("prebuild-motif", default: none)
 
 #let managed-motif = motif.managed
-#let compute-motif = motif.compute
-#let content-motif = motif.content
-#let data-motif = motif.data
+#let compute-motif = motif.at("compute", default: none)
+#let content-motif = motif.at("content", default: none)
+#let data-motif = motif.at("data", default: none)
 #let plain-motif = motif.plain
