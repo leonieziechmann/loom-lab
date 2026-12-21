@@ -1,0 +1,25 @@
+# Experiment 001: comemo-get-put
+
+- **Datum:** 2026-12-20
+- **Hypothese:** Statt Funktionsaufrufe mit aufwendiger Userland-Buchführung (Dirty-Flags, `old`-State-Tree, `delta`/`diff`) manuell einzusparen, sollte eine reine Comemo-First-Engine mit (1) `get`/`put`-Zwei-Kontext-Trennung (`self-ctx` für das Motif selbst, `child-env` für die Kinder), (2) winzigen `watch`-geslicten Parametern und (3) in `metadata(...)` geboxten Nicht-Blatt-Subtrees sowohl `subscription-poc` als auch `escalating` (inkl. Lokal-Store) deutlich schlagen — in Kaltkompilierung, `typst watch` und RAM.
+- **Aufbau:**
+  - `micro_probe.py`: Isolierte `comemo`-Messungen für geboxte Subtrees (`metadata(node)`), Slicing-Datenstrukturen (Dict vs. Array) und Boxing-Break-even (`N = 5, 30, 200`).
+  - `motifs.typ`, `engine.typ`, `runtime.typ` (56 Zeilen Fixpunktschleife ohne Dirty-Tracking!): Zwei-Kontext-Engine mit `get` (Self-Kontext) und `put` (Child-Kontext, sowohl deklarativ via `from(...)` als auch funktional via `put-fn(...)` über `tracker.eval-scope`), Blatt-Fast-Path (inline `eval-measure`) und `metadata`-Boxen für Nicht-Blatt-Knoten (`eval-node` und `construct-motif`).
+  - `local_fixpoint_gp.typ`, `runner_exp001.typ`, `bench_watch.py`, `bench_cold_and_ctx.py`: Direkter Vergleich auf Benchmark 11 (`11_local_fixpoint`) mit `links=0`, `links=0.3` und `links=0.3, context-entries=500`, inkl. `<bench-actual> == <bench-expected>` und SHA-256-PDF-Parität gegen `escalating`.
+- **Ergebnis:**
+  - **Parität:** `actual == expected` OK und **bit-identisches PDF** in allen Konfigurationen.
+  - **Mikro-Probe (15 Runden, 40 Subtrees × 15 Blätter):** Raw+BigCtx `55,4 ms` → Raw+TinyCtx `24,1 ms` → Boxed+TinyCtx `20,2 ms` (~7× weniger Netto-Zeit nach ~14 ms Typst-Basis); 1 Slice kostet ~8 µs; Boxing lohnt bereits ab `N = 5` bei wiederholter Übergabe (`N = 200`: >3× weniger Netto-Hash-Zeit).
+  - **Kaltkompilierung (ohne `--timings`, Median aus 5 Läufen, Core 3):**
+    - `links=0, ctx=0`: `escalating (local)` **599,2 ms**, `subscription-poc` **686,1 ms**, `exp001 (decl/fn)` **515,0 / 517,3 ms** (−14 % vs. `escalating`).
+    - `links=0.3, ctx=0`: `escalating (local)` **940,6 ms**, `subscription-poc` **795,7 ms**, `exp001 (decl/fn)` **560,1 / 556,0 ms** (**1,69× schneller** als `escalating`).
+    - `links=0.3, ctx=500`: `escalating (local)` **2355,3 ms**, `subscription-poc` **815,9 ms**, `exp001 (decl/fn)` **556,8 / 567,1 ms** (**4,23× schneller** als `escalating`, praktisch +0 ms Overhead durch 500 ungenutzte Kontext-Einträge!).
+  - **Watch X-Ray (`links=0.3, ctx=0`):**
+    - `basis` Weave: `escalating` **740,3 ms**, `subscription-poc` **558,2 ms**, `exp001 (decl/fn)` **241,2 / 301,4 ms**.
+    - `text-2` Weave: `escalating` **45,5 ms**, `subscription-poc` **74,4 ms**, `exp001 (decl/fn)` **14,8 / 15,6 ms**.
+    - `signal-1` Weave: `escalating` **76,8 ms**, `subscription-poc` **87,5 ms**, `exp001 (decl/fn)` **20,0 / 20,0 ms**.
+    - `end-1` Watch / Weave: `escalating` **657,3 / 575,1 ms**, `subscription-poc` **223,5 / 130,5 ms**, `exp001 (decl/fn)` **116,0 / 36,5 ms** (**15,8× schnellerer Weave** als `escalating`, **3,6× schneller** als `subscription-poc`).
+    - `end-1` bei `ctx=500`: `escalating` **1960,0 / 1860,8 ms** vs. `exp001` **125,9 / 38,5 ms** (**48,3× schnellerer Weave**).
+    - RAM (`VmHWM`, `links=0.3`): `escalating` **303,9 MiB**, `subscription-poc` **220,6 MiB**, `exp001` **169,4 MiB** (−44 % vs. `escalating`).
+- **Erkenntnisse für `LEARNINGS.md`:**
+  - Reine Comemo-First-Architektur (ohne Dirty-Tracking, ohne `old`-State-Tree, ohne `round`-Argument) übertrifft manuelles Dirty-Tracking sogar in der Anzahl der ausgeführten `measure`/`draw`-Aufrufe (`end-1`: 484 vs. 573 Measure, 80 vs. 111 Draw), weil `comemo` ganze geboxte Subtrees (`eval-node`, `construct-motif`) automatisch überspringt.
+  - `get`/`put` mit zwei getrennten Kontexten (`self-ctx` vs. `child-env`) + statische Shadowing-Subtraktion halten `self-ctx` und `watch` minimal; der Gewinn entsteht nahezu vollständig durch kleine Parameter + geboxte Subtrees (`put-mode=decl` und `put-mode=fn` sind fast gleich schnell).

@@ -1,0 +1,27 @@
+# Experiment 002: hierarchical-scaling
+
+- **Datum:** 2026-12-20
+- **Hypothese:** Durch eine balancierte $B=8$-Baumhierarchie + `metadata`-geboxten Merkle-Kontext + schichtweise Auswertungsbegrenzung skaliert die `Weave`-Zeit unter `typst watch` proportional zur Änderungsreichweite $k$ ($O(k \log N)$) statt linear mit der AST-Größe $N$ ($O(N)$). Zudem prüfen wir direkt, ob explizites schichtweises Pruning (`hier-pruned` via Merkle-Diff + `intersect-slice`) schneller ist als rein funktionales hierarchisches `comemo` (`hier-comemo`).
+- **Aufbau:**
+  - `diag_s320_v2.py`: Testet `metadata(a) == metadata(b)` (direkt vs. `#let eq(a, b) = a == b`) und zerlegt flaches `exp001` bei `S = 20, 80, 320` in `P0 / P1 / P2 / Inj`.
+  - `merkle.typ`, `motifs.typ`, `engine_hier.typ`, `runtime_hier.typ`: Beliebig tiefe Watch-Trie-Algebra mit `box-watch`-Collapsing (Eltern übergeben eigene `metadata`-Buckets in O(1), fremde Cross-Links bleiben blattgenau ohne False Wake-ups), O(1)-memoisierte Box-Gleichheit `eq-box`, sowie zwei Phase-1-Strategien: `comemo` (stateless) vs. `pruned` (expliziter schichtweiser `intersect-slice`-Abbruch + `diff-merkle`).
+  - `local_fixpoint_hier.typ`, `runner_exp002.typ`, `bench_scaling.py`: Skalierungsmessungen auf Test 11 für `S = 20..320` bei festem `k=1` (`links=0` und `links=0.3`) sowie `reach k = 1..80` bei festem `S=160` inkl. SHA-256-PDF-Bit-Parität gegen `escalating`.
+- **Ergebnis:**
+  - **Parität:** Alle 4 Kombinationen (`comemo`/`pruned` × `links=0`/`0.3`) liefern `actual == expected` und **bit-identisches PDF** zu `escalating`.
+  - **Typst-Gleichheit (`N=2000` Dict, 2000 Vergleiche):** Direktes `m == m` kostet **86,4 ms** ($O(N)$ Deep-Compare!), memoisiertes `#let eq(a, b) = a == b` nur **17,7 ms** (~3,5 ms netto = **~20× schneller, O(1)** über den gecachten `Content`-Hash!).
+  - **Achse 1 (`links=0`, festes `k=1`, AST 16× größer: `S = 20 → 320`):**
+    - Flaches `exp001` `signal-1` Weave: **7,4 → 12,4 → 21,7 → 46,6 → 110,5 ms** (wächst 15×, `P1` 5,1 → 85,8 ms!).
+    - **`hier-comemo` `signal-1` Weave: 6,1 → 6,9 → 12,2 → 11,4 → 15,1 ms** (**7,3× schneller** als `flat` bei `S=320`; nur 2,5× Wachstum bei 16× größerem AST; `P0=1,4 / P1=10,8 / P2=2,1 / Inj=0,8 ms`!).
+    - **`hier-comemo` `text-1` Weave: 2,5 → 2,8 → 3,2 → 3,9 → 5,7 ms** (vs. 85,2 ms in `flat` — **15× schneller**!).
+  - **Achse 1b (`links=0.3`, festes `k=1`, `S = 40 → 160 → 320`):**
+    - `signal-1` Weave: `flat` **20,9 → 97,1 → 210,2 ms** vs. **`hier-comemo` 14,1 → 19,0 → 22,2 ms** (**9,5× schneller** bei `S=320` trotz ~100 zufälliger Cross-Links!).
+    - `end-1` Weave bei `S=320`: `flat` **266,7 ms** vs. **`hier-comemo` 166,4 ms** (trotz ~3× größerer echter Link-Reichweite durch `link-dir=back`).
+  - **Achse 2 (`S=160` fest, `links=0`, wachsende Reichweite `k = 1..80`):**
+    - `hier-comemo` Weave skaliert sauber proportional zur Reichweite $k$ bzw. den betroffenen `M-Calls`: `k=1` **12,1 ms** (64 MCalls) → `k=5` **19,3 ms** (189) → `k=10` **41,9 ms** (623) → `k=20` **74,8 ms** (1332) → `k=40` **228,8 ms** (3306) → `k=80` **314,4 ms** (5123).
+  - **`hier-comemo` vs. `hier-pruned`:**
+    - Beide führen **exakt dieselbe Anzahl `measure`-Aufrufe** aus (`S=320 signal-1`: 64 vs. 64; `S=320 end-1`: 1426 vs. 1426; `reach=1..80`: identisch!).
+    - **`hier-comemo` schlägt `hier-pruned` in JEDEM Messpunkt** (`S=320 basis`: 1273 vs. 1594 ms; `S=320 links=0.3 signal-1`: 22,2 vs. 36,3 ms; `end-1`: 166,4 vs. 207,5 ms), weil `diff-merkle` + `intersect-slice` im Typst-Userland teurer ist als der native ~2-µs-Hash-Check von `comemo` in Rust auf `metadata`-Boxen.
+- **Erkenntnisse für `LEARNINGS.md`:**
+  - `eq-box(a, b) = a == b` als O(1)-Gleichheitsprimitiv auf `metadata(...)` (direktes `==` ist O(N)).
+  - Wahres $O(k \log N)$-Scaling in Typst erfordert eine **hierarchische Baumstruktur + `metadata`-geboxten Merkle-Kontext** (`box-watch`-Collapsing für lokale Teilbäume, blattgenaue Slices für Cross-Links).
+  - Auf einem hierarchischen Merkle-Baum braucht es **kein explizites Userland-Layer-Pruning** (`diff`/`intersect`): reines `hier-comemo` bricht unveränderte Subtrees bereits an den obersten Layern automatisch in Rust ab und ist durchgehend 15–64 % schneller.

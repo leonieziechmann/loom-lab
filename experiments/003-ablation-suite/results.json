@@ -1,0 +1,3783 @@
+{
+  "parity": {
+    "0_base": true,
+    "1_+local": true,
+    "2_+chunk": true,
+    "3_+demand": true,
+    "4_+lazy": true,
+    "5_local+chunk": true,
+    "6_loc+chk+dem": true,
+    "7_all": true
+  },
+  "cold": {
+    "S40_l0_c0": {
+      "escalating": 599.0,
+      "0_base": 505.6,
+      "1_+local": 519.2,
+      "2_+chunk": 519.8,
+      "3_+demand": 516.8,
+      "4_+lazy": 534.4,
+      "5_local+chunk": 504.1,
+      "6_loc+chk+dem": 505.4,
+      "7_all": 503.9
+    },
+    "S40_l03_c0": {
+      "escalating": 933.6,
+      "0_base": 557.8,
+      "1_+local": 524.4,
+      "2_+chunk": 559.0,
+      "3_+demand": 564.3,
+      "4_+lazy": 578.0,
+      "5_local+chunk": 530.3,
+      "6_loc+chk+dem": 527.3,
+      "7_all": 537.7
+    },
+    "S40_l03_c500": {
+      "escalating": 2405.6,
+      "0_base": 558.0,
+      "1_+local": 546.0,
+      "2_+chunk": 565.1,
+      "3_+demand": 573.6,
+      "4_+lazy": 579.4,
+      "5_local+chunk": 554.0,
+      "6_loc+chk+dem": 535.6,
+      "7_all": 549.9
+    },
+    "S160_l03_c0": {
+      "escalating": 4130.8,
+      "0_base": 1850.5,
+      "1_+local": 1741.1,
+      "2_+chunk": 1924.9,
+      "3_+demand": 1872.2,
+      "4_+lazy": 2048.5,
+      "5_local+chunk": 1763.2,
+      "6_loc+chk+dem": 1770.9,
+      "7_all": 1826.7
+    }
+  },
+  "watch": {
+    "S40_l03_c0": {
+      "escalating": [
+        {
+          "total_ms": 950.83,
+          "eval_ms": 710.01,
+          "layout_ms": 211.12,
+          "iters": 2,
+          "pdf_ms": 29.11,
+          "weave_ms": 600.29,
+          "user_ms": 339.05,
+          "overhead_ms": 261.24,
+          "scope_calls": 7680,
+          "measure_calls": 7680,
+          "draw_calls": 512,
+          "hits": {
+            "S": 6489,
+            "M": 0,
+            "D": 471
+          },
+          "hit_ms": {
+            "S": 15.597,
+            "M": 0.0,
+            "D": 5.326
+          },
+          "call_ms": {
+            "S": 51.219,
+            "M": 280.909,
+            "D": 6.919
+          },
+          "events": 523744,
+          "eval_other_ms": 109.72,
+          "p0_ms": 62.3,
+          "p1_ms": 513.3,
+          "p2_ms": 23.1,
+          "inj_ms": 1.6,
+          "step": "basis",
+          "reported_ms": 950.8,
+          "hwm_mib": 186.2
+        },
+        {
+          "total_ms": 149.61,
+          "eval_ms": 80.04,
+          "layout_ms": 44.4,
+          "iters": 2,
+          "pdf_ms": 24.22,
+          "weave_ms": 65.41,
+          "user_ms": 23.97,
+          "overhead_ms": 41.44,
+          "scope_calls": 750,
+          "measure_calls": 750,
+          "draw_calls": 50,
+          "hits": {
+            "S": 722,
+            "M": 593,
+            "D": 48
+          },
+          "hit_ms": {
+            "S": 3.836,
+            "M": 8.95,
+            "D": 0.329
+          },
+          "call_ms": {
+            "S": 5.102,
+            "M": 17.893,
+            "D": 0.977
+          },
+          "events": 41480,
+          "eval_other_ms": 14.63,
+          "p0_ms": 1.3,
+          "p1_ms": 60.2,
+          "p2_ms": 3.2,
+          "inj_ms": 0.7,
+          "step": "signal-1",
+          "reported_ms": 149.6,
+          "hwm_mib": 186.2
+        },
+        {
+          "total_ms": 653.0,
+          "eval_ms": 585.29,
+          "layout_ms": 39.54,
+          "iters": 2,
+          "pdf_ms": 27.3,
+          "weave_ms": 569.98,
+          "user_ms": 372.89,
+          "overhead_ms": 197.08,
+          "scope_calls": 7218,
+          "measure_calls": 7218,
+          "draw_calls": 512,
+          "hits": {
+            "S": 6084,
+            "M": 45,
+            "D": 471
+          },
+          "hit_ms": {
+            "S": 14.09,
+            "M": 0.501,
+            "D": 5.599
+          },
+          "call_ms": {
+            "S": 53.998,
+            "M": 311.769,
+            "D": 7.127
+          },
+          "events": 288548,
+          "eval_other_ms": 15.31,
+          "p0_ms": 1.3,
+          "p1_ms": 547.8,
+          "p2_ms": 19.3,
+          "inj_ms": 1.6,
+          "step": "end-1",
+          "reported_ms": 653.0,
+          "hwm_mib": 264.1
+        },
+        {
+          "total_ms": 653.5,
+          "eval_ms": 601.22,
+          "layout_ms": 28.46,
+          "iters": 2,
+          "pdf_ms": 23.02,
+          "weave_ms": 586.47,
+          "user_ms": 386.27,
+          "overhead_ms": 200.21,
+          "scope_calls": 7217,
+          "measure_calls": 7217,
+          "draw_calls": 512,
+          "hits": {
+            "S": 6083,
+            "M": 44,
+            "D": 471
+          },
+          "hit_ms": {
+            "S": 17.881,
+            "M": 0.525,
+            "D": 5.682
+          },
+          "call_ms": {
+            "S": 58.896,
+            "M": 320.345,
+            "D": 7.026
+          },
+          "events": 282268,
+          "eval_other_ms": 14.75,
+          "p0_ms": 1.3,
+          "p1_ms": 564.8,
+          "p2_ms": 18.4,
+          "inj_ms": 2.0,
+          "step": "tail-1",
+          "reported_ms": 653.5,
+          "hwm_mib": 364.2
+        }
+      ],
+      "0_base": [
+        {
+          "total_ms": 619.37,
+          "eval_ms": 366.03,
+          "layout_ms": 222.55,
+          "iters": 2,
+          "pdf_ms": 29.9,
+          "weave_ms": 262.14,
+          "user_ms": 55.31,
+          "overhead_ms": 206.83,
+          "scope_calls": 0,
+          "measure_calls": 3894,
+          "draw_calls": 512,
+          "hits": {
+            "S": 0,
+            "M": 1540,
+            "D": 471
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 4.243,
+            "D": 3.643
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 50.0,
+            "D": 5.31
+          },
+          "events": 428632,
+          "eval_other_ms": 103.88,
+          "p0_ms": 76.6,
+          "p1_ms": 162.4,
+          "p2_ms": 17.5,
+          "inj_ms": 5.7,
+          "step": "basis",
+          "reported_ms": 619.3,
+          "hwm_mib": 128.3
+        },
+        {
+          "total_ms": 90.31,
+          "eval_ms": 37.93,
+          "layout_ms": 28.55,
+          "iters": 2,
+          "pdf_ms": 22.78,
+          "weave_ms": 24.31,
+          "user_ms": 3.23,
+          "overhead_ms": 21.08,
+          "scope_calls": 0,
+          "measure_calls": 55,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 33,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.125,
+            "D": 0.063
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.618,
+            "D": 0.611
+          },
+          "events": 59872,
+          "eval_other_ms": 13.62,
+          "p0_ms": 1.3,
+          "p1_ms": 17.2,
+          "p2_ms": 1.4,
+          "inj_ms": 4.5,
+          "step": "signal-1",
+          "reported_ms": 90.3,
+          "hwm_mib": 128.3
+        },
+        {
+          "total_ms": 131.27,
+          "eval_ms": 61.27,
+          "layout_ms": 44.21,
+          "iters": 2,
+          "pdf_ms": 24.91,
+          "weave_ms": 46.83,
+          "user_ms": 8.34,
+          "overhead_ms": 38.5,
+          "scope_calls": 0,
+          "measure_calls": 484,
+          "draw_calls": 80,
+          "hits": {
+            "S": 0,
+            "M": 189,
+            "D": 70
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.486,
+            "D": 0.562
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 6.919,
+            "D": 1.416
+          },
+          "events": 82174,
+          "eval_other_ms": 14.44,
+          "p0_ms": 1.4,
+          "p1_ms": 31.6,
+          "p2_ms": 9.4,
+          "inj_ms": 4.5,
+          "step": "end-1",
+          "reported_ms": 131.2,
+          "hwm_mib": 140.4
+        },
+        {
+          "total_ms": 97.4,
+          "eval_ms": 38.42,
+          "layout_ms": 33.07,
+          "iters": 2,
+          "pdf_ms": 25.12,
+          "weave_ms": 24.55,
+          "user_ms": 3.22,
+          "overhead_ms": 21.33,
+          "scope_calls": 0,
+          "measure_calls": 51,
+          "draw_calls": 10,
+          "hits": {
+            "S": 0,
+            "M": 25,
+            "D": 8
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.075,
+            "D": 0.046
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.506,
+            "D": 0.714
+          },
+          "events": 60876,
+          "eval_other_ms": 13.88,
+          "p0_ms": 1.5,
+          "p1_ms": 17.2,
+          "p2_ms": 1.5,
+          "inj_ms": 4.3,
+          "step": "tail-1",
+          "reported_ms": 97.4,
+          "hwm_mib": 151.3
+        }
+      ],
+      "1_+local": [
+        {
+          "total_ms": 540.84,
+          "eval_ms": 298.71,
+          "layout_ms": 212.76,
+          "iters": 2,
+          "pdf_ms": 28.81,
+          "weave_ms": 200.76,
+          "user_ms": 40.23,
+          "overhead_ms": 160.53,
+          "scope_calls": 0,
+          "measure_calls": 4338,
+          "draw_calls": 512,
+          "hits": {
+            "S": 0,
+            "M": 2411,
+            "D": 471
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 3.407,
+            "D": 3.182
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 35.564,
+            "D": 4.668
+          },
+          "events": 389218,
+          "eval_other_ms": 97.95,
+          "p0_ms": 65.8,
+          "p1_ms": 117.5,
+          "p2_ms": 17.0,
+          "inj_ms": 0.5,
+          "step": "basis",
+          "reported_ms": 540.8,
+          "hwm_mib": 117.9
+        },
+        {
+          "total_ms": 73.68,
+          "eval_ms": 20.19,
+          "layout_ms": 30.01,
+          "iters": 2,
+          "pdf_ms": 22.82,
+          "weave_ms": 6.41,
+          "user_ms": 1.82,
+          "overhead_ms": 4.59,
+          "scope_calls": 0,
+          "measure_calls": 44,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 32,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.048,
+            "D": 0.065
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 1.195,
+            "D": 0.622
+          },
+          "events": 27310,
+          "eval_other_ms": 13.78,
+          "p0_ms": 1.4,
+          "p1_ms": 3.5,
+          "p2_ms": 1.3,
+          "inj_ms": 0.1,
+          "step": "signal-1",
+          "reported_ms": 73.7,
+          "hwm_mib": 117.9
+        },
+        {
+          "total_ms": 98.9,
+          "eval_ms": 29.23,
+          "layout_ms": 42.62,
+          "iters": 2,
+          "pdf_ms": 26.33,
+          "weave_ms": 14.47,
+          "user_ms": 3.52,
+          "overhead_ms": 10.95,
+          "scope_calls": 0,
+          "measure_calls": 284,
+          "draw_calls": 80,
+          "hits": {
+            "S": 0,
+            "M": 188,
+            "D": 70
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.239,
+            "D": 0.502
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.174,
+            "D": 1.348
+          },
+          "events": 41338,
+          "eval_other_ms": 14.76,
+          "p0_ms": 1.4,
+          "p1_ms": 9.3,
+          "p2_ms": 3.4,
+          "inj_ms": 0.4,
+          "step": "end-1",
+          "reported_ms": 98.9,
+          "hwm_mib": 126.0
+        },
+        {
+          "total_ms": 72.08,
+          "eval_ms": 19.45,
+          "layout_ms": 29.99,
+          "iters": 2,
+          "pdf_ms": 21.94,
+          "weave_ms": 5.91,
+          "user_ms": 1.15,
+          "overhead_ms": 4.75,
+          "scope_calls": 0,
+          "measure_calls": 40,
+          "draw_calls": 10,
+          "hits": {
+            "S": 0,
+            "M": 24,
+            "D": 8
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.034,
+            "D": 0.042
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.636,
+            "D": 0.515
+          },
+          "events": 28474,
+          "eval_other_ms": 13.55,
+          "p0_ms": 1.5,
+          "p1_ms": 2.9,
+          "p2_ms": 1.2,
+          "inj_ms": 0.4,
+          "step": "tail-1",
+          "reported_ms": 72.0,
+          "hwm_mib": 136.6
+        }
+      ],
+      "2_+chunk": [
+        {
+          "total_ms": 602.64,
+          "eval_ms": 357.87,
+          "layout_ms": 215.2,
+          "iters": 2,
+          "pdf_ms": 29.01,
+          "weave_ms": 253.04,
+          "user_ms": 49.55,
+          "overhead_ms": 203.49,
+          "scope_calls": 0,
+          "measure_calls": 3894,
+          "draw_calls": 512,
+          "hits": {
+            "S": 0,
+            "M": 1540,
+            "D": 471
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 3.952,
+            "D": 3.455
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 44.421,
+            "D": 5.131
+          },
+          "events": 432966,
+          "eval_other_ms": 104.83,
+          "p0_ms": 76.8,
+          "p1_ms": 154.6,
+          "p2_ms": 16.5,
+          "inj_ms": 5.3,
+          "step": "basis",
+          "reported_ms": 602.6,
+          "hwm_mib": 128.9
+        },
+        {
+          "total_ms": 89.15,
+          "eval_ms": 35.28,
+          "layout_ms": 30.19,
+          "iters": 2,
+          "pdf_ms": 22.87,
+          "weave_ms": 22.09,
+          "user_ms": 3.0,
+          "overhead_ms": 19.08,
+          "scope_calls": 0,
+          "measure_calls": 55,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 33,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.087,
+            "D": 0.06
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.29,
+            "D": 0.716
+          },
+          "events": 53556,
+          "eval_other_ms": 13.19,
+          "p0_ms": 1.8,
+          "p1_ms": 14.6,
+          "p2_ms": 1.2,
+          "inj_ms": 4.5,
+          "step": "signal-1",
+          "reported_ms": 89.1,
+          "hwm_mib": 128.9
+        },
+        {
+          "total_ms": 132.74,
+          "eval_ms": 62.55,
+          "layout_ms": 44.83,
+          "iters": 2,
+          "pdf_ms": 24.57,
+          "weave_ms": 47.83,
+          "user_ms": 11.33,
+          "overhead_ms": 36.51,
+          "scope_calls": 0,
+          "measure_calls": 484,
+          "draw_calls": 80,
+          "hits": {
+            "S": 0,
+            "M": 189,
+            "D": 70
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.418,
+            "D": 0.542
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 9.93,
+            "D": 1.396
+          },
+          "events": 80598,
+          "eval_other_ms": 14.72,
+          "p0_ms": 2.2,
+          "p1_ms": 36.9,
+          "p2_ms": 3.6,
+          "inj_ms": 5.1,
+          "step": "end-1",
+          "reported_ms": 132.7,
+          "hwm_mib": 140.7
+        },
+        {
+          "total_ms": 98.54,
+          "eval_ms": 36.33,
+          "layout_ms": 35.27,
+          "iters": 2,
+          "pdf_ms": 26.15,
+          "weave_ms": 22.91,
+          "user_ms": 2.94,
+          "overhead_ms": 19.97,
+          "scope_calls": 0,
+          "measure_calls": 51,
+          "draw_calls": 10,
+          "hits": {
+            "S": 0,
+            "M": 25,
+            "D": 8
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.06,
+            "D": 0.057
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.336,
+            "D": 0.605
+          },
+          "events": 55522,
+          "eval_other_ms": 13.42,
+          "p0_ms": 2.0,
+          "p1_ms": 15.5,
+          "p2_ms": 1.1,
+          "inj_ms": 4.3,
+          "step": "tail-1",
+          "reported_ms": 98.5,
+          "hwm_mib": 151.9
+        }
+      ],
+      "3_+demand": [
+        {
+          "total_ms": 581.28,
+          "eval_ms": 336.61,
+          "layout_ms": 215.3,
+          "iters": 2,
+          "pdf_ms": 28.8,
+          "weave_ms": 239.03,
+          "user_ms": 50.15,
+          "overhead_ms": 188.88,
+          "scope_calls": 0,
+          "measure_calls": 3894,
+          "draw_calls": 512,
+          "hits": {
+            "S": 0,
+            "M": 1540,
+            "D": 471
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 4.035,
+            "D": 3.426
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 45.106,
+            "D": 5.044
+          },
+          "events": 416040,
+          "eval_other_ms": 97.58,
+          "p0_ms": 72.1,
+          "p1_ms": 146.7,
+          "p2_ms": 17.0,
+          "inj_ms": 3.2,
+          "step": "basis",
+          "reported_ms": 581.2,
+          "hwm_mib": 127.3
+        },
+        {
+          "total_ms": 87.95,
+          "eval_ms": 35.02,
+          "layout_ms": 29.22,
+          "iters": 2,
+          "pdf_ms": 22.94,
+          "weave_ms": 22.5,
+          "user_ms": 3.15,
+          "overhead_ms": 19.34,
+          "scope_calls": 0,
+          "measure_calls": 55,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 33,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.113,
+            "D": 0.07
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.434,
+            "D": 0.715
+          },
+          "events": 47276,
+          "eval_other_ms": 12.52,
+          "p0_ms": 1.4,
+          "p1_ms": 16.8,
+          "p2_ms": 1.6,
+          "inj_ms": 2.7,
+          "step": "signal-1",
+          "reported_ms": 87.9,
+          "hwm_mib": 127.3
+        },
+        {
+          "total_ms": 125.94,
+          "eval_ms": 56.39,
+          "layout_ms": 43.35,
+          "iters": 2,
+          "pdf_ms": 25.49,
+          "weave_ms": 42.29,
+          "user_ms": 7.96,
+          "overhead_ms": 34.33,
+          "scope_calls": 0,
+          "measure_calls": 484,
+          "draw_calls": 80,
+          "hits": {
+            "S": 0,
+            "M": 189,
+            "D": 70
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.4,
+            "D": 0.521
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 6.589,
+            "D": 1.373
+          },
+          "events": 69578,
+          "eval_other_ms": 14.1,
+          "p0_ms": 1.6,
+          "p1_ms": 30.8,
+          "p2_ms": 7.0,
+          "inj_ms": 2.9,
+          "step": "end-1",
+          "reported_ms": 125.9,
+          "hwm_mib": 139.9
+        },
+        {
+          "total_ms": 90.91,
+          "eval_ms": 35.9,
+          "layout_ms": 31.86,
+          "iters": 2,
+          "pdf_ms": 22.16,
+          "weave_ms": 22.54,
+          "user_ms": 3.17,
+          "overhead_ms": 19.37,
+          "scope_calls": 0,
+          "measure_calls": 51,
+          "draw_calls": 10,
+          "hits": {
+            "S": 0,
+            "M": 25,
+            "D": 8
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.073,
+            "D": 0.046
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.546,
+            "D": 0.623
+          },
+          "events": 48280,
+          "eval_other_ms": 13.35,
+          "p0_ms": 1.7,
+          "p1_ms": 16.7,
+          "p2_ms": 1.4,
+          "inj_ms": 2.8,
+          "step": "tail-1",
+          "reported_ms": 90.9,
+          "hwm_mib": 151.3
+        }
+      ],
+      "4_+lazy": [
+        {
+          "total_ms": 603.51,
+          "eval_ms": 358.44,
+          "layout_ms": 215.75,
+          "iters": 2,
+          "pdf_ms": 28.67,
+          "weave_ms": 263.81,
+          "user_ms": 49.56,
+          "overhead_ms": 214.25,
+          "scope_calls": 0,
+          "measure_calls": 3894,
+          "draw_calls": 512,
+          "hits": {
+            "S": 0,
+            "M": 1540,
+            "D": 471
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 3.438,
+            "D": 3.039
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 44.967,
+            "D": 4.596
+          },
+          "events": 437144,
+          "eval_other_ms": 94.63,
+          "p0_ms": 68.8,
+          "p1_ms": 171.6,
+          "p2_ms": 17.0,
+          "inj_ms": 6.3,
+          "step": "basis",
+          "reported_ms": 603.5,
+          "hwm_mib": 130.7
+        },
+        {
+          "total_ms": 103.76,
+          "eval_ms": 48.42,
+          "layout_ms": 30.84,
+          "iters": 2,
+          "pdf_ms": 23.75,
+          "weave_ms": 35.18,
+          "user_ms": 3.37,
+          "overhead_ms": 31.82,
+          "scope_calls": 0,
+          "measure_calls": 55,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 33,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.09,
+            "D": 0.072
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.696,
+            "D": 0.67
+          },
+          "events": 50458,
+          "eval_other_ms": 13.24,
+          "p0_ms": 1.3,
+          "p1_ms": 26.6,
+          "p2_ms": 1.5,
+          "inj_ms": 5.8,
+          "step": "signal-1",
+          "reported_ms": 103.7,
+          "hwm_mib": 130.7
+        },
+        {
+          "total_ms": 143.9,
+          "eval_ms": 72.65,
+          "layout_ms": 45.33,
+          "iters": 2,
+          "pdf_ms": 25.13,
+          "weave_ms": 58.04,
+          "user_ms": 12.18,
+          "overhead_ms": 45.86,
+          "scope_calls": 0,
+          "measure_calls": 484,
+          "draw_calls": 80,
+          "hits": {
+            "S": 0,
+            "M": 189,
+            "D": 70
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.404,
+            "D": 0.648
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 10.676,
+            "D": 1.503
+          },
+          "events": 74976,
+          "eval_other_ms": 14.61,
+          "p0_ms": 1.6,
+          "p1_ms": 46.8,
+          "p2_ms": 3.9,
+          "inj_ms": 5.8,
+          "step": "end-1",
+          "reported_ms": 143.9,
+          "hwm_mib": 143.1
+        },
+        {
+          "total_ms": 101.03,
+          "eval_ms": 47.06,
+          "layout_ms": 30.71,
+          "iters": 2,
+          "pdf_ms": 22.41,
+          "weave_ms": 33.13,
+          "user_ms": 3.37,
+          "overhead_ms": 29.76,
+          "scope_calls": 0,
+          "measure_calls": 51,
+          "draw_calls": 10,
+          "hits": {
+            "S": 0,
+            "M": 25,
+            "D": 8
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.091,
+            "D": 0.048
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.782,
+            "D": 0.584
+          },
+          "events": 51364,
+          "eval_other_ms": 13.93,
+          "p0_ms": 1.4,
+          "p1_ms": 25.0,
+          "p2_ms": 1.3,
+          "inj_ms": 5.4,
+          "step": "tail-1",
+          "reported_ms": 101.0,
+          "hwm_mib": 154.7
+        }
+      ],
+      "5_local+chunk": [
+        {
+          "total_ms": 572.97,
+          "eval_ms": 308.62,
+          "layout_ms": 234.19,
+          "iters": 2,
+          "pdf_ms": 29.58,
+          "weave_ms": 215.25,
+          "user_ms": 42.1,
+          "overhead_ms": 173.15,
+          "scope_calls": 0,
+          "measure_calls": 4338,
+          "draw_calls": 512,
+          "hits": {
+            "S": 0,
+            "M": 2411,
+            "D": 471
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 3.606,
+            "D": 3.459
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 37.108,
+            "D": 4.994
+          },
+          "events": 390592,
+          "eval_other_ms": 93.37,
+          "p0_ms": 72.5,
+          "p1_ms": 125.6,
+          "p2_ms": 16.7,
+          "inj_ms": 0.4,
+          "step": "basis",
+          "reported_ms": 572.9,
+          "hwm_mib": 118.2
+        },
+        {
+          "total_ms": 75.1,
+          "eval_ms": 20.86,
+          "layout_ms": 28.92,
+          "iters": 2,
+          "pdf_ms": 24.44,
+          "weave_ms": 6.49,
+          "user_ms": 1.9,
+          "overhead_ms": 4.59,
+          "scope_calls": 0,
+          "measure_calls": 44,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 32,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.05,
+            "D": 0.075
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 1.158,
+            "D": 0.741
+          },
+          "events": 26908,
+          "eval_other_ms": 14.37,
+          "p0_ms": 1.7,
+          "p1_ms": 3.3,
+          "p2_ms": 1.3,
+          "inj_ms": 0.2,
+          "step": "signal-1",
+          "reported_ms": 75.1,
+          "hwm_mib": 118.2
+        },
+        {
+          "total_ms": 95.77,
+          "eval_ms": 28.04,
+          "layout_ms": 42.34,
+          "iters": 2,
+          "pdf_ms": 24.58,
+          "weave_ms": 14.36,
+          "user_ms": 3.25,
+          "overhead_ms": 11.11,
+          "scope_calls": 0,
+          "measure_calls": 284,
+          "draw_calls": 80,
+          "hits": {
+            "S": 0,
+            "M": 188,
+            "D": 70
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.24,
+            "D": 0.502
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.028,
+            "D": 1.224
+          },
+          "events": 41564,
+          "eval_other_ms": 13.68,
+          "p0_ms": 1.7,
+          "p1_ms": 8.9,
+          "p2_ms": 3.3,
+          "inj_ms": 0.4,
+          "step": "end-1",
+          "reported_ms": 95.7,
+          "hwm_mib": 125.6
+        },
+        {
+          "total_ms": 73.63,
+          "eval_ms": 19.11,
+          "layout_ms": 30.86,
+          "iters": 2,
+          "pdf_ms": 22.92,
+          "weave_ms": 5.98,
+          "user_ms": 1.15,
+          "overhead_ms": 4.83,
+          "scope_calls": 0,
+          "measure_calls": 40,
+          "draw_calls": 10,
+          "hits": {
+            "S": 0,
+            "M": 24,
+            "D": 8
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.033,
+            "D": 0.042
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.627,
+            "D": 0.523
+          },
+          "events": 28242,
+          "eval_other_ms": 13.13,
+          "p0_ms": 1.8,
+          "p1_ms": 2.9,
+          "p2_ms": 0.9,
+          "inj_ms": 0.4,
+          "step": "tail-1",
+          "reported_ms": 73.6,
+          "hwm_mib": 136.9
+        }
+      ],
+      "6_loc+chk+dem": [
+        {
+          "total_ms": 564.13,
+          "eval_ms": 313.39,
+          "layout_ms": 222.11,
+          "iters": 2,
+          "pdf_ms": 27.95,
+          "weave_ms": 214.62,
+          "user_ms": 42.25,
+          "overhead_ms": 172.38,
+          "scope_calls": 0,
+          "measure_calls": 4338,
+          "draw_calls": 512,
+          "hits": {
+            "S": 0,
+            "M": 2411,
+            "D": 471
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 3.67,
+            "D": 3.374
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 37.29,
+            "D": 4.958
+          },
+          "events": 390566,
+          "eval_other_ms": 98.77,
+          "p0_ms": 73.1,
+          "p1_ms": 124.8,
+          "p2_ms": 16.3,
+          "inj_ms": 0.4,
+          "step": "basis",
+          "reported_ms": 564.1,
+          "hwm_mib": 118.2
+        },
+        {
+          "total_ms": 72.26,
+          "eval_ms": 19.68,
+          "layout_ms": 29.04,
+          "iters": 2,
+          "pdf_ms": 22.71,
+          "weave_ms": 5.8,
+          "user_ms": 1.46,
+          "overhead_ms": 4.34,
+          "scope_calls": 0,
+          "measure_calls": 44,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 32,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.054,
+            "D": 0.059
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.829,
+            "D": 0.634
+          },
+          "events": 26902,
+          "eval_other_ms": 13.88,
+          "p0_ms": 1.7,
+          "p1_ms": 2.8,
+          "p2_ms": 1.1,
+          "inj_ms": 0.1,
+          "step": "signal-1",
+          "reported_ms": 72.2,
+          "hwm_mib": 118.2
+        },
+        {
+          "total_ms": 99.25,
+          "eval_ms": 29.34,
+          "layout_ms": 42.95,
+          "iters": 2,
+          "pdf_ms": 26.15,
+          "weave_ms": 14.66,
+          "user_ms": 3.37,
+          "overhead_ms": 11.3,
+          "scope_calls": 0,
+          "measure_calls": 284,
+          "draw_calls": 80,
+          "hits": {
+            "S": 0,
+            "M": 188,
+            "D": 70
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.273,
+            "D": 0.481
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.105,
+            "D": 1.262
+          },
+          "events": 41536,
+          "eval_other_ms": 14.67,
+          "p0_ms": 1.8,
+          "p1_ms": 9.2,
+          "p2_ms": 3.3,
+          "inj_ms": 0.4,
+          "step": "end-1",
+          "reported_ms": 99.2,
+          "hwm_mib": 126.2
+        },
+        {
+          "total_ms": 74.27,
+          "eval_ms": 20.33,
+          "layout_ms": 30.97,
+          "iters": 2,
+          "pdf_ms": 22.14,
+          "weave_ms": 6.21,
+          "user_ms": 1.29,
+          "overhead_ms": 4.92,
+          "scope_calls": 0,
+          "measure_calls": 40,
+          "draw_calls": 10,
+          "hits": {
+            "S": 0,
+            "M": 24,
+            "D": 8
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.041,
+            "D": 0.045
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.746,
+            "D": 0.549
+          },
+          "events": 28124,
+          "eval_other_ms": 14.12,
+          "p0_ms": 1.8,
+          "p1_ms": 3.1,
+          "p2_ms": 1.0,
+          "inj_ms": 0.3,
+          "step": "tail-1",
+          "reported_ms": 74.2,
+          "hwm_mib": 136.8
+        }
+      ],
+      "7_all": [
+        {
+          "total_ms": 552.48,
+          "eval_ms": 310.52,
+          "layout_ms": 213.37,
+          "iters": 2,
+          "pdf_ms": 28.0,
+          "weave_ms": 215.06,
+          "user_ms": 40.44,
+          "overhead_ms": 174.63,
+          "scope_calls": 0,
+          "measure_calls": 4338,
+          "draw_calls": 512,
+          "hits": {
+            "S": 0,
+            "M": 2411,
+            "D": 471
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 2.973,
+            "D": 3.255
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 34.851,
+            "D": 5.585
+          },
+          "events": 407288,
+          "eval_other_ms": 95.46,
+          "p0_ms": 68.4,
+          "p1_ms": 129.4,
+          "p2_ms": 16.6,
+          "inj_ms": 0.7,
+          "step": "basis",
+          "reported_ms": 552.5,
+          "hwm_mib": 121.1
+        },
+        {
+          "total_ms": 71.53,
+          "eval_ms": 19.03,
+          "layout_ms": 29.27,
+          "iters": 2,
+          "pdf_ms": 22.34,
+          "weave_ms": 5.68,
+          "user_ms": 1.27,
+          "overhead_ms": 4.41,
+          "scope_calls": 0,
+          "measure_calls": 44,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 32,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.05,
+            "D": 0.058
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.63,
+            "D": 0.641
+          },
+          "events": 27224,
+          "eval_other_ms": 13.36,
+          "p0_ms": 1.6,
+          "p1_ms": 2.9,
+          "p2_ms": 1.1,
+          "inj_ms": 0.1,
+          "step": "signal-1",
+          "reported_ms": 71.5,
+          "hwm_mib": 121.1
+        },
+        {
+          "total_ms": 97.91,
+          "eval_ms": 30.24,
+          "layout_ms": 42.57,
+          "iters": 2,
+          "pdf_ms": 24.22,
+          "weave_ms": 15.36,
+          "user_ms": 3.34,
+          "overhead_ms": 12.02,
+          "scope_calls": 0,
+          "measure_calls": 284,
+          "draw_calls": 80,
+          "hits": {
+            "S": 0,
+            "M": 188,
+            "D": 70
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.242,
+            "D": 0.503
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.11,
+            "D": 1.233
+          },
+          "events": 42870,
+          "eval_other_ms": 14.87,
+          "p0_ms": 1.8,
+          "p1_ms": 9.9,
+          "p2_ms": 3.3,
+          "inj_ms": 0.5,
+          "step": "end-1",
+          "reported_ms": 97.9,
+          "hwm_mib": 127.5
+        },
+        {
+          "total_ms": 76.43,
+          "eval_ms": 20.81,
+          "layout_ms": 31.72,
+          "iters": 2,
+          "pdf_ms": 23.05,
+          "weave_ms": 6.36,
+          "user_ms": 1.26,
+          "overhead_ms": 5.09,
+          "scope_calls": 0,
+          "measure_calls": 40,
+          "draw_calls": 10,
+          "hits": {
+            "S": 0,
+            "M": 24,
+            "D": 8
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.031,
+            "D": 0.051
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.725,
+            "D": 0.537
+          },
+          "events": 28524,
+          "eval_other_ms": 14.45,
+          "p0_ms": 1.8,
+          "p1_ms": 3.1,
+          "p2_ms": 1.0,
+          "inj_ms": 0.4,
+          "step": "tail-1",
+          "reported_ms": 76.4,
+          "hwm_mib": 138.6
+        }
+      ]
+    },
+    "S160_l0_c0": {
+      "escalating": [
+        {
+          "total_ms": 2173.34,
+          "eval_ms": 1235.58,
+          "layout_ms": 825.38,
+          "iters": 2,
+          "pdf_ms": 109.64,
+          "weave_ms": 899.09,
+          "user_ms": 445.62,
+          "overhead_ms": 453.47,
+          "scope_calls": 9585,
+          "measure_calls": 9593,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 8341,
+            "M": 0,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 16.027,
+            "M": 0.0,
+            "D": 18.539
+          },
+          "call_ms": {
+            "S": 70.592,
+            "M": 349.927,
+            "D": 25.098
+          },
+          "events": 1105880,
+          "eval_other_ms": 336.49,
+          "p0_ms": 155.2,
+          "p1_ms": 662.2,
+          "p2_ms": 81.3,
+          "inj_ms": 0.4,
+          "step": "basis",
+          "reported_ms": 2170.0,
+          "hwm_mib": 379.3
+        },
+        {
+          "total_ms": 321.7,
+          "eval_ms": 131.47,
+          "layout_ms": 103.63,
+          "iters": 2,
+          "pdf_ms": 84.72,
+          "weave_ms": 88.26,
+          "user_ms": 17.51,
+          "overhead_ms": 70.75,
+          "scope_calls": 702,
+          "measure_calls": 710,
+          "draw_calls": 2,
+          "hits": {
+            "S": 702,
+            "M": 706,
+            "D": 0
+          },
+          "hit_ms": {
+            "S": 3.544,
+            "M": 11.618,
+            "D": 0.0
+          },
+          "call_ms": {
+            "S": 3.544,
+            "M": 12.002,
+            "D": 1.96
+          },
+          "events": 93212,
+          "eval_other_ms": 43.21,
+          "p0_ms": 2.6,
+          "p1_ms": 76.8,
+          "p2_ms": 8.5,
+          "inj_ms": 0.3,
+          "step": "text-1",
+          "reported_ms": 321.7,
+          "hwm_mib": 379.3
+        },
+        {
+          "total_ms": 346.48,
+          "eval_ms": 144.51,
+          "layout_ms": 111.94,
+          "iters": 2,
+          "pdf_ms": 88.19,
+          "weave_ms": 99.6,
+          "user_ms": 22.78,
+          "overhead_ms": 76.83,
+          "scope_calls": 738,
+          "measure_calls": 746,
+          "draw_calls": 170,
+          "hits": {
+            "S": 732,
+            "M": 705,
+            "D": 168
+          },
+          "hit_ms": {
+            "S": 3.268,
+            "M": 9.992,
+            "D": 0.858
+          },
+          "call_ms": {
+            "S": 3.592,
+            "M": 16.159,
+            "D": 3.026
+          },
+          "events": 99380,
+          "eval_other_ms": 44.91,
+          "p0_ms": 2.8,
+          "p1_ms": 83.9,
+          "p2_ms": 12.5,
+          "inj_ms": 0.3,
+          "step": "signal-1",
+          "reported_ms": 346.4,
+          "hwm_mib": 413.4
+        }
+      ],
+      "0_base": [
+        {
+          "total_ms": 1871.38,
+          "eval_ms": 934.24,
+          "layout_ms": 815.58,
+          "iters": 2,
+          "pdf_ms": 118.43,
+          "weave_ms": 637.45,
+          "user_ms": 128.55,
+          "overhead_ms": 508.91,
+          "scope_calls": 0,
+          "measure_calls": 9594,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 4825,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 15.238,
+            "D": 10.584
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 112.118,
+            "D": 16.43
+          },
+          "events": 1145978,
+          "eval_other_ms": 296.78,
+          "p0_ms": 215.2,
+          "p1_ms": 360.1,
+          "p2_ms": 58.7,
+          "inj_ms": 3.4,
+          "step": "basis",
+          "reported_ms": 1870.0,
+          "hwm_mib": 327.6
+        },
+        {
+          "total_ms": 265.4,
+          "eval_ms": 61.14,
+          "layout_ms": 118.04,
+          "iters": 2,
+          "pdf_ms": 84.3,
+          "weave_ms": 12.68,
+          "user_ms": 2.75,
+          "overhead_ms": 9.93,
+          "scope_calls": 0,
+          "measure_calls": 0,
+          "draw_calls": 2,
+          "hits": {
+            "S": 0,
+            "M": 0,
+            "D": 0
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 0.0
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 2.746
+          },
+          "events": 79102,
+          "eval_other_ms": 48.46,
+          "p0_ms": 4.7,
+          "p1_ms": 0.9,
+          "p2_ms": 5.4,
+          "inj_ms": 1.7,
+          "step": "text-1",
+          "reported_ms": 265.3,
+          "hwm_mib": 327.6
+        },
+        {
+          "total_ms": 316.71,
+          "eval_ms": 103.4,
+          "layout_ms": 114.77,
+          "iters": 2,
+          "pdf_ms": 96.58,
+          "weave_ms": 57.71,
+          "user_ms": 10.31,
+          "overhead_ms": 47.4,
+          "scope_calls": 0,
+          "measure_calls": 50,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 33,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.413,
+            "D": 0.098
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 8.026,
+            "D": 2.285
+          },
+          "events": 120966,
+          "eval_other_ms": 45.69,
+          "p0_ms": 4.1,
+          "p1_ms": 45.2,
+          "p2_ms": 4.7,
+          "inj_ms": 3.6,
+          "step": "signal-1",
+          "reported_ms": 316.7,
+          "hwm_mib": 355.3
+        }
+      ],
+      "1_+local": [
+        {
+          "total_ms": 1766.29,
+          "eval_ms": 855.4,
+          "layout_ms": 792.63,
+          "iters": 2,
+          "pdf_ms": 115.14,
+          "weave_ms": 562.08,
+          "user_ms": 112.35,
+          "overhead_ms": 449.74,
+          "scope_calls": 0,
+          "measure_calls": 9585,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 4824,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 7.354,
+            "D": 18.781
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 87.966,
+            "D": 24.38
+          },
+          "events": 1074928,
+          "eval_other_ms": 293.32,
+          "p0_ms": 220.5,
+          "p1_ms": 273.7,
+          "p2_ms": 67.7,
+          "inj_ms": 0.1,
+          "step": "basis",
+          "reported_ms": 1770.0,
+          "hwm_mib": 304.9
+        },
+        {
+          "total_ms": 234.28,
+          "eval_ms": 46.05,
+          "layout_ms": 103.79,
+          "iters": 2,
+          "pdf_ms": 82.63,
+          "weave_ms": 6.4,
+          "user_ms": 1.81,
+          "overhead_ms": 4.59,
+          "scope_calls": 0,
+          "measure_calls": 0,
+          "draw_calls": 2,
+          "hits": {
+            "S": 0,
+            "M": 0,
+            "D": 0
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 0.0
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 1.809
+          },
+          "events": 79068,
+          "eval_other_ms": 39.65,
+          "p0_ms": 2.5,
+          "p1_ms": 0.1,
+          "p2_ms": 3.7,
+          "inj_ms": 0.1,
+          "step": "text-1",
+          "reported_ms": 234.2,
+          "hwm_mib": 304.9
+        },
+        {
+          "total_ms": 245.52,
+          "eval_ms": 50.56,
+          "layout_ms": 106.94,
+          "iters": 2,
+          "pdf_ms": 86.17,
+          "weave_ms": 10.45,
+          "user_ms": 2.77,
+          "overhead_ms": 7.68,
+          "scope_calls": 0,
+          "measure_calls": 41,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 32,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.056,
+            "D": 0.127
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.645,
+            "D": 2.123
+          },
+          "events": 82202,
+          "eval_other_ms": 40.11,
+          "p0_ms": 3.0,
+          "p1_ms": 2.8,
+          "p2_ms": 4.5,
+          "inj_ms": 0.1,
+          "step": "signal-1",
+          "reported_ms": 245.5,
+          "hwm_mib": 333.5
+        }
+      ],
+      "2_+chunk": [
+        {
+          "total_ms": 1940.75,
+          "eval_ms": 1027.86,
+          "layout_ms": 799.62,
+          "iters": 2,
+          "pdf_ms": 110.55,
+          "weave_ms": 714.47,
+          "user_ms": 123.12,
+          "overhead_ms": 591.35,
+          "scope_calls": 0,
+          "measure_calls": 9594,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 4825,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 14.015,
+            "D": 10.487
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 107.117,
+            "D": 16.008
+          },
+          "events": 1165174,
+          "eval_other_ms": 313.39,
+          "p0_ms": 248.5,
+          "p1_ms": 405.1,
+          "p2_ms": 57.1,
+          "inj_ms": 3.8,
+          "step": "basis",
+          "reported_ms": 1940.0,
+          "hwm_mib": 330.5
+        },
+        {
+          "total_ms": 239.18,
+          "eval_ms": 50.52,
+          "layout_ms": 103.46,
+          "iters": 2,
+          "pdf_ms": 83.32,
+          "weave_ms": 7.82,
+          "user_ms": 1.94,
+          "overhead_ms": 5.89,
+          "scope_calls": 0,
+          "measure_calls": 0,
+          "draw_calls": 2,
+          "hits": {
+            "S": 0,
+            "M": 0,
+            "D": 0
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 0.0
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 1.937
+          },
+          "events": 78572,
+          "eval_other_ms": 42.69,
+          "p0_ms": 4.2,
+          "p1_ms": 0.4,
+          "p2_ms": 2.4,
+          "inj_ms": 0.9,
+          "step": "text-1",
+          "reported_ms": 239.2,
+          "hwm_mib": 330.5
+        },
+        {
+          "total_ms": 285.23,
+          "eval_ms": 80.6,
+          "layout_ms": 111.39,
+          "iters": 2,
+          "pdf_ms": 91.23,
+          "weave_ms": 39.45,
+          "user_ms": 8.56,
+          "overhead_ms": 30.89,
+          "scope_calls": 0,
+          "measure_calls": 50,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 33,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.19,
+            "D": 0.105
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 6.428,
+            "D": 2.133
+          },
+          "events": 100466,
+          "eval_other_ms": 41.15,
+          "p0_ms": 5.2,
+          "p1_ms": 27.9,
+          "p2_ms": 2.9,
+          "inj_ms": 3.4,
+          "step": "signal-1",
+          "reported_ms": 285.2,
+          "hwm_mib": 356.4
+        }
+      ],
+      "3_+demand": [
+        {
+          "total_ms": 1774.92,
+          "eval_ms": 915.92,
+          "layout_ms": 742.15,
+          "iters": 2,
+          "pdf_ms": 114.04,
+          "weave_ms": 626.75,
+          "user_ms": 122.83,
+          "overhead_ms": 503.92,
+          "scope_calls": 0,
+          "measure_calls": 9594,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 4825,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 14.239,
+            "D": 10.404
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 106.588,
+            "D": 16.238
+          },
+          "events": 1146002,
+          "eval_other_ms": 289.17,
+          "p0_ms": 211.9,
+          "p1_ms": 352.5,
+          "p2_ms": 58.3,
+          "inj_ms": 4.1,
+          "step": "basis",
+          "reported_ms": 1770.0,
+          "hwm_mib": 327.6
+        },
+        {
+          "total_ms": 234.42,
+          "eval_ms": 48.07,
+          "layout_ms": 103.54,
+          "iters": 2,
+          "pdf_ms": 80.96,
+          "weave_ms": 8.74,
+          "user_ms": 2.28,
+          "overhead_ms": 6.46,
+          "scope_calls": 0,
+          "measure_calls": 0,
+          "draw_calls": 2,
+          "hits": {
+            "S": 0,
+            "M": 0,
+            "D": 0
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 0.0
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 2.282
+          },
+          "events": 79106,
+          "eval_other_ms": 39.33,
+          "p0_ms": 2.9,
+          "p1_ms": 0.5,
+          "p2_ms": 4.5,
+          "inj_ms": 0.9,
+          "step": "text-1",
+          "reported_ms": 234.4,
+          "hwm_mib": 327.6
+        },
+        {
+          "total_ms": 283.05,
+          "eval_ms": 94.52,
+          "layout_ms": 105.3,
+          "iters": 2,
+          "pdf_ms": 81.4,
+          "weave_ms": 53.15,
+          "user_ms": 9.38,
+          "overhead_ms": 43.78,
+          "scope_calls": 0,
+          "measure_calls": 50,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 33,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.215,
+            "D": 0.102
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 7.285,
+            "D": 2.091
+          },
+          "events": 120988,
+          "eval_other_ms": 41.37,
+          "p0_ms": 3.4,
+          "p1_ms": 41.5,
+          "p2_ms": 4.3,
+          "inj_ms": 4.0,
+          "step": "signal-1",
+          "reported_ms": 283.0,
+          "hwm_mib": 355.3
+        }
+      ],
+      "4_+lazy": [
+        {
+          "total_ms": 1987.23,
+          "eval_ms": 1105.34,
+          "layout_ms": 776.63,
+          "iters": 2,
+          "pdf_ms": 102.39,
+          "weave_ms": 772.8,
+          "user_ms": 130.4,
+          "overhead_ms": 642.4,
+          "scope_calls": 0,
+          "measure_calls": 9594,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 4825,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 13.712,
+            "D": 10.8
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 113.865,
+            "D": 16.534
+          },
+          "events": 1193822,
+          "eval_other_ms": 332.54,
+          "p0_ms": 243.0,
+          "p1_ms": 466.3,
+          "p2_ms": 59.9,
+          "inj_ms": 3.7,
+          "step": "basis",
+          "reported_ms": 1990.0,
+          "hwm_mib": 334.1
+        },
+        {
+          "total_ms": 239.1,
+          "eval_ms": 49.57,
+          "layout_ms": 106.01,
+          "iters": 2,
+          "pdf_ms": 81.62,
+          "weave_ms": 8.35,
+          "user_ms": 2.02,
+          "overhead_ms": 6.33,
+          "scope_calls": 0,
+          "measure_calls": 0,
+          "draw_calls": 2,
+          "hits": {
+            "S": 0,
+            "M": 0,
+            "D": 0
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 0.0
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 2.025
+          },
+          "events": 79102,
+          "eval_other_ms": 41.22,
+          "p0_ms": 2.9,
+          "p1_ms": 0.4,
+          "p2_ms": 4.2,
+          "inj_ms": 0.8,
+          "step": "text-1",
+          "reported_ms": 239.1,
+          "hwm_mib": 334.1
+        },
+        {
+          "total_ms": 323.35,
+          "eval_ms": 139.45,
+          "layout_ms": 101.32,
+          "iters": 2,
+          "pdf_ms": 80.64,
+          "weave_ms": 100.25,
+          "user_ms": 8.94,
+          "overhead_ms": 91.31,
+          "scope_calls": 0,
+          "measure_calls": 50,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 33,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.213,
+            "D": 0.065
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 6.801,
+            "D": 2.14
+          },
+          "events": 129858,
+          "eval_other_ms": 39.21,
+          "p0_ms": 3.4,
+          "p1_ms": 89.2,
+          "p2_ms": 4.3,
+          "inj_ms": 3.4,
+          "step": "signal-1",
+          "reported_ms": 323.3,
+          "hwm_mib": 360.1
+        }
+      ],
+      "5_local+chunk": [
+        {
+          "total_ms": 1704.48,
+          "eval_ms": 892.75,
+          "layout_ms": 700.82,
+          "iters": 2,
+          "pdf_ms": 108.01,
+          "weave_ms": 587.3,
+          "user_ms": 122.77,
+          "overhead_ms": 464.53,
+          "scope_calls": 0,
+          "measure_calls": 9585,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 4824,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 9.208,
+            "D": 10.511
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 98.38,
+            "D": 24.389
+          },
+          "events": 1080476,
+          "eval_other_ms": 305.45,
+          "p0_ms": 222.6,
+          "p1_ms": 298.9,
+          "p2_ms": 65.6,
+          "inj_ms": 0.1,
+          "step": "basis",
+          "reported_ms": 1700.0,
+          "hwm_mib": 306.1
+        },
+        {
+          "total_ms": 278.55,
+          "eval_ms": 49.93,
+          "layout_ms": 112.43,
+          "iters": 2,
+          "pdf_ms": 114.23,
+          "weave_ms": 6.97,
+          "user_ms": 2.19,
+          "overhead_ms": 4.78,
+          "scope_calls": 0,
+          "measure_calls": 0,
+          "draw_calls": 2,
+          "hits": {
+            "S": 0,
+            "M": 0,
+            "D": 0
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 0.0
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 2.186
+          },
+          "events": 78538,
+          "eval_other_ms": 42.96,
+          "p0_ms": 4.1,
+          "p1_ms": 0.0,
+          "p2_ms": 2.7,
+          "inj_ms": 0.1,
+          "step": "text-1",
+          "reported_ms": 278.5,
+          "hwm_mib": 306.1
+        },
+        {
+          "total_ms": 244.6,
+          "eval_ms": 48.78,
+          "layout_ms": 110.48,
+          "iters": 2,
+          "pdf_ms": 83.57,
+          "weave_ms": 9.64,
+          "user_ms": 2.64,
+          "overhead_ms": 7.0,
+          "scope_calls": 0,
+          "measure_calls": 41,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 32,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.075,
+            "D": 0.065
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.622,
+            "D": 2.021
+          },
+          "events": 81244,
+          "eval_other_ms": 39.14,
+          "p0_ms": 4.6,
+          "p1_ms": 2.3,
+          "p2_ms": 2.7,
+          "inj_ms": 0.1,
+          "step": "signal-1",
+          "reported_ms": 244.6,
+          "hwm_mib": 334.1
+        }
+      ],
+      "6_loc+chk+dem": [
+        {
+          "total_ms": 1678.33,
+          "eval_ms": 870.24,
+          "layout_ms": 703.09,
+          "iters": 2,
+          "pdf_ms": 103.28,
+          "weave_ms": 582.29,
+          "user_ms": 121.62,
+          "overhead_ms": 460.66,
+          "scope_calls": 0,
+          "measure_calls": 9585,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 4824,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 9.167,
+            "D": 11.76
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 94.821,
+            "D": 26.803
+          },
+          "events": 1080470,
+          "eval_other_ms": 287.95,
+          "p0_ms": 224.8,
+          "p1_ms": 286.0,
+          "p2_ms": 71.4,
+          "inj_ms": 0.1,
+          "step": "basis",
+          "reported_ms": 1680.0,
+          "hwm_mib": 306.1
+        },
+        {
+          "total_ms": 229.95,
+          "eval_ms": 47.14,
+          "layout_ms": 100.98,
+          "iters": 2,
+          "pdf_ms": 80.13,
+          "weave_ms": 6.16,
+          "user_ms": 1.87,
+          "overhead_ms": 4.28,
+          "scope_calls": 0,
+          "measure_calls": 0,
+          "draw_calls": 2,
+          "hits": {
+            "S": 0,
+            "M": 0,
+            "D": 0
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 0.0
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 1.873
+          },
+          "events": 78540,
+          "eval_other_ms": 40.99,
+          "p0_ms": 3.7,
+          "p1_ms": 0.0,
+          "p2_ms": 2.4,
+          "inj_ms": 0.1,
+          "step": "text-1",
+          "reported_ms": 229.9,
+          "hwm_mib": 306.1
+        },
+        {
+          "total_ms": 241.21,
+          "eval_ms": 52.08,
+          "layout_ms": 103.12,
+          "iters": 2,
+          "pdf_ms": 83.82,
+          "weave_ms": 8.79,
+          "user_ms": 2.5,
+          "overhead_ms": 6.29,
+          "scope_calls": 0,
+          "measure_calls": 41,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 32,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.065,
+            "D": 0.062
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.528,
+            "D": 1.974
+          },
+          "events": 81246,
+          "eval_other_ms": 43.28,
+          "p0_ms": 4.1,
+          "p1_ms": 2.0,
+          "p2_ms": 2.6,
+          "inj_ms": 0.1,
+          "step": "signal-1",
+          "reported_ms": 241.2,
+          "hwm_mib": 334.1
+        }
+      ],
+      "7_all": [
+        {
+          "total_ms": 1742.9,
+          "eval_ms": 942.26,
+          "layout_ms": 702.42,
+          "iters": 2,
+          "pdf_ms": 96.72,
+          "weave_ms": 617.28,
+          "user_ms": 112.22,
+          "overhead_ms": 505.06,
+          "scope_calls": 0,
+          "measure_calls": 9585,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 4824,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 8.38,
+            "D": 10.999
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 95.685,
+            "D": 16.533
+          },
+          "events": 1115250,
+          "eval_other_ms": 324.98,
+          "p0_ms": 229.7,
+          "p1_ms": 321.2,
+          "p2_ms": 66.3,
+          "inj_ms": 0.1,
+          "step": "basis",
+          "reported_ms": 1740.0,
+          "hwm_mib": 310.8
+        },
+        {
+          "total_ms": 234.31,
+          "eval_ms": 45.1,
+          "layout_ms": 103.17,
+          "iters": 2,
+          "pdf_ms": 84.18,
+          "weave_ms": 6.06,
+          "user_ms": 1.87,
+          "overhead_ms": 4.18,
+          "scope_calls": 0,
+          "measure_calls": 0,
+          "draw_calls": 2,
+          "hits": {
+            "S": 0,
+            "M": 0,
+            "D": 0
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 0.0
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.0,
+            "D": 1.873
+          },
+          "events": 78540,
+          "eval_other_ms": 39.05,
+          "p0_ms": 3.5,
+          "p1_ms": 0.0,
+          "p2_ms": 2.4,
+          "inj_ms": 0.1,
+          "step": "text-1",
+          "reported_ms": 234.3,
+          "hwm_mib": 310.8
+        },
+        {
+          "total_ms": 257.21,
+          "eval_ms": 51.41,
+          "layout_ms": 115.62,
+          "iters": 2,
+          "pdf_ms": 88.33,
+          "weave_ms": 9.44,
+          "user_ms": 2.55,
+          "overhead_ms": 6.88,
+          "scope_calls": 0,
+          "measure_calls": 41,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 32,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.093,
+            "D": 0.061
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 0.583,
+            "D": 1.968
+          },
+          "events": 81384,
+          "eval_other_ms": 41.98,
+          "p0_ms": 4.5,
+          "p1_ms": 2.2,
+          "p2_ms": 2.6,
+          "inj_ms": 0.1,
+          "step": "signal-1",
+          "reported_ms": 257.2,
+          "hwm_mib": 337.1
+        }
+      ]
+    },
+    "S160_l03_c0": {
+      "escalating": [
+        {
+          "total_ms": 4184.42,
+          "eval_ms": 3196.41,
+          "layout_ms": 871.03,
+          "iters": 2,
+          "pdf_ms": 114.22,
+          "weave_ms": 2852.56,
+          "user_ms": 1790.57,
+          "overhead_ms": 1061.99,
+          "scope_calls": 30209,
+          "measure_calls": 30209,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 24863,
+            "M": 0,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 102.26,
+            "M": 0.0,
+            "D": 26.994
+          },
+          "call_ms": {
+            "S": 324.014,
+            "M": 1432.066,
+            "D": 34.489
+          },
+          "events": 1853068,
+          "eval_other_ms": 343.85,
+          "p0_ms": 168.9,
+          "p1_ms": 2574.3,
+          "p2_ms": 104.3,
+          "inj_ms": 5.1,
+          "step": "basis",
+          "reported_ms": 4180.0,
+          "hwm_mib": 594.5
+        },
+        {
+          "total_ms": 683.6,
+          "eval_ms": 428.09,
+          "layout_ms": 146.23,
+          "iters": 2,
+          "pdf_ms": 106.35,
+          "weave_ms": 336.14,
+          "user_ms": 107.76,
+          "overhead_ms": 228.39,
+          "scope_calls": 2890,
+          "measure_calls": 2890,
+          "draw_calls": 170,
+          "hits": {
+            "S": 2858,
+            "M": 2711,
+            "D": 168
+          },
+          "hit_ms": {
+            "S": 26.427,
+            "M": 50.919,
+            "D": 1.524
+          },
+          "call_ms": {
+            "S": 28.423,
+            "M": 75.404,
+            "D": 3.929
+          },
+          "events": 141862,
+          "eval_other_ms": 91.95,
+          "p0_ms": 5.3,
+          "p1_ms": 312.6,
+          "p2_ms": 17.0,
+          "inj_ms": 1.1,
+          "step": "signal-1",
+          "reported_ms": 683.5,
+          "hwm_mib": 594.5
+        },
+        {
+          "total_ms": 3151.28,
+          "eval_ms": 2857.58,
+          "layout_ms": 179.19,
+          "iters": 2,
+          "pdf_ms": 112.65,
+          "weave_ms": 2809.47,
+          "user_ms": 1923.42,
+          "overhead_ms": 886.05,
+          "scope_calls": 28602,
+          "measure_calls": 28602,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 23466,
+            "M": 165,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 96.461,
+            "M": 2.02,
+            "D": 28.558
+          },
+          "call_ms": {
+            "S": 348.105,
+            "M": 1539.842,
+            "D": 35.471
+          },
+          "events": 1120278,
+          "eval_other_ms": 48.11,
+          "p0_ms": 3.0,
+          "p1_ms": 2715.9,
+          "p2_ms": 85.1,
+          "inj_ms": 5.4,
+          "step": "end-1",
+          "reported_ms": 3150.0,
+          "hwm_mib": 900.9
+        },
+        {
+          "total_ms": 3094.93,
+          "eval_ms": 2859.14,
+          "layout_ms": 138.18,
+          "iters": 2,
+          "pdf_ms": 95.84,
+          "weave_ms": 2809.69,
+          "user_ms": 1921.43,
+          "overhead_ms": 888.26,
+          "scope_calls": 26995,
+          "measure_calls": 26995,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 22496,
+            "M": 2091,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 102.75,
+            "M": 19.514,
+            "D": 26.431
+          },
+          "call_ms": {
+            "S": 324.994,
+            "M": 1563.527,
+            "D": 32.908
+          },
+          "events": 1009106,
+          "eval_other_ms": 49.45,
+          "p0_ms": 3.2,
+          "p1_ms": 2721.3,
+          "p2_ms": 80.1,
+          "inj_ms": 5.1,
+          "step": "tail-1",
+          "reported_ms": 3090.0,
+          "hwm_mib": 1221.0
+        }
+      ],
+      "0_base": [
+        {
+          "total_ms": 2037.42,
+          "eval_ms": 1082.54,
+          "layout_ms": 787.02,
+          "iters": 2,
+          "pdf_ms": 165.13,
+          "weave_ms": 777.5,
+          "user_ms": 160.32,
+          "overhead_ms": 617.18,
+          "scope_calls": 0,
+          "measure_calls": 11605,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 4845,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 12.847,
+            "D": 12.244
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 141.811,
+            "D": 18.509
+          },
+          "events": 1342022,
+          "eval_other_ms": 305.04,
+          "p0_ms": 220.6,
+          "p1_ms": 473.3,
+          "p2_ms": 64.0,
+          "inj_ms": 19.7,
+          "step": "basis",
+          "reported_ms": 2040.0,
+          "hwm_mib": 349.8
+        },
+        {
+          "total_ms": 343.8,
+          "eval_ms": 154.68,
+          "layout_ms": 106.15,
+          "iters": 2,
+          "pdf_ms": 81.28,
+          "weave_ms": 111.84,
+          "user_ms": 15.8,
+          "overhead_ms": 96.04,
+          "scope_calls": 0,
+          "measure_calls": 57,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 33,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.395,
+            "D": 0.074
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 13.536,
+            "D": 2.266
+          },
+          "events": 225726,
+          "eval_other_ms": 42.84,
+          "p0_ms": 3.5,
+          "p1_ms": 82.6,
+          "p2_ms": 4.6,
+          "inj_ms": 21.1,
+          "step": "signal-1",
+          "reported_ms": 343.8,
+          "hwm_mib": 349.8
+        },
+        {
+          "total_ms": 431.32,
+          "eval_ms": 190.05,
+          "layout_ms": 135.49,
+          "iters": 2,
+          "pdf_ms": 103.94,
+          "weave_ms": 146.68,
+          "user_ms": 28.11,
+          "overhead_ms": 118.56,
+          "scope_calls": 0,
+          "measure_calls": 1125,
+          "draw_calls": 147,
+          "hits": {
+            "S": 0,
+            "M": 490,
+            "D": 131
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 1.428,
+            "D": 1.02
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 24.615,
+            "D": 3.495
+          },
+          "events": 273956,
+          "eval_other_ms": 43.37,
+          "p0_ms": 3.6,
+          "p1_ms": 116.3,
+          "p2_ms": 8.5,
+          "inj_ms": 18.2,
+          "step": "end-1",
+          "reported_ms": 431.3,
+          "hwm_mib": 390.3
+        },
+        {
+          "total_ms": 338.98,
+          "eval_ms": 145.93,
+          "layout_ms": 109.59,
+          "iters": 2,
+          "pdf_ms": 81.66,
+          "weave_ms": 103.37,
+          "user_ms": 15.1,
+          "overhead_ms": 88.28,
+          "scope_calls": 0,
+          "measure_calls": 87,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 54,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.291,
+            "D": 0.045
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 13.048,
+            "D": 2.049
+          },
+          "events": 226670,
+          "eval_other_ms": 42.56,
+          "p0_ms": 3.5,
+          "p1_ms": 76.8,
+          "p2_ms": 4.2,
+          "inj_ms": 18.8,
+          "step": "tail-1",
+          "reported_ms": 338.9,
+          "hwm_mib": 426.7
+        }
+      ],
+      "1_+local": [
+        {
+          "total_ms": 1826.98,
+          "eval_ms": 1001.24,
+          "layout_ms": 725.33,
+          "iters": 2,
+          "pdf_ms": 98.93,
+          "weave_ms": 699.96,
+          "user_ms": 154.76,
+          "overhead_ms": 545.2,
+          "scope_calls": 0,
+          "measure_calls": 13386,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 7714,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 11.547,
+            "D": 11.285
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 137.008,
+            "D": 17.752
+          },
+          "events": 1195414,
+          "eval_other_ms": 301.29,
+          "p0_ms": 231.9,
+          "p1_ms": 407.2,
+          "p2_ms": 59.5,
+          "inj_ms": 1.4,
+          "step": "basis",
+          "reported_ms": 1830.0,
+          "hwm_mib": 318.4
+        },
+        {
+          "total_ms": 261.48,
+          "eval_ms": 69.94,
+          "layout_ms": 104.13,
+          "iters": 2,
+          "pdf_ms": 85.59,
+          "weave_ms": 19.54,
+          "user_ms": 4.55,
+          "overhead_ms": 14.98,
+          "scope_calls": 0,
+          "measure_calls": 45,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 32,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.08,
+            "D": 0.073
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.604,
+            "D": 1.946
+          },
+          "events": 92254,
+          "eval_other_ms": 50.4,
+          "p0_ms": 3.7,
+          "p1_ms": 11.5,
+          "p2_ms": 4.0,
+          "inj_ms": 0.4,
+          "step": "signal-1",
+          "reported_ms": 261.4,
+          "hwm_mib": 318.4
+        },
+        {
+          "total_ms": 323.51,
+          "eval_ms": 85.56,
+          "layout_ms": 137.24,
+          "iters": 2,
+          "pdf_ms": 98.93,
+          "weave_ms": 42.56,
+          "user_ms": 10.62,
+          "overhead_ms": 31.95,
+          "scope_calls": 0,
+          "measure_calls": 665,
+          "draw_calls": 147,
+          "hits": {
+            "S": 0,
+            "M": 486,
+            "D": 131
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.789,
+            "D": 0.98
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 7.376,
+            "D": 3.24
+          },
+          "events": 121530,
+          "eval_other_ms": 42.99,
+          "p0_ms": 3.3,
+          "p1_ms": 29.5,
+          "p2_ms": 8.5,
+          "inj_ms": 1.3,
+          "step": "end-1",
+          "reported_ms": 323.5,
+          "hwm_mib": 350.2
+        },
+        {
+          "total_ms": 275.47,
+          "eval_ms": 67.04,
+          "layout_ms": 118.37,
+          "iters": 2,
+          "pdf_ms": 88.22,
+          "weave_ms": 22.45,
+          "user_ms": 5.31,
+          "overhead_ms": 17.14,
+          "scope_calls": 0,
+          "measure_calls": 85,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 67,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.143,
+            "D": 0.061
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.859,
+            "D": 2.448
+          },
+          "events": 93602,
+          "eval_other_ms": 44.59,
+          "p0_ms": 3.5,
+          "p1_ms": 12.8,
+          "p2_ms": 4.9,
+          "inj_ms": 1.3,
+          "step": "tail-1",
+          "reported_ms": 275.4,
+          "hwm_mib": 388.8
+        }
+      ],
+      "2_+chunk": [
+        {
+          "total_ms": 1950.88,
+          "eval_ms": 1108.95,
+          "layout_ms": 743.06,
+          "iters": 2,
+          "pdf_ms": 97.31,
+          "weave_ms": 796.92,
+          "user_ms": 152.42,
+          "overhead_ms": 644.49,
+          "scope_calls": 0,
+          "measure_calls": 11605,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 4845,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 12.892,
+            "D": 11.488
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 135.25,
+            "D": 17.174
+          },
+          "events": 1363728,
+          "eval_other_ms": 312.04,
+          "p0_ms": 227.8,
+          "p1_ms": 490.7,
+          "p2_ms": 59.3,
+          "inj_ms": 19.0,
+          "step": "basis",
+          "reported_ms": 1950.0,
+          "hwm_mib": 352.9
+        },
+        {
+          "total_ms": 320.79,
+          "eval_ms": 125.89,
+          "layout_ms": 107.03,
+          "iters": 2,
+          "pdf_ms": 85.84,
+          "weave_ms": 81.74,
+          "user_ms": 13.93,
+          "overhead_ms": 67.81,
+          "scope_calls": 0,
+          "measure_calls": 57,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 33,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.213,
+            "D": 0.083
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 11.704,
+            "D": 2.226
+          },
+          "events": 182996,
+          "eval_other_ms": 44.15,
+          "p0_ms": 4.9,
+          "p1_ms": 55.0,
+          "p2_ms": 3.1,
+          "inj_ms": 18.8,
+          "step": "signal-1",
+          "reported_ms": 320.7,
+          "hwm_mib": 352.9
+        },
+        {
+          "total_ms": 429.7,
+          "eval_ms": 194.89,
+          "layout_ms": 135.25,
+          "iters": 2,
+          "pdf_ms": 97.66,
+          "weave_ms": 148.79,
+          "user_ms": 29.09,
+          "overhead_ms": 119.7,
+          "scope_calls": 0,
+          "measure_calls": 1125,
+          "draw_calls": 147,
+          "hits": {
+            "S": 0,
+            "M": 490,
+            "D": 131
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 1.437,
+            "D": 0.999
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 23.088,
+            "D": 6.0
+          },
+          "events": 256090,
+          "eval_other_ms": 46.1,
+          "p0_ms": 5.2,
+          "p1_ms": 114.5,
+          "p2_ms": 10.8,
+          "inj_ms": 18.4,
+          "step": "end-1",
+          "reported_ms": 429.7,
+          "hwm_mib": 389.6
+        },
+        {
+          "total_ms": 342.29,
+          "eval_ms": 124.98,
+          "layout_ms": 118.95,
+          "iters": 2,
+          "pdf_ms": 96.36,
+          "weave_ms": 77.88,
+          "user_ms": 13.78,
+          "overhead_ms": 64.11,
+          "scope_calls": 0,
+          "measure_calls": 87,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 54,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.21,
+            "D": 0.044
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 11.444,
+            "D": 2.333
+          },
+          "events": 184630,
+          "eval_other_ms": 47.1,
+          "p0_ms": 5.0,
+          "p1_ms": 52.9,
+          "p2_ms": 3.1,
+          "inj_ms": 16.9,
+          "step": "tail-1",
+          "reported_ms": 342.2,
+          "hwm_mib": 431.9
+        }
+      ],
+      "3_+demand": [
+        {
+          "total_ms": 1917.49,
+          "eval_ms": 1042.67,
+          "layout_ms": 773.7,
+          "iters": 2,
+          "pdf_ms": 99.74,
+          "weave_ms": 739.82,
+          "user_ms": 153.63,
+          "overhead_ms": 586.19,
+          "scope_calls": 0,
+          "measure_calls": 11605,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 4845,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 12.949,
+            "D": 11.033
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 136.674,
+            "D": 16.956
+          },
+          "events": 1290830,
+          "eval_other_ms": 302.86,
+          "p0_ms": 212.1,
+          "p1_ms": 458.6,
+          "p2_ms": 58.2,
+          "inj_ms": 11.0,
+          "step": "basis",
+          "reported_ms": 1920.0,
+          "hwm_mib": 346.9
+        },
+        {
+          "total_ms": 343.53,
+          "eval_ms": 148.12,
+          "layout_ms": 106.26,
+          "iters": 2,
+          "pdf_ms": 87.06,
+          "weave_ms": 103.54,
+          "user_ms": 16.09,
+          "overhead_ms": 87.45,
+          "scope_calls": 0,
+          "measure_calls": 57,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 33,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.335,
+            "D": 0.069
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 13.828,
+            "D": 2.261
+          },
+          "events": 174530,
+          "eval_other_ms": 44.58,
+          "p0_ms": 3.5,
+          "p1_ms": 84.3,
+          "p2_ms": 4.5,
+          "inj_ms": 11.1,
+          "step": "signal-1",
+          "reported_ms": 343.5,
+          "hwm_mib": 346.9
+        },
+        {
+          "total_ms": 449.83,
+          "eval_ms": 197.21,
+          "layout_ms": 143.31,
+          "iters": 2,
+          "pdf_ms": 107.13,
+          "weave_ms": 151.23,
+          "user_ms": 28.3,
+          "overhead_ms": 122.93,
+          "scope_calls": 0,
+          "measure_calls": 1125,
+          "draw_calls": 147,
+          "hits": {
+            "S": 0,
+            "M": 490,
+            "D": 131
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 1.627,
+            "D": 0.999
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 24.816,
+            "D": 3.483
+          },
+          "events": 222760,
+          "eval_other_ms": 45.98,
+          "p0_ms": 3.6,
+          "p1_ms": 127.2,
+          "p2_ms": 8.8,
+          "inj_ms": 11.6,
+          "step": "end-1",
+          "reported_ms": 449.8,
+          "hwm_mib": 383.5
+        },
+        {
+          "total_ms": 366.02,
+          "eval_ms": 141.74,
+          "layout_ms": 123.37,
+          "iters": 2,
+          "pdf_ms": 99.08,
+          "weave_ms": 98.37,
+          "user_ms": 15.88,
+          "overhead_ms": 82.5,
+          "scope_calls": 0,
+          "measure_calls": 87,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 54,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.27,
+            "D": 0.046
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 13.506,
+            "D": 2.37
+          },
+          "events": 175474,
+          "eval_other_ms": 43.36,
+          "p0_ms": 3.7,
+          "p1_ms": 79.2,
+          "p2_ms": 4.7,
+          "inj_ms": 10.8,
+          "step": "tail-1",
+          "reported_ms": 366.0,
+          "hwm_mib": 425.8
+        }
+      ],
+      "4_+lazy": [
+        {
+          "total_ms": 2171.99,
+          "eval_ms": 1302.67,
+          "layout_ms": 752.95,
+          "iters": 2,
+          "pdf_ms": 114.79,
+          "weave_ms": 966.69,
+          "user_ms": 160.25,
+          "overhead_ms": 806.43,
+          "scope_calls": 0,
+          "measure_calls": 11605,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 4845,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 13.726,
+            "D": 11.219
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 143.329,
+            "D": 16.926
+          },
+          "events": 1357482,
+          "eval_other_ms": 335.98,
+          "p0_ms": 230.1,
+          "p1_ms": 650.6,
+          "p2_ms": 58.9,
+          "inj_ms": 27.0,
+          "step": "basis",
+          "reported_ms": 2170.0,
+          "hwm_mib": 357.2
+        },
+        {
+          "total_ms": 444.09,
+          "eval_ms": 256.44,
+          "layout_ms": 104.26,
+          "iters": 2,
+          "pdf_ms": 81.38,
+          "weave_ms": 213.44,
+          "user_ms": 15.64,
+          "overhead_ms": 197.8,
+          "scope_calls": 0,
+          "measure_calls": 57,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 33,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.244,
+            "D": 0.067
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 13.484,
+            "D": 2.158
+          },
+          "events": 188852,
+          "eval_other_ms": 42.99,
+          "p0_ms": 3.5,
+          "p1_ms": 180.8,
+          "p2_ms": 4.4,
+          "inj_ms": 24.8,
+          "step": "signal-1",
+          "reported_ms": 444.1,
+          "hwm_mib": 357.2
+        },
+        {
+          "total_ms": 549.29,
+          "eval_ms": 314.47,
+          "layout_ms": 134.8,
+          "iters": 2,
+          "pdf_ms": 98.31,
+          "weave_ms": 269.51,
+          "user_ms": 28.37,
+          "overhead_ms": 241.14,
+          "scope_calls": 0,
+          "measure_calls": 1125,
+          "draw_calls": 147,
+          "hits": {
+            "S": 0,
+            "M": 490,
+            "D": 131
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 1.423,
+            "D": 1.02
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 24.523,
+            "D": 3.85
+          },
+          "events": 242438,
+          "eval_other_ms": 44.96,
+          "p0_ms": 3.9,
+          "p1_ms": 230.9,
+          "p2_ms": 9.2,
+          "inj_ms": 25.6,
+          "step": "end-1",
+          "reported_ms": 549.3,
+          "hwm_mib": 397.0
+        },
+        {
+          "total_ms": 481.57,
+          "eval_ms": 258.17,
+          "layout_ms": 125.51,
+          "iters": 2,
+          "pdf_ms": 96.03,
+          "weave_ms": 213.0,
+          "user_ms": 16.81,
+          "overhead_ms": 196.19,
+          "scope_calls": 0,
+          "measure_calls": 87,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 54,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.341,
+            "D": 0.084
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 14.632,
+            "D": 2.175
+          },
+          "events": 189832,
+          "eval_other_ms": 45.17,
+          "p0_ms": 3.6,
+          "p1_ms": 179.0,
+          "p2_ms": 4.8,
+          "inj_ms": 25.6,
+          "step": "tail-1",
+          "reported_ms": 481.5,
+          "hwm_mib": 439.6
+        }
+      ],
+      "5_local+chunk": [
+        {
+          "total_ms": 1829.17,
+          "eval_ms": 977.48,
+          "layout_ms": 751.98,
+          "iters": 2,
+          "pdf_ms": 98.36,
+          "weave_ms": 690.93,
+          "user_ms": 143.13,
+          "overhead_ms": 547.8,
+          "scope_calls": 0,
+          "measure_calls": 13386,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 7714,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 14.125,
+            "D": 12.548
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 124.6,
+            "D": 18.534
+          },
+          "events": 1203546,
+          "eval_other_ms": 286.55,
+          "p0_ms": 214.2,
+          "p1_ms": 411.7,
+          "p2_ms": 63.6,
+          "inj_ms": 1.4,
+          "step": "basis",
+          "reported_ms": 1830.0,
+          "hwm_mib": 319.9
+        },
+        {
+          "total_ms": 266.08,
+          "eval_ms": 58.17,
+          "layout_ms": 119.7,
+          "iters": 2,
+          "pdf_ms": 86.19,
+          "weave_ms": 14.68,
+          "user_ms": 4.21,
+          "overhead_ms": 10.47,
+          "scope_calls": 0,
+          "measure_calls": 45,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 32,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.074,
+            "D": 0.068
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.269,
+            "D": 1.938
+          },
+          "events": 87360,
+          "eval_other_ms": 43.49,
+          "p0_ms": 4.5,
+          "p1_ms": 7.3,
+          "p2_ms": 2.6,
+          "inj_ms": 0.3,
+          "step": "signal-1",
+          "reported_ms": 266.0,
+          "hwm_mib": 319.9
+        },
+        {
+          "total_ms": 340.36,
+          "eval_ms": 86.96,
+          "layout_ms": 143.84,
+          "iters": 2,
+          "pdf_ms": 107.84,
+          "weave_ms": 41.73,
+          "user_ms": 9.88,
+          "overhead_ms": 31.86,
+          "scope_calls": 0,
+          "measure_calls": 665,
+          "draw_calls": 147,
+          "hits": {
+            "S": 0,
+            "M": 486,
+            "D": 131
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.759,
+            "D": 1.092
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 6.284,
+            "D": 3.592
+          },
+          "events": 119902,
+          "eval_other_ms": 45.22,
+          "p0_ms": 4.9,
+          "p1_ms": 26.8,
+          "p2_ms": 8.8,
+          "inj_ms": 1.3,
+          "step": "end-1",
+          "reported_ms": 340.3,
+          "hwm_mib": 351.2
+        },
+        {
+          "total_ms": 262.5,
+          "eval_ms": 60.42,
+          "layout_ms": 107.86,
+          "iters": 2,
+          "pdf_ms": 92.32,
+          "weave_ms": 17.78,
+          "user_ms": 4.62,
+          "overhead_ms": 13.16,
+          "scope_calls": 0,
+          "measure_calls": 85,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 67,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.095,
+            "D": 0.064
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.663,
+            "D": 1.962
+          },
+          "events": 88958,
+          "eval_other_ms": 42.64,
+          "p0_ms": 4.7,
+          "p1_ms": 9.2,
+          "p2_ms": 2.6,
+          "inj_ms": 1.3,
+          "step": "tail-1",
+          "reported_ms": 262.5,
+          "hwm_mib": 389.6
+        }
+      ],
+      "6_loc+chk+dem": [
+        {
+          "total_ms": 1853.46,
+          "eval_ms": 990.72,
+          "layout_ms": 764.24,
+          "iters": 2,
+          "pdf_ms": 97.09,
+          "weave_ms": 658.01,
+          "user_ms": 132.27,
+          "overhead_ms": 525.73,
+          "scope_calls": 0,
+          "measure_calls": 13386,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 7714,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 12.845,
+            "D": 11.335
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 115.438,
+            "D": 16.835
+          },
+          "events": 1203474,
+          "eval_other_ms": 332.71,
+          "p0_ms": 216.9,
+          "p1_ms": 382.0,
+          "p2_ms": 58.0,
+          "inj_ms": 1.2,
+          "step": "basis",
+          "reported_ms": 1850.0,
+          "hwm_mib": 319.8
+        },
+        {
+          "total_ms": 253.11,
+          "eval_ms": 59.09,
+          "layout_ms": 107.31,
+          "iters": 2,
+          "pdf_ms": 84.75,
+          "weave_ms": 14.31,
+          "user_ms": 4.06,
+          "overhead_ms": 10.25,
+          "scope_calls": 0,
+          "measure_calls": 45,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 32,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.061,
+            "D": 0.067
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.027,
+            "D": 2.038
+          },
+          "events": 87354,
+          "eval_other_ms": 44.78,
+          "p0_ms": 4.8,
+          "p1_ms": 6.5,
+          "p2_ms": 2.7,
+          "inj_ms": 0.3,
+          "step": "signal-1",
+          "reported_ms": 253.1,
+          "hwm_mib": 319.8
+        },
+        {
+          "total_ms": 334.39,
+          "eval_ms": 88.53,
+          "layout_ms": 137.03,
+          "iters": 2,
+          "pdf_ms": 106.9,
+          "weave_ms": 42.09,
+          "user_ms": 10.22,
+          "overhead_ms": 31.88,
+          "scope_calls": 0,
+          "measure_calls": 665,
+          "draw_calls": 147,
+          "hits": {
+            "S": 0,
+            "M": 486,
+            "D": 131
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 1.212,
+            "D": 1.021
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 6.713,
+            "D": 3.504
+          },
+          "events": 119828,
+          "eval_other_ms": 46.44,
+          "p0_ms": 4.3,
+          "p1_ms": 28.3,
+          "p2_ms": 8.3,
+          "inj_ms": 1.2,
+          "step": "end-1",
+          "reported_ms": 334.4,
+          "hwm_mib": 350.9
+        },
+        {
+          "total_ms": 270.15,
+          "eval_ms": 61.99,
+          "layout_ms": 116.27,
+          "iters": 2,
+          "pdf_ms": 90.08,
+          "weave_ms": 16.4,
+          "user_ms": 4.45,
+          "overhead_ms": 11.95,
+          "scope_calls": 0,
+          "measure_calls": 85,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 67,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.097,
+            "D": 0.046
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.596,
+            "D": 1.85
+          },
+          "events": 88572,
+          "eval_other_ms": 45.59,
+          "p0_ms": 4.4,
+          "p1_ms": 8.4,
+          "p2_ms": 2.5,
+          "inj_ms": 1.1,
+          "step": "tail-1",
+          "reported_ms": 270.1,
+          "hwm_mib": 389.3
+        }
+      ],
+      "7_all": [
+        {
+          "total_ms": 1836.76,
+          "eval_ms": 1037.15,
+          "layout_ms": 699.49,
+          "iters": 2,
+          "pdf_ms": 98.76,
+          "weave_ms": 734.81,
+          "user_ms": 127.57,
+          "overhead_ms": 607.24,
+          "scope_calls": 0,
+          "measure_calls": 13386,
+          "draw_calls": 1777,
+          "hits": {
+            "S": 0,
+            "M": 7714,
+            "D": 1616
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 11.701,
+            "D": 11.739
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 110.51,
+            "D": 17.059
+          },
+          "events": 1254580,
+          "eval_other_ms": 302.34,
+          "p0_ms": 237.8,
+          "p1_ms": 436.8,
+          "p2_ms": 58.5,
+          "inj_ms": 1.7,
+          "step": "basis",
+          "reported_ms": 1840.0,
+          "hwm_mib": 327.1
+        },
+        {
+          "total_ms": 264.6,
+          "eval_ms": 62.14,
+          "layout_ms": 114.1,
+          "iters": 2,
+          "pdf_ms": 86.51,
+          "weave_ms": 16.32,
+          "user_ms": 4.47,
+          "overhead_ms": 11.84,
+          "scope_calls": 0,
+          "measure_calls": 45,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 32,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.066,
+            "D": 0.077
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.334,
+            "D": 2.141
+          },
+          "events": 88210,
+          "eval_other_ms": 45.83,
+          "p0_ms": 4.8,
+          "p1_ms": 8.3,
+          "p2_ms": 2.9,
+          "inj_ms": 0.3,
+          "step": "signal-1",
+          "reported_ms": 264.6,
+          "hwm_mib": 327.1
+        },
+        {
+          "total_ms": 328.18,
+          "eval_ms": 87.34,
+          "layout_ms": 142.95,
+          "iters": 2,
+          "pdf_ms": 96.07,
+          "weave_ms": 43.47,
+          "user_ms": 9.45,
+          "overhead_ms": 34.02,
+          "scope_calls": 0,
+          "measure_calls": 665,
+          "draw_calls": 147,
+          "hits": {
+            "S": 0,
+            "M": 486,
+            "D": 131
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.746,
+            "D": 1.011
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 6.157,
+            "D": 3.291
+          },
+          "events": 123902,
+          "eval_other_ms": 43.87,
+          "p0_ms": 4.3,
+          "p1_ms": 29.5,
+          "p2_ms": 7.9,
+          "inj_ms": 1.6,
+          "step": "end-1",
+          "reported_ms": 328.1,
+          "hwm_mib": 356.1
+        },
+        {
+          "total_ms": 277.65,
+          "eval_ms": 63.12,
+          "layout_ms": 113.37,
+          "iters": 2,
+          "pdf_ms": 99.18,
+          "weave_ms": 17.61,
+          "user_ms": 4.42,
+          "overhead_ms": 13.19,
+          "scope_calls": 0,
+          "measure_calls": 85,
+          "draw_calls": 11,
+          "hits": {
+            "S": 0,
+            "M": 67,
+            "D": 9
+          },
+          "hit_ms": {
+            "S": 0.0,
+            "M": 0.1,
+            "D": 0.052
+          },
+          "call_ms": {
+            "S": 0.0,
+            "M": 2.573,
+            "D": 1.847
+          },
+          "events": 89886,
+          "eval_other_ms": 45.51,
+          "p0_ms": 4.3,
+          "p1_ms": 9.3,
+          "p2_ms": 2.5,
+          "inj_ms": 1.4,
+          "step": "tail-1",
+          "reported_ms": 277.6,
+          "hwm_mib": 394.3
+        }
+      ]
+    }
+  }
+}
