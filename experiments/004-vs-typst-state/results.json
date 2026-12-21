@@ -1,0 +1,1706 @@
+{
+  "typst_version": "typst 0.15.0 (3ae52774)",
+  "variants": [
+    "loom:comemo-scope:scope",
+    "loom:escalating:local",
+    "typst:subproject",
+    "typst:document"
+  ],
+  "cold": {
+    "S40_nolink": {
+      "knobs": {
+        "subprojects": "40",
+        "links": "0",
+        "link-dir": "back"
+      },
+      "results": {
+        "loom:comemo-scope:scope": {
+          "variant": "loom:comemo-scope:scope",
+          "pdf": "79d8329cecb1",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 632.86,
+          "cold_samples_ms": [
+            627.03,
+            657.15,
+            632.86
+          ],
+          "phases": {
+            "eval_ms": 392.89,
+            "layout_ms": 212.78,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              198.05,
+              14.73
+            ],
+            "pdf_ms": 28.24,
+            "weave_ms": 176.51
+          }
+        },
+        "loom:escalating:local": {
+          "variant": "loom:escalating:local",
+          "pdf": "79d8329cecb1",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 731.41,
+          "cold_samples_ms": [
+            732.9,
+            723.61,
+            731.41
+          ],
+          "phases": {
+            "eval_ms": 494.55,
+            "layout_ms": 210.07,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              195.59,
+              14.48
+            ],
+            "pdf_ms": 27.58,
+            "weave_ms": 270.68
+          }
+        },
+        "typst:subproject": {
+          "variant": "typst:subproject",
+          "pdf": "79d8329cecb1",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 533.87,
+          "cold_samples_ms": [
+            534.4,
+            533.87,
+            533.05
+          ],
+          "phases": {
+            "eval_ms": 87.04,
+            "layout_ms": 400.2,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              224.91,
+              175.28
+            ],
+            "pdf_ms": 28.8,
+            "weave_ms": 0.0
+          }
+        },
+        "typst:document": {
+          "variant": "typst:document",
+          "pdf": "79d8329cecb1",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 540.72,
+          "cold_samples_ms": [
+            537.62,
+            540.72,
+            541.68
+          ],
+          "phases": {
+            "eval_ms": 99.73,
+            "layout_ms": 407.39,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              222.72,
+              184.67
+            ],
+            "pdf_ms": 27.86,
+            "weave_ms": 0.0
+          }
+        }
+      }
+    },
+    "S40_back03": {
+      "knobs": {
+        "subprojects": "40",
+        "links": "0.3",
+        "link-dir": "back"
+      },
+      "results": {
+        "loom:comemo-scope:scope": {
+          "variant": "loom:comemo-scope:scope",
+          "pdf": "f9bd60ca1aa1",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 677.01,
+          "cold_samples_ms": [
+            677.01,
+            681.7,
+            674.28
+          ],
+          "phases": {
+            "eval_ms": 437.97,
+            "layout_ms": 213.63,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              198.63,
+              14.99
+            ],
+            "pdf_ms": 28.18,
+            "weave_ms": 211.62
+          }
+        },
+        "loom:escalating:local": {
+          "variant": "loom:escalating:local",
+          "pdf": "f9bd60ca1aa1",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 1059.54,
+          "cold_samples_ms": [
+            1163.95,
+            1059.54,
+            1057.68
+          ],
+          "phases": {
+            "eval_ms": 807.21,
+            "layout_ms": 228.61,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              210.68,
+              17.93
+            ],
+            "pdf_ms": 31.3,
+            "weave_ms": 587.17
+          }
+        },
+        "typst:subproject": {
+          "variant": "typst:subproject",
+          "pdf": "f9bd60ca1aa1",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 675.52,
+          "cold_samples_ms": [
+            670.05,
+            675.52,
+            781.97
+          ],
+          "phases": {
+            "eval_ms": 91.0,
+            "layout_ms": 548.38,
+            "layout_iters": 5,
+            "layout_iter_ms": [
+              231.63,
+              171.83,
+              70.45,
+              50.24,
+              24.23
+            ],
+            "pdf_ms": 29.65,
+            "weave_ms": 0.0
+          }
+        },
+        "typst:document": {
+          "variant": "typst:document",
+          "pdf": "f9bd60ca1aa1",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 548.48,
+          "cold_samples_ms": [
+            586.82,
+            548.48,
+            547.27
+          ],
+          "phases": {
+            "eval_ms": 92.88,
+            "layout_ms": 417.33,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              228.67,
+              188.66
+            ],
+            "pdf_ms": 28.66,
+            "weave_ms": 0.0
+          }
+        }
+      }
+    },
+    "S40_back05": {
+      "knobs": {
+        "subprojects": "40",
+        "links": "0.5",
+        "link-dir": "back"
+      },
+      "results": {
+        "loom:comemo-scope:scope": {
+          "variant": "loom:comemo-scope:scope",
+          "pdf": "c13448df81f8",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 712.92,
+          "cold_samples_ms": [
+            732.87,
+            712.92,
+            704.31
+          ],
+          "phases": {
+            "eval_ms": 463.39,
+            "layout_ms": 215.76,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              200.46,
+              15.3
+            ],
+            "pdf_ms": 29.96,
+            "weave_ms": 241.45
+          }
+        },
+        "loom:escalating:local": {
+          "variant": "loom:escalating:local",
+          "pdf": "c13448df81f8",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 1079.87,
+          "cold_samples_ms": [
+            1079.87,
+            1111.99,
+            1061.53
+          ],
+          "phases": {
+            "eval_ms": 842.82,
+            "layout_ms": 225.17,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              206.33,
+              18.84
+            ],
+            "pdf_ms": 34.16,
+            "weave_ms": 610.65
+          }
+        },
+        "typst:subproject": {
+          "variant": "typst:subproject",
+          "pdf": "351e3ad71fe3",
+          "converged": false,
+          "ok": false,
+          "wrong_sps": 1,
+          "cold_median_ms": 736.46,
+          "cold_samples_ms": [
+            760.84,
+            730.68,
+            736.46
+          ],
+          "phases": {
+            "eval_ms": 91.68,
+            "layout_ms": 620.93,
+            "layout_iters": 5,
+            "layout_iter_ms": [
+              230.42,
+              182.44,
+              88.62,
+              63.99,
+              55.46
+            ],
+            "pdf_ms": 30.87,
+            "weave_ms": 0.0
+          }
+        },
+        "typst:document": {
+          "variant": "typst:document",
+          "pdf": "c13448df81f8",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 556.46,
+          "cold_samples_ms": [
+            577.81,
+            556.46,
+            550.74
+          ],
+          "phases": {
+            "eval_ms": 97.19,
+            "layout_ms": 424.06,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              230.26,
+              193.8
+            ],
+            "pdf_ms": 29.69,
+            "weave_ms": 0.0
+          }
+        }
+      }
+    },
+    "S40_fwd03": {
+      "knobs": {
+        "subprojects": "40",
+        "links": "0.3",
+        "link-dir": "forward"
+      },
+      "results": {
+        "loom:comemo-scope:scope": {
+          "variant": "loom:comemo-scope:scope",
+          "pdf": "86710e415a00",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 684.52,
+          "cold_samples_ms": [
+            684.13,
+            699.65,
+            684.52
+          ],
+          "phases": {
+            "eval_ms": 441.01,
+            "layout_ms": 216.8,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              201.87,
+              14.93
+            ],
+            "pdf_ms": 28.92,
+            "weave_ms": 222.01
+          }
+        },
+        "loom:escalating:local": {
+          "variant": "loom:escalating:local",
+          "pdf": "86710e415a00",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 1189.98,
+          "cold_samples_ms": [
+            1232.01,
+            1189.98,
+            1169.9
+          ],
+          "phases": {
+            "eval_ms": 1004.38,
+            "layout_ms": 251.1,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              232.08,
+              19.02
+            ],
+            "pdf_ms": 33.22,
+            "weave_ms": 774.61
+          }
+        },
+        "typst:subproject": {
+          "variant": "typst:subproject",
+          "pdf": "86710e415a00",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 693.53,
+          "cold_samples_ms": [
+            684.87,
+            693.53,
+            703.49
+          ],
+          "phases": {
+            "eval_ms": 96.25,
+            "layout_ms": 729.36,
+            "layout_iters": 5,
+            "layout_iter_ms": [
+              331.93,
+              222.56,
+              83.17,
+              44.79,
+              46.9
+            ],
+            "pdf_ms": 34.1,
+            "weave_ms": 0.0
+          }
+        },
+        "typst:document": {
+          "variant": "typst:document",
+          "pdf": "86710e415a00",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 1112.42,
+          "cold_samples_ms": [
+            1103.56,
+            1112.42,
+            1114.52
+          ],
+          "phases": {
+            "eval_ms": 101.49,
+            "layout_ms": 1033.42,
+            "layout_iters": 5,
+            "layout_iter_ms": [
+              236.9,
+              196.86,
+              189.22,
+              190.59,
+              219.86
+            ],
+            "pdf_ms": 33.17,
+            "weave_ms": 0.0
+          }
+        }
+      }
+    },
+    "S40_fwd05": {
+      "knobs": {
+        "subprojects": "40",
+        "links": "0.5",
+        "link-dir": "forward"
+      },
+      "results": {
+        "loom:comemo-scope:scope": {
+          "variant": "loom:comemo-scope:scope",
+          "pdf": "5ccef3c67184",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 710.33,
+          "cold_samples_ms": [
+            699.51,
+            710.33,
+            717.47
+          ],
+          "phases": {
+            "eval_ms": 471.2,
+            "layout_ms": 222.12,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              207.18,
+              14.94
+            ],
+            "pdf_ms": 28.62,
+            "weave_ms": 245.9
+          }
+        },
+        "loom:escalating:local": {
+          "variant": "loom:escalating:local",
+          "pdf": "5ccef3c67184",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 1289.45,
+          "cold_samples_ms": [
+            1289.45,
+            1264.37,
+            1292.07
+          ],
+          "phases": {
+            "eval_ms": 1053.93,
+            "layout_ms": 221.43,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              203.24,
+              18.2
+            ],
+            "pdf_ms": 31.18,
+            "weave_ms": 831.97
+          }
+        },
+        "typst:subproject": {
+          "variant": "typst:subproject",
+          "pdf": "5ccef3c67184",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 708.26,
+          "cold_samples_ms": [
+            711.21,
+            708.26,
+            705.22
+          ],
+          "phases": {
+            "eval_ms": 91.06,
+            "layout_ms": 590.2,
+            "layout_iters": 5,
+            "layout_iter_ms": [
+              236.52,
+              180.02,
+              86.03,
+              53.65,
+              33.98
+            ],
+            "pdf_ms": 28.59,
+            "weave_ms": 0.0
+          }
+        },
+        "typst:document": {
+          "variant": "typst:document",
+          "pdf": "5ccef3c67184",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 1103.81,
+          "cold_samples_ms": [
+            1109.83,
+            1103.81,
+            1093.64
+          ],
+          "phases": {
+            "eval_ms": 97.35,
+            "layout_ms": 1004.24,
+            "layout_iters": 5,
+            "layout_iter_ms": [
+              228.81,
+              192.18,
+              193.97,
+              190.59,
+              198.69
+            ],
+            "pdf_ms": 33.6,
+            "weave_ms": 0.0
+          }
+        }
+      }
+    },
+    "S40_fwd07": {
+      "knobs": {
+        "subprojects": "40",
+        "links": "0.7",
+        "link-dir": "forward"
+      },
+      "results": {
+        "loom:comemo-scope:scope": {
+          "variant": "loom:comemo-scope:scope",
+          "pdf": "c83420bad238",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 767.91,
+          "cold_samples_ms": [
+            767.91,
+            768.65,
+            763.78
+          ],
+          "phases": {
+            "eval_ms": 525.77,
+            "layout_ms": 220.49,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              205.66,
+              14.83
+            ],
+            "pdf_ms": 28.47,
+            "weave_ms": 300.07
+          }
+        },
+        "loom:escalating:local": {
+          "variant": "loom:escalating:local",
+          "pdf": "c83420bad238",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 1491.78,
+          "cold_samples_ms": [
+            1506.44,
+            1491.78,
+            1475.79
+          ],
+          "phases": {
+            "eval_ms": 1286.73,
+            "layout_ms": 248.14,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              228.0,
+              20.14
+            ],
+            "pdf_ms": 35.95,
+            "weave_ms": 1050.36
+          }
+        },
+        "typst:subproject": {
+          "variant": "typst:subproject",
+          "pdf": "c11ac70d3882",
+          "converged": false,
+          "ok": false,
+          "wrong_sps": 5,
+          "cold_median_ms": 857.27,
+          "cold_samples_ms": [
+            869.26,
+            851.92,
+            857.27
+          ],
+          "phases": {
+            "eval_ms": 93.71,
+            "layout_ms": 703.84,
+            "layout_iters": 5,
+            "layout_iter_ms": [
+              240.39,
+              172.92,
+              116.36,
+              85.82,
+              88.35
+            ],
+            "pdf_ms": 30.0,
+            "weave_ms": 0.0
+          }
+        },
+        "typst:document": {
+          "variant": "typst:document",
+          "pdf": "c11ac70d3882",
+          "converged": false,
+          "ok": false,
+          "wrong_sps": 5,
+          "cold_median_ms": 1561.94,
+          "cold_samples_ms": [
+            1561.94,
+            1583.03,
+            1521.44
+          ],
+          "phases": {
+            "eval_ms": 96.39,
+            "layout_ms": 1423.11,
+            "layout_iters": 5,
+            "layout_iter_ms": [
+              233.35,
+              193.7,
+              194.46,
+              189.22,
+              612.39
+            ],
+            "pdf_ms": 33.4,
+            "weave_ms": 0.0
+          }
+        }
+      }
+    },
+    "S160_back03": {
+      "knobs": {
+        "subprojects": "160",
+        "links": "0.3",
+        "link-dir": "back"
+      },
+      "results": {
+        "loom:comemo-scope:scope": {
+          "variant": "loom:comemo-scope:scope",
+          "pdf": "6ee852b8f3bd",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 1924.85,
+          "cold_samples_ms": [
+            1924.85,
+            1955.92,
+            1921.46
+          ],
+          "phases": {
+            "eval_ms": 1118.24,
+            "layout_ms": 781.0,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              713.43,
+              67.57
+            ],
+            "pdf_ms": 108.82,
+            "weave_ms": 689.37
+          }
+        },
+        "loom:escalating:local": {
+          "variant": "loom:escalating:local",
+          "pdf": "6ee852b8f3bd",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 4130.68,
+          "cold_samples_ms": [
+            4289.32,
+            4130.68,
+            4107.92
+          ],
+          "phases": {
+            "eval_ms": 3296.2,
+            "layout_ms": 861.63,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              793.45,
+              68.18
+            ],
+            "pdf_ms": 110.73,
+            "weave_ms": 2841.79
+          }
+        },
+        "typst:subproject": {
+          "variant": "typst:subproject",
+          "pdf": "4137a120623d",
+          "converged": false,
+          "ok": false,
+          "wrong_sps": 1,
+          "cold_median_ms": 2551.87,
+          "cold_samples_ms": [
+            2570.07,
+            2541.2,
+            2551.87
+          ],
+          "phases": {
+            "eval_ms": 281.39,
+            "layout_ms": 2218.11,
+            "layout_iters": 5,
+            "layout_iter_ms": [
+              817.18,
+              674.73,
+              282.64,
+              178.37,
+              265.2
+            ],
+            "pdf_ms": 115.92,
+            "weave_ms": 0.0
+          }
+        },
+        "typst:document": {
+          "variant": "typst:document",
+          "pdf": "6ee852b8f3bd",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 2145.82,
+          "cold_samples_ms": [
+            2241.01,
+            2145.82,
+            2142.17
+          ],
+          "phases": {
+            "eval_ms": 310.43,
+            "layout_ms": 1812.81,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              883.78,
+              929.03
+            ],
+            "pdf_ms": 114.72,
+            "weave_ms": 0.0
+          }
+        }
+      }
+    },
+    "S40_ctx500": {
+      "knobs": {
+        "subprojects": "40",
+        "links": "0.3",
+        "link-dir": "back",
+        "context-entries": "500"
+      },
+      "results": {
+        "loom:comemo-scope:scope": {
+          "variant": "loom:comemo-scope:scope",
+          "pdf": "f9bd60ca1aa1",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 738.69,
+          "cold_samples_ms": [
+            729.25,
+            738.69,
+            746.17
+          ],
+          "phases": {
+            "eval_ms": 462.81,
+            "layout_ms": 225.87,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              210.44,
+              15.43
+            ],
+            "pdf_ms": 31.35,
+            "weave_ms": 223.91
+          }
+        },
+        "loom:escalating:local": {
+          "variant": "loom:escalating:local",
+          "pdf": "f9bd60ca1aa1",
+          "converged": true,
+          "ok": true,
+          "wrong_sps": 0,
+          "cold_median_ms": 2843.58,
+          "cold_samples_ms": [
+            2767.03,
+            2843.58,
+            2883.07
+          ],
+          "phases": {
+            "eval_ms": 2559.0,
+            "layout_ms": 226.83,
+            "layout_iters": 2,
+            "layout_iter_ms": [
+              211.12,
+              15.71
+            ],
+            "pdf_ms": 31.63,
+            "weave_ms": 2294.75
+          }
+        }
+      }
+    }
+  },
+  "watch": {
+    "S40_nolink": {
+      "knobs": {
+        "subprojects": "40",
+        "links": "0",
+        "link-dir": "back"
+      },
+      "target": {
+        "target": 0,
+        "id": "TP 1",
+        "successors": 0,
+        "changed": 1,
+        "tp1_successors": 0,
+        "last_idx": 39
+      },
+      "results": {
+        "loom:comemo-scope:scope": {
+          "initial_ms": 535.62,
+          "vmhwm_mb": 219.96,
+          "static": [
+            75.61,
+            65.76,
+            66.93
+          ],
+          "tail": [
+            70.2,
+            70.58,
+            71.17
+          ],
+          "signal": [
+            68.88,
+            74.39,
+            70.41
+          ],
+          "end": [
+            75.15,
+            77.34,
+            88.01
+          ],
+          "static_ms": 66.93,
+          "tail_ms": 70.58,
+          "signal_ms": 70.41,
+          "end_ms": 77.34
+        },
+        "loom:escalating:local": {
+          "initial_ms": 640.42,
+          "vmhwm_mb": 255.25,
+          "static": [
+            92.0,
+            85.11,
+            93.88
+          ],
+          "tail": [
+            99.91,
+            90.46,
+            99.06
+          ],
+          "signal": [
+            97.66,
+            101.07,
+            100.02
+          ],
+          "end": [
+            92.7,
+            96.12,
+            107.1
+          ],
+          "static_ms": 92.0,
+          "tail_ms": 99.06,
+          "signal_ms": 100.02,
+          "end_ms": 96.12
+        },
+        "typst:subproject": {
+          "initial_ms": 537.92,
+          "vmhwm_mb": 263.06,
+          "static": [
+            84.39,
+            84.27,
+            81.68
+          ],
+          "tail": [
+            80.94,
+            82.33,
+            91.17
+          ],
+          "signal": [
+            87.89,
+            82.93,
+            116.49
+          ],
+          "end": [
+            95.82,
+            83.36,
+            98.62
+          ],
+          "static_ms": 84.27,
+          "tail_ms": 82.33,
+          "signal_ms": 87.89,
+          "end_ms": 95.82
+        },
+        "typst:document": {
+          "initial_ms": 627.12,
+          "vmhwm_mb": 516.79,
+          "static": [
+            229.66,
+            256.39,
+            246.65
+          ],
+          "tail": [
+            220.84,
+            245.38,
+            232.94
+          ],
+          "signal": [
+            222.49,
+            266.88,
+            276.15
+          ],
+          "end": [
+            274.1,
+            270.23,
+            291.89
+          ],
+          "static_ms": 246.65,
+          "tail_ms": 232.94,
+          "signal_ms": 266.88,
+          "end_ms": 274.1
+        }
+      }
+    },
+    "S40_back03": {
+      "knobs": {
+        "subprojects": "40",
+        "links": "0.3",
+        "link-dir": "back"
+      },
+      "target": {
+        "target": 0,
+        "id": "TP 1",
+        "successors": 8,
+        "changed": 9,
+        "tp1_successors": 8,
+        "last_idx": 39
+      },
+      "results": {
+        "loom:comemo-scope:scope": {
+          "initial_ms": 566.26,
+          "vmhwm_mb": 231.84,
+          "static": [
+            72.59,
+            66.45,
+            69.53
+          ],
+          "tail": [
+            72.16,
+            71.22,
+            71.59
+          ],
+          "signal": [
+            72.2,
+            70.52,
+            70.66
+          ],
+          "end": [
+            99.51,
+            99.73,
+            107.61
+          ],
+          "static_ms": 69.53,
+          "tail_ms": 71.59,
+          "signal_ms": 70.66,
+          "end_ms": 99.73,
+          "trace_phases": {
+            "initial": {
+              "eval_ms": 333.44,
+              "layout_ms": 229.81,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                214.42,
+                15.38
+              ],
+              "pdf_ms": 30.14,
+              "weave_ms": 224.09
+            },
+            "static": {
+              "eval_ms": 17.85,
+              "layout_ms": 28.24,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                13.7,
+                14.54
+              ],
+              "pdf_ms": 27.65,
+              "weave_ms": 4.84
+            },
+            "tail": {
+              "eval_ms": 19.63,
+              "layout_ms": 28.7,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                13.83,
+                14.87
+              ],
+              "pdf_ms": 22.95,
+              "weave_ms": 6.14
+            },
+            "signal": {
+              "eval_ms": 19.85,
+              "layout_ms": 28.9,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                13.96,
+                14.94
+              ],
+              "pdf_ms": 22.71,
+              "weave_ms": 6.04
+            },
+            "end": {
+              "eval_ms": 30.66,
+              "layout_ms": 44.24,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                29.3,
+                14.94
+              ],
+              "pdf_ms": 25.58,
+              "weave_ms": 16.16
+            }
+          }
+        },
+        "loom:escalating:local": {
+          "initial_ms": 948.27,
+          "vmhwm_mb": 445.16,
+          "static": [
+            123.99,
+            121.4,
+            123.78
+          ],
+          "tail": [
+            125.59,
+            134.22,
+            139.53
+          ],
+          "signal": [
+            130.01,
+            135.88,
+            142.29
+          ],
+          "end": [
+            600.01,
+            667.61,
+            578.38
+          ],
+          "static_ms": 123.78,
+          "tail_ms": 134.22,
+          "signal_ms": 135.88,
+          "end_ms": 600.01,
+          "trace_phases": {
+            "initial": {
+              "eval_ms": 765.98,
+              "layout_ms": 215.41,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                200.54,
+                14.87
+              ],
+              "pdf_ms": 29.01,
+              "weave_ms": 649.76
+            },
+            "static": {
+              "eval_ms": 65.71,
+              "layout_ms": 29.97,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                14.99,
+                14.98
+              ],
+              "pdf_ms": 28.21,
+              "weave_ms": 51.71
+            },
+            "tail": {
+              "eval_ms": 74.87,
+              "layout_ms": 31.04,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                15.63,
+                15.41
+              ],
+              "pdf_ms": 23.12,
+              "weave_ms": 60.72
+            },
+            "signal": {
+              "eval_ms": 72.57,
+              "layout_ms": 29.19,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                14.78,
+                14.41
+              ],
+              "pdf_ms": 22.62,
+              "weave_ms": 58.18
+            },
+            "end": {
+              "eval_ms": 572.74,
+              "layout_ms": 40.72,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                27.7,
+                13.02
+              ],
+              "pdf_ms": 28.72,
+              "weave_ms": 557.66
+            }
+          }
+        },
+        "typst:subproject": {
+          "initial_ms": 658.97,
+          "vmhwm_mb": 502.25,
+          "static": [
+            137.24,
+            133.44,
+            154.37
+          ],
+          "tail": [
+            135.11,
+            149.53,
+            159.89
+          ],
+          "signal": [
+            137.44,
+            158.77,
+            158.26
+          ],
+          "end": [
+            176.51,
+            199.2,
+            194.06
+          ],
+          "static_ms": 137.24,
+          "tail_ms": 149.53,
+          "signal_ms": 158.26,
+          "end_ms": 194.06,
+          "trace_phases": {
+            "initial": {
+              "eval_ms": 81.41,
+              "layout_ms": 607.41,
+              "layout_iters": 5,
+              "layout_iter_ms": [
+                265.81,
+                190.3,
+                76.51,
+                50.07,
+                24.72
+              ],
+              "pdf_ms": 30.22,
+              "weave_ms": 0.0
+            },
+            "static": {
+              "eval_ms": 12.64,
+              "layout_ms": 99.64,
+              "layout_iters": 5,
+              "layout_iter_ms": [
+                17.68,
+                21.19,
+                20.1,
+                20.45,
+                20.22
+              ],
+              "pdf_ms": 28.97,
+              "weave_ms": 0.0
+            },
+            "tail": {
+              "eval_ms": 11.99,
+              "layout_ms": 100.75,
+              "layout_iters": 5,
+              "layout_iter_ms": [
+                17.19,
+                22.29,
+                20.26,
+                20.27,
+                20.75
+              ],
+              "pdf_ms": 24.19,
+              "weave_ms": 0.0
+            },
+            "signal": {
+              "eval_ms": 13.8,
+              "layout_ms": 113.52,
+              "layout_iters": 5,
+              "layout_iter_ms": [
+                18.36,
+                25.32,
+                23.35,
+                26.15,
+                20.35
+              ],
+              "pdf_ms": 24.33,
+              "weave_ms": 0.0
+            },
+            "end": {
+              "eval_ms": 14.48,
+              "layout_ms": 135.92,
+              "layout_iters": 5,
+              "layout_iter_ms": [
+                19.09,
+                24.98,
+                34.1,
+                32.39,
+                25.37
+              ],
+              "pdf_ms": 25.78,
+              "weave_ms": 0.0
+            }
+          }
+        },
+        "typst:document": {
+          "initial_ms": 521.14,
+          "vmhwm_mb": 522.02,
+          "static": [
+            210.8,
+            252.6,
+            241.84
+          ],
+          "tail": [
+            209.35,
+            239.55,
+            240.6
+          ],
+          "signal": [
+            227.26,
+            263.39,
+            269.18
+          ],
+          "end": [
+            231.44,
+            276.03,
+            262.07
+          ],
+          "static_ms": 241.84,
+          "tail_ms": 239.55,
+          "signal_ms": 263.39,
+          "end_ms": 262.07,
+          "trace_phases": {
+            "initial": {
+              "eval_ms": 86.13,
+              "layout_ms": 441.92,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                249.11,
+                192.8
+              ],
+              "pdf_ms": 29.34,
+              "weave_ms": 0.0
+            },
+            "static": {
+              "eval_ms": 13.2,
+              "layout_ms": 190.13,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                18.63,
+                171.51
+              ],
+              "pdf_ms": 28.4,
+              "weave_ms": 0.0
+            },
+            "tail": {
+              "eval_ms": 12.17,
+              "layout_ms": 178.63,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                17.7,
+                160.94
+              ],
+              "pdf_ms": 22.41,
+              "weave_ms": 0.0
+            },
+            "signal": {
+              "eval_ms": 14.02,
+              "layout_ms": 195.62,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                17.88,
+                177.74
+              ],
+              "pdf_ms": 23.08,
+              "weave_ms": 0.0
+            },
+            "end": {
+              "eval_ms": 12.91,
+              "layout_ms": 202.18,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                19.26,
+                182.92
+              ],
+              "pdf_ms": 25.53,
+              "weave_ms": 0.0
+            }
+          }
+        }
+      }
+    },
+    "S160_back03": {
+      "knobs": {
+        "subprojects": "160",
+        "links": "0.3",
+        "link-dir": "back"
+      },
+      "target": {
+        "target": 0,
+        "id": "TP 1",
+        "successors": 14,
+        "changed": 15,
+        "tp1_successors": 14,
+        "last_idx": 159
+      },
+      "results": {
+        "loom:comemo-scope:scope": {
+          "initial_ms": 1910.0,
+          "vmhwm_mb": 708.8,
+          "static": [
+            258.43,
+            271.67,
+            271.34
+          ],
+          "tail": [
+            274.86,
+            263.86,
+            267.59
+          ],
+          "signal": [
+            269.75,
+            262.93,
+            264.06
+          ],
+          "end": [
+            354.92,
+            338.22,
+            362.26
+          ],
+          "static_ms": 271.34,
+          "tail_ms": 267.59,
+          "signal_ms": 264.06,
+          "end_ms": 354.92,
+          "trace_phases": {
+            "initial": {
+              "eval_ms": 1082.42,
+              "layout_ms": 716.27,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                662.32,
+                53.95
+              ],
+              "pdf_ms": 97.2,
+              "weave_ms": 722.89
+            },
+            "static": {
+              "eval_ms": 54.74,
+              "layout_ms": 104.5,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                49.73,
+                54.77
+              ],
+              "pdf_ms": 99.81,
+              "weave_ms": 11.39
+            },
+            "tail": {
+              "eval_ms": 60.56,
+              "layout_ms": 107.41,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                50.99,
+                56.42
+              ],
+              "pdf_ms": 95.08,
+              "weave_ms": 16.57
+            },
+            "signal": {
+              "eval_ms": 61.43,
+              "layout_ms": 110.95,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                47.43,
+                63.52
+              ],
+              "pdf_ms": 96.73,
+              "weave_ms": 15.64
+            },
+            "end": {
+              "eval_ms": 96.57,
+              "layout_ms": 154.16,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                86.52,
+                67.63
+              ],
+              "pdf_ms": 111.3,
+              "weave_ms": 44.95
+            }
+          }
+        },
+        "loom:escalating:local": {
+          "initial_ms": 3970.0,
+          "vmhwm_mb": 1577.13,
+          "static": [
+            548.95,
+            522.76,
+            545.31
+          ],
+          "tail": [
+            556.04,
+            552.06,
+            563.18
+          ],
+          "signal": [
+            583.49,
+            556.66,
+            557.9
+          ],
+          "end": [
+            3090.0,
+            3570.0,
+            2700.0
+          ],
+          "static_ms": 545.31,
+          "tail_ms": 556.04,
+          "signal_ms": 557.9,
+          "end_ms": 3090.0,
+          "trace_phases": {
+            "initial": {
+              "eval_ms": 3534.46,
+              "layout_ms": 825.59,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                740.87,
+                84.72
+              ],
+              "pdf_ms": 117.76,
+              "weave_ms": 3119.23
+            },
+            "static": {
+              "eval_ms": 320.74,
+              "layout_ms": 111.93,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                55.6,
+                56.32
+              ],
+              "pdf_ms": 101.57,
+              "weave_ms": 272.01
+            },
+            "tail": {
+              "eval_ms": 348.85,
+              "layout_ms": 124.16,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                54.84,
+                69.32
+              ],
+              "pdf_ms": 97.93,
+              "weave_ms": 300.27
+            },
+            "signal": {
+              "eval_ms": 353.99,
+              "layout_ms": 111.85,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                57.69,
+                54.16
+              ],
+              "pdf_ms": 88.13,
+              "weave_ms": 301.39
+            },
+            "end": {
+              "eval_ms": 2866.63,
+              "layout_ms": 176.19,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                109.89,
+                66.3
+              ],
+              "pdf_ms": 111.72,
+              "weave_ms": 2817.08
+            }
+          }
+        },
+        "typst:subproject": {
+          "initial_ms": 2680.0,
+          "vmhwm_mb": 1759.27,
+          "static": [
+            753.44,
+            701.44,
+            710.27
+          ],
+          "tail": [
+            779.81,
+            693.34,
+            722.48
+          ],
+          "signal": [
+            704.42,
+            721.57,
+            734.33
+          ],
+          "end": [
+            839.0,
+            907.4,
+            838.63
+          ],
+          "static_ms": 710.27,
+          "tail_ms": 722.48,
+          "signal_ms": 721.57,
+          "end_ms": 839.0,
+          "trace_phases": {
+            "initial": {
+              "eval_ms": 345.02,
+              "layout_ms": 2356.03,
+              "layout_iters": 5,
+              "layout_iter_ms": [
+                850.08,
+                712.12,
+                280.4,
+                245.29,
+                268.13
+              ],
+              "pdf_ms": 120.19,
+              "weave_ms": 0.0
+            },
+            "static": {
+              "eval_ms": 39.25,
+              "layout_ms": 561.19,
+              "layout_iters": 5,
+              "layout_iter_ms": [
+                66.29,
+                93.77,
+                100.0,
+                114.5,
+                186.62
+              ],
+              "pdf_ms": 117.15,
+              "weave_ms": 0.0
+            },
+            "tail": {
+              "eval_ms": 44.63,
+              "layout_ms": 599.34,
+              "layout_iters": 5,
+              "layout_iter_ms": [
+                77.77,
+                103.63,
+                116.73,
+                114.75,
+                186.46
+              ],
+              "pdf_ms": 105.84,
+              "weave_ms": 0.0
+            },
+            "signal": {
+              "eval_ms": 40.19,
+              "layout_ms": 560.54,
+              "layout_iters": 5,
+              "layout_iter_ms": [
+                69.23,
+                109.43,
+                106.34,
+                104.3,
+                171.25
+              ],
+              "pdf_ms": 98.48,
+              "weave_ms": 0.0
+            },
+            "end": {
+              "eval_ms": 42.09,
+              "layout_ms": 651.88,
+              "layout_iters": 5,
+              "layout_iter_ms": [
+                67.34,
+                111.31,
+                133.89,
+                137.76,
+                201.58
+              ],
+              "pdf_ms": 119.01,
+              "weave_ms": 0.0
+            }
+          }
+        },
+        "typst:document": {
+          "initial_ms": 2090.0,
+          "vmhwm_mb": 2259.25,
+          "static": [
+            946.15,
+            917.65,
+            940.72
+          ],
+          "tail": [
+            944.08,
+            930.55,
+            978.83
+          ],
+          "signal": [
+            1110.0,
+            1130.0,
+            1220.0
+          ],
+          "end": [
+            1160.0,
+            1390.0,
+            1160.0
+          ],
+          "static_ms": 940.72,
+          "tail_ms": 944.08,
+          "signal_ms": 1130.0,
+          "end_ms": 1160.0,
+          "trace_phases": {
+            "initial": {
+              "eval_ms": 303.83,
+              "layout_ms": 1882.61,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                909.52,
+                973.09
+              ],
+              "pdf_ms": 113.7,
+              "weave_ms": 0.0
+            },
+            "static": {
+              "eval_ms": 43.93,
+              "layout_ms": 883.67,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                75.23,
+                808.44
+              ],
+              "pdf_ms": 114.13,
+              "weave_ms": 0.0
+            },
+            "tail": {
+              "eval_ms": 38.37,
+              "layout_ms": 879.62,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                68.25,
+                811.37
+              ],
+              "pdf_ms": 112.1,
+              "weave_ms": 0.0
+            },
+            "signal": {
+              "eval_ms": 44.8,
+              "layout_ms": 1011.82,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                69.21,
+                942.61
+              ],
+              "pdf_ms": 99.4,
+              "weave_ms": 0.0
+            },
+            "end": {
+              "eval_ms": 40.07,
+              "layout_ms": 1150.77,
+              "layout_iters": 2,
+              "layout_iter_ms": [
+                66.99,
+                1083.77
+              ],
+              "pdf_ms": 116.52,
+              "weave_ms": 0.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

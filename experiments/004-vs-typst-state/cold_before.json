@@ -1,0 +1,38 @@
+{
+  "06_generator_5k": {
+    "pdf": "dedd3a5cdd5f",
+    "median_ms": 5576.8,
+    "samples": [
+      5315.9,
+      5609.2,
+      5576.8
+    ]
+  },
+  "07_realistic_12k": {
+    "pdf": "e03b3a3be9b8",
+    "median_ms": 7331.3,
+    "samples": [
+      7405.0,
+      7331.3,
+      7320.4
+    ]
+  },
+  "11_lf_S40_l03": {
+    "pdf": "f9bd60ca1aa1",
+    "median_ms": 556.8,
+    "samples": [
+      549.6,
+      556.8,
+      563.3
+    ]
+  },
+  "11_lf_S160_l03": {
+    "pdf": "6ee852b8f3bd",
+    "median_ms": 1718.0,
+    "samples": [
+      1765.2,
+      1718.0,
+      1685.3
+    ]
+  }
+}
