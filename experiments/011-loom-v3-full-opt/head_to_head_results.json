@@ -1,0 +1,489 @@
+{
+  "cold": [
+    {
+      "scenario": "S40_l0.0",
+      "inputs": {
+        "subprojects": "40",
+        "links": "0.0"
+      },
+      "engines": {
+        "v0.1.1": {
+          "clean_ms": 2862.9,
+          "samples": [
+            4794.9,
+            2844.3,
+            2862.9
+          ],
+          "sha16": "79d8329cecb16a20",
+          "converged": true,
+          "timings": {
+            "eval_ms": 2617.5,
+            "layout_ms": 252.5,
+            "pdf_ms": 27.1,
+            "iters": 2
+          }
+        },
+        "v1": {
+          "clean_ms": 848.7,
+          "samples": [
+            848.7,
+            1001.2,
+            820.4
+          ],
+          "sha16": "79d8329cecb16a20",
+          "converged": true,
+          "timings": {
+            "eval_ms": 541.3,
+            "layout_ms": 209.6,
+            "pdf_ms": 25.5,
+            "iters": 2
+          }
+        },
+        "v2": {
+          "clean_ms": 551.2,
+          "samples": [
+            537.3,
+            556.4,
+            551.2
+          ],
+          "sha16": "79d8329cecb16a20",
+          "converged": true,
+          "timings": {
+            "eval_ms": 281.5,
+            "layout_ms": 212.8,
+            "pdf_ms": 23.9,
+            "iters": 2
+          }
+        },
+        "state": {
+          "clean_ms": 591.8,
+          "samples": [
+            586.7,
+            601.2,
+            591.8
+          ],
+          "sha16": "79d8329cecb16a20",
+          "converged": true,
+          "timings": {
+            "eval_ms": 97.6,
+            "layout_ms": 428.4,
+            "pdf_ms": 25.6,
+            "iters": 2
+          }
+        },
+        "v3": {
+          "clean_ms": 479.2,
+          "samples": [
+            489.7,
+            479.2,
+            477.2
+          ],
+          "sha16": "79d8329cecb16a20",
+          "converged": true,
+          "timings": {
+            "eval_ms": 236.4,
+            "layout_ms": 223.3,
+            "pdf_ms": 29.6,
+            "iters": 2
+          }
+        }
+      },
+      "pdf_identical_v2_v3": true
+    },
+    {
+      "scenario": "S40_l0.3_fwd",
+      "inputs": {
+        "subprojects": "40",
+        "links": "0.3",
+        "link-dir": "forward"
+      },
+      "engines": {
+        "v1": {
+          "clean_ms": 1219.5,
+          "samples": [
+            1219.5,
+            1257.4,
+            1211.8
+          ],
+          "sha16": "86710e415a0086ea",
+          "converged": true,
+          "timings": {
+            "eval_ms": 967.7,
+            "layout_ms": 215.7,
+            "pdf_ms": 24.5,
+            "iters": 2
+          }
+        },
+        "v2": {
+          "clean_ms": 573.7,
+          "samples": [
+            590.4,
+            568.5,
+            573.7
+          ],
+          "sha16": "86710e415a0086ea",
+          "converged": true,
+          "timings": {
+            "eval_ms": 321.6,
+            "layout_ms": 219.6,
+            "pdf_ms": 24.5,
+            "iters": 2
+          }
+        },
+        "state": {
+          "clean_ms": 1101.4,
+          "samples": [
+            1140.9,
+            1101.4,
+            1100.6
+          ],
+          "sha16": "86710e415a0086ea",
+          "converged": true,
+          "timings": {
+            "eval_ms": 103.6,
+            "layout_ms": 1023.8,
+            "pdf_ms": 30.0,
+            "iters": 5
+          }
+        },
+        "v3": {
+          "clean_ms": 476.2,
+          "samples": [
+            468.7,
+            479.7,
+            476.2
+          ],
+          "sha16": "86710e415a0086ea",
+          "converged": true,
+          "timings": {
+            "eval_ms": 226.4,
+            "layout_ms": 217.0,
+            "pdf_ms": 24.0,
+            "iters": 2
+          }
+        }
+      },
+      "pdf_identical_v2_v3": true
+    },
+    {
+      "scenario": "S40_l0.6_fwd",
+      "inputs": {
+        "subprojects": "40",
+        "links": "0.6",
+        "link-dir": "forward"
+      },
+      "engines": {
+        "v2": {
+          "clean_ms": 612.2,
+          "samples": [
+            605.3,
+            614.0,
+            612.2
+          ],
+          "sha16": "25d75baedaf2903d",
+          "converged": true,
+          "timings": {
+            "eval_ms": 358.3,
+            "layout_ms": 230.3,
+            "pdf_ms": 24.3,
+            "iters": 2
+          }
+        },
+        "state": {
+          "clean_ms": 1497.9,
+          "samples": [
+            1503.3,
+            1497.9,
+            1483.0
+          ],
+          "sha16": "21f8afad4a28fa79",
+          "converged": false,
+          "timings": {
+            "eval_ms": 101.7,
+            "layout_ms": 1411.6,
+            "pdf_ms": 31.2,
+            "iters": 5
+          }
+        },
+        "v3": {
+          "clean_ms": 485.5,
+          "samples": [
+            485.5,
+            484.0,
+            494.3
+          ],
+          "sha16": "25d75baedaf2903d",
+          "converged": true,
+          "timings": {
+            "eval_ms": 229.9,
+            "layout_ms": 224.5,
+            "pdf_ms": 25.1,
+            "iters": 2
+          }
+        }
+      },
+      "pdf_identical_v2_v3": true
+    },
+    {
+      "scenario": "S160_l0.3_back",
+      "inputs": {
+        "subprojects": "160",
+        "links": "0.3",
+        "link-dir": "back"
+      },
+      "engines": {
+        "v2": {
+          "clean_ms": 1719.7,
+          "samples": [
+            1736.1,
+            1719.7,
+            1697.4
+          ],
+          "sha16": "6ee852b8f3bd2de0",
+          "converged": true,
+          "timings": {
+            "eval_ms": 1041.2,
+            "layout_ms": 768.6,
+            "pdf_ms": 85.0,
+            "iters": 2
+          }
+        },
+        "state": {
+          "clean_ms": 2055.4,
+          "samples": [
+            2078.8,
+            2055.4,
+            2044.9
+          ],
+          "sha16": "6ee852b8f3bd2de0",
+          "converged": true,
+          "timings": {
+            "eval_ms": 322.0,
+            "layout_ms": 1825.2,
+            "pdf_ms": 104.5,
+            "iters": 2
+          }
+        },
+        "v3": {
+          "clean_ms": 1368.5,
+          "samples": [
+            1428.1,
+            1368.5,
+            1356.1
+          ],
+          "sha16": "6ee852b8f3bd2de0",
+          "converged": true,
+          "timings": {
+            "eval_ms": 624.7,
+            "layout_ms": 782.9,
+            "pdf_ms": 88.6,
+            "iters": 2
+          }
+        }
+      },
+      "pdf_identical_v2_v3": true
+    },
+    {
+      "scenario": "S160_l0.3_fwd",
+      "inputs": {
+        "subprojects": "160",
+        "links": "0.3",
+        "link-dir": "forward"
+      },
+      "engines": {
+        "v2": {
+          "clean_ms": 1778.9,
+          "samples": [
+            1778.9,
+            1760.1,
+            1963.2
+          ],
+          "sha16": "0e205b50e4491a68",
+          "converged": true,
+          "timings": {
+            "eval_ms": 998.6,
+            "layout_ms": 822.2,
+            "pdf_ms": 103.4,
+            "iters": 2
+          }
+        },
+        "state": {
+          "clean_ms": 13910.6,
+          "samples": [
+            13819.1,
+            13946.0,
+            13910.6
+          ],
+          "sha16": "d6765140e5b01fdc",
+          "converged": false,
+          "timings": {
+            "eval_ms": 319.7,
+            "layout_ms": 13641.8,
+            "pdf_ms": 91.0,
+            "iters": 5
+          }
+        },
+        "v3": {
+          "clean_ms": 1453.3,
+          "samples": [
+            1551.9,
+            1444.6,
+            1453.3
+          ],
+          "sha16": "0e205b50e4491a68",
+          "converged": true,
+          "timings": {
+            "eval_ms": 603.0,
+            "layout_ms": 834.9,
+            "pdf_ms": 108.2,
+            "iters": 2
+          }
+        }
+      },
+      "pdf_identical_v2_v3": true
+    }
+  ],
+  "watch_s160_fwd": {
+    "v2": [
+      {
+        "step": "0_init",
+        "reported_ms": 1870.0,
+        "vmhwm_mib": 282.1,
+        "eval_ms": 822.5,
+        "layout_ms": 951.0,
+        "pdf_ms": 94.7,
+        "iters": 2
+      },
+      {
+        "step": "1_static_text",
+        "reported_ms": 188.2,
+        "vmhwm_mib": 282.1,
+        "eval_ms": 5.5,
+        "layout_ms": 97.8,
+        "pdf_ms": 82.5,
+        "iters": 2
+      },
+      {
+        "step": "2_edit_sp158",
+        "reported_ms": 243.8,
+        "vmhwm_mib": 296.1,
+        "eval_ms": 27.0,
+        "layout_ms": 103.2,
+        "pdf_ms": 110.5,
+        "iters": 2
+      },
+      {
+        "step": "3_edit_sp160",
+        "reported_ms": 188.4,
+        "vmhwm_mib": 327.7,
+        "eval_ms": 14.9,
+        "layout_ms": 92.2,
+        "pdf_ms": 79.1,
+        "iters": 2
+      },
+      {
+        "step": "4_edit_sp160b",
+        "reported_ms": 196.9,
+        "vmhwm_mib": 361.8,
+        "eval_ms": 17.9,
+        "layout_ms": 97.0,
+        "pdf_ms": 79.8,
+        "iters": 2
+      }
+    ],
+    "state": [
+      {
+        "step": "0_init",
+        "reported_ms": 18660.0,
+        "vmhwm_mib": 754.8,
+        "eval_ms": 247.9,
+        "layout_ms": 18322.2,
+        "pdf_ms": 91.5,
+        "iters": 5
+      },
+      {
+        "step": "1_static_text",
+        "reported_ms": 14630.0,
+        "vmhwm_mib": 791.5,
+        "eval_ms": 33.6,
+        "layout_ms": 14496.7,
+        "pdf_ms": 101.6,
+        "iters": 5
+      },
+      {
+        "step": "2_edit_sp158",
+        "reported_ms": 18200.0,
+        "vmhwm_mib": 1220.8,
+        "eval_ms": 35.0,
+        "layout_ms": 18067.8,
+        "pdf_ms": 95.8,
+        "iters": 5
+      },
+      {
+        "step": "3_edit_sp160",
+        "reported_ms": 18480.0,
+        "vmhwm_mib": 1540.3,
+        "eval_ms": 36.2,
+        "layout_ms": 18358.9,
+        "pdf_ms": 86.6,
+        "iters": 5
+      },
+      {
+        "step": "4_edit_sp160b",
+        "reported_ms": 19400.0,
+        "vmhwm_mib": 1937.9,
+        "eval_ms": 34.5,
+        "layout_ms": 19281.7,
+        "pdf_ms": 84.4,
+        "iters": 5
+      }
+    ],
+    "v3": [
+      {
+        "step": "0_init",
+        "reported_ms": 1340.0,
+        "vmhwm_mib": 253.5,
+        "eval_ms": 525.2,
+        "layout_ms": 729.4,
+        "pdf_ms": 88.0,
+        "iters": 2
+      },
+      {
+        "step": "1_static_text",
+        "reported_ms": 203.4,
+        "vmhwm_mib": 253.5,
+        "eval_ms": 6.1,
+        "layout_ms": 106.5,
+        "pdf_ms": 88.3,
+        "iters": 2
+      },
+      {
+        "step": "2_edit_sp158",
+        "reported_ms": 215.6,
+        "vmhwm_mib": 281.7,
+        "eval_ms": 18.3,
+        "layout_ms": 110.9,
+        "pdf_ms": 84.5,
+        "iters": 2
+      },
+      {
+        "step": "3_edit_sp160",
+        "reported_ms": 225.7,
+        "vmhwm_mib": 313.7,
+        "eval_ms": 13.0,
+        "layout_ms": 115.0,
+        "pdf_ms": 95.3,
+        "iters": 2
+      },
+      {
+        "step": "4_edit_sp160b",
+        "reported_ms": 224.5,
+        "vmhwm_mib": 347.5,
+        "eval_ms": 14.4,
+        "layout_ms": 117.2,
+        "pdf_ms": 90.7,
+        "iters": 2
+      }
+    ]
+  }
+}
