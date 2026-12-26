@@ -1,0 +1,510 @@
+{
+  "parity": {
+    "v3": {
+      "net": "98224.50",
+      "gross": "116863.24"
+    },
+    "turbo-table": {
+      "net": "98224.50",
+      "gross": "116863.24",
+      "exact_match": true
+    },
+    "turbo-chunked": {
+      "net": "98224.50",
+      "gross": "116863.24",
+      "exact_match": true
+    },
+    "turbo-max": {
+      "net": "98224.50",
+      "gross": "116863.24",
+      "exact_match": true
+    }
+  },
+  "sprints_25": {
+    "v0.1.1": {
+      "cold": {
+        "eval_ms": 0.0,
+        "layout_ms": 67.61,
+        "layout_iters": 2,
+        "parse_files": 95,
+        "export_ms": 13.06,
+        "clean_ms": 445.61,
+        "runs_ms": [
+          486.5,
+          425.8,
+          428.4,
+          522.9,
+          445.6
+        ]
+      },
+      "watch": {
+        "basis_ms": 405.34,
+        "price_ms": 189.93,
+        "price_runs": [
+          172.9,
+          189.93,
+          190.32
+        ],
+        "text_ms": 41.41,
+        "text_runs": [
+          37.69,
+          41.41,
+          42.21
+        ],
+        "hwm_mib": 173.0
+      }
+    },
+    "v1": {
+      "cold": {
+        "eval_ms": 0.0,
+        "layout_ms": 58.63,
+        "layout_iters": 2,
+        "parse_files": 98,
+        "export_ms": 11.85,
+        "clean_ms": 313.17,
+        "runs_ms": [
+          304.4,
+          312.1,
+          319.6,
+          313.2,
+          313.2
+        ]
+      },
+      "watch": {
+        "basis_ms": 290.25,
+        "price_ms": 106.87,
+        "price_runs": [
+          102.78,
+          106.87,
+          110.95
+        ],
+        "text_ms": 44.63,
+        "text_runs": [
+          44.78,
+          44.63,
+          44.29
+        ],
+        "hwm_mib": 124.2
+      }
+    },
+    "v2": {
+      "cold": {
+        "eval_ms": 0.0,
+        "layout_ms": 68.14,
+        "layout_iters": 2,
+        "parse_files": 88,
+        "export_ms": 15.37,
+        "clean_ms": 230.56,
+        "runs_ms": [
+          230.6,
+          223.6,
+          228.8,
+          281.3,
+          280.0
+        ]
+      },
+      "watch": {
+        "basis_ms": 213.87,
+        "price_ms": 38.79,
+        "price_runs": [
+          36.92,
+          38.79,
+          39.06
+        ],
+        "text_ms": 35.0,
+        "text_runs": [
+          38.33,
+          34.42,
+          35.0
+        ],
+        "hwm_mib": 88.8
+      }
+    },
+    "v3": {
+      "cold": {
+        "eval_ms": 0.0,
+        "layout_ms": 56.02,
+        "layout_iters": 2,
+        "parse_files": 91,
+        "export_ms": 11.92,
+        "clean_ms": 226.44,
+        "runs_ms": [
+          226.4,
+          226.5,
+          223.5,
+          222.2,
+          226.9
+        ]
+      },
+      "watch": {
+        "basis_ms": 207.98,
+        "price_ms": 35.12,
+        "price_runs": [
+          36.7,
+          32.92,
+          35.12
+        ],
+        "text_ms": 30.49,
+        "text_runs": [
+          33.76,
+          30.49,
+          29.6
+        ],
+        "hwm_mib": 91.1
+      }
+    },
+    "turbo-table": {
+      "cold": {
+        "eval_ms": 0.0,
+        "layout_ms": 33.69,
+        "layout_iters": 2,
+        "parse_files": 8,
+        "export_ms": 9.11,
+        "clean_ms": 85.35,
+        "runs_ms": [
+          88.2,
+          85.3,
+          85.0,
+          85.6,
+          85.0
+        ]
+      },
+      "watch": {
+        "basis_ms": 77.57,
+        "price_ms": 13.25,
+        "price_runs": [
+          13.25,
+          15.02,
+          12.13
+        ],
+        "text_ms": 12.15,
+        "text_runs": [
+          12.15,
+          12.19,
+          11.89
+        ],
+        "hwm_mib": 50.8
+      }
+    },
+    "turbo-chunked": {
+      "cold": {
+        "eval_ms": 0.0,
+        "layout_ms": 23.02,
+        "layout_iters": 2,
+        "parse_files": 8,
+        "export_ms": 9.81,
+        "clean_ms": 79.13,
+        "runs_ms": [
+          75.4,
+          79.1,
+          79.6,
+          81.2,
+          74.9
+        ]
+      },
+      "watch": {
+        "basis_ms": 73.45,
+        "price_ms": 10.4,
+        "price_runs": [
+          10.12,
+          11.16,
+          10.4
+        ],
+        "text_ms": 9.16,
+        "text_runs": [
+          8.95,
+          9.16,
+          9.17
+        ],
+        "hwm_mib": 42.4
+      }
+    },
+    "turbo-max": {
+      "cold": {
+        "eval_ms": 0.0,
+        "layout_ms": 22.26,
+        "layout_iters": 2,
+        "parse_files": 6,
+        "export_ms": 9.58,
+        "clean_ms": 75.24,
+        "runs_ms": [
+          74.8,
+          75.8,
+          79.6,
+          74.5,
+          75.2
+        ]
+      },
+      "watch": {
+        "basis_ms": 63.92,
+        "price_ms": 9.95,
+        "price_runs": [
+          11.2,
+          9.95,
+          9.51
+        ],
+        "text_ms": 9.04,
+        "text_runs": [
+          9.04,
+          7.93,
+          9.38
+        ],
+        "hwm_mib": 42.1
+      }
+    }
+  },
+  "scaling": {
+    "100": {
+      "v3": {
+        "cold": {
+          "eval_ms": 0.0,
+          "layout_ms": 180.19,
+          "layout_iters": 2,
+          "parse_files": 91,
+          "export_ms": 29.71,
+          "clean_ms": 609.83,
+          "runs_ms": [
+            633.4,
+            609.8,
+            586.1
+          ]
+        },
+        "watch": {
+          "basis_ms": 567.36,
+          "price_ms": 94.26,
+          "price_runs": [
+            93.85,
+            94.98,
+            94.26
+          ],
+          "text_ms": 90.64,
+          "text_runs": [
+            95.85,
+            90.64,
+            89.96
+          ],
+          "hwm_mib": 185.2
+        }
+      },
+      "turbo-table": {
+        "cold": {
+          "eval_ms": 0.0,
+          "layout_ms": 91.23,
+          "layout_iters": 2,
+          "parse_files": 8,
+          "export_ms": 15.83,
+          "clean_ms": 231.86,
+          "runs_ms": [
+            230.0,
+            237.8,
+            231.9
+          ]
+        },
+        "watch": {
+          "basis_ms": 219.94,
+          "price_ms": 30.72,
+          "price_runs": [
+            30.72,
+            30.78,
+            30.56
+          ],
+          "text_ms": 28.58,
+          "text_runs": [
+            28.58,
+            27.58,
+            28.78
+          ],
+          "hwm_mib": 88.7
+        }
+      },
+      "turbo-chunked": {
+        "cold": {
+          "eval_ms": 0.0,
+          "layout_ms": 62.25,
+          "layout_iters": 2,
+          "parse_files": 8,
+          "export_ms": 16.08,
+          "clean_ms": 208.3,
+          "runs_ms": [
+            204.9,
+            208.3,
+            208.6
+          ]
+        },
+        "watch": {
+          "basis_ms": 240.06,
+          "price_ms": 19.59,
+          "price_runs": [
+            20.48,
+            19.59,
+            19.19
+          ],
+          "text_ms": 18.43,
+          "text_runs": [
+            19.0,
+            18.43,
+            17.66
+          ],
+          "hwm_mib": 59.5
+        }
+      },
+      "turbo-max": {
+        "cold": {
+          "eval_ms": 0.0,
+          "layout_ms": 61.74,
+          "layout_iters": 2,
+          "parse_files": 6,
+          "export_ms": 16.67,
+          "clean_ms": 203.57,
+          "runs_ms": [
+            203.6,
+            204.4,
+            203.3
+          ]
+        },
+        "watch": {
+          "basis_ms": 184.28,
+          "price_ms": 19.28,
+          "price_runs": [
+            19.75,
+            19.28,
+            18.29
+          ],
+          "text_ms": 17.38,
+          "text_runs": [
+            17.38,
+            17.41,
+            17.01
+          ],
+          "hwm_mib": 58.6
+        }
+      }
+    },
+    "250": {
+      "v3": {
+        "cold": {
+          "eval_ms": 0.0,
+          "layout_ms": 495.75,
+          "layout_iters": 2,
+          "parse_files": 91,
+          "export_ms": 82.92,
+          "clean_ms": 1345.38,
+          "runs_ms": [
+            1291.5,
+            1390.1,
+            1345.4
+          ]
+        },
+        "watch": {
+          "basis_ms": 1280.0,
+          "price_ms": 219.37,
+          "price_runs": [
+            207.76,
+            219.37,
+            222.32
+          ],
+          "text_ms": 222.05,
+          "text_runs": [
+            226.32,
+            217.66,
+            222.05
+          ],
+          "hwm_mib": 373.3
+        }
+      },
+      "turbo-table": {
+        "cold": {
+          "eval_ms": 0.0,
+          "layout_ms": 211.05,
+          "layout_iters": 2,
+          "parse_files": 8,
+          "export_ms": 30.5,
+          "clean_ms": 527.06,
+          "runs_ms": [
+            527.1,
+            524.8,
+            535.2
+          ]
+        },
+        "watch": {
+          "basis_ms": 507.88,
+          "price_ms": 70.05,
+          "price_runs": [
+            70.05,
+            70.87,
+            66.25
+          ],
+          "text_ms": 71.73,
+          "text_runs": [
+            71.29,
+            71.73,
+            73.62
+          ],
+          "hwm_mib": 163.8
+        }
+      },
+      "turbo-chunked": {
+        "cold": {
+          "eval_ms": 0.0,
+          "layout_ms": 147.11,
+          "layout_iters": 2,
+          "parse_files": 8,
+          "export_ms": 32.85,
+          "clean_ms": 463.45,
+          "runs_ms": [
+            462.4,
+            463.5,
+            485.2
+          ]
+        },
+        "watch": {
+          "basis_ms": 440.18,
+          "price_ms": 41.34,
+          "price_runs": [
+            40.39,
+            41.34,
+            41.49
+          ],
+          "text_ms": 38.37,
+          "text_runs": [
+            40.09,
+            37.51,
+            38.37
+          ],
+          "hwm_mib": 92.1
+        }
+      },
+      "turbo-max": {
+        "cold": {
+          "eval_ms": 0.0,
+          "layout_ms": 136.46,
+          "layout_iters": 2,
+          "parse_files": 6,
+          "export_ms": 37.08,
+          "clean_ms": 450.42,
+          "runs_ms": [
+            449.1,
+            450.4,
+            456.8
+          ]
+        },
+        "watch": {
+          "basis_ms": 426.8,
+          "price_ms": 39.33,
+          "price_runs": [
+            41.21,
+            38.68,
+            39.33
+          ],
+          "text_ms": 38.42,
+          "text_runs": [
+            36.4,
+            38.42,
+            40.35
+          ],
+          "hwm_mib": 90.0
+        }
+      }
+    }
+  }
+}
