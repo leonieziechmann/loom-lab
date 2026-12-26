@@ -1,4 +1,4 @@
-#import "../loom-wrapper.typ": compute-motif, loom, weave
+#import "../loom-wrapper.typ": assert-direct-parent, compute-motif, loom, sc, v2, weave
 #import "../logic/modifier-applicator.typ": modifier-applicator
 #import "../logic/calc-bundle.typ": calculate-bundle
 #import "../utils/types.typ"
@@ -6,6 +6,21 @@
 #import "../data/unit.typ"
 #import "../data/tax.typ" as m-tax
 #import "../logic/unit.typ" as m-unit
+
+#let _resolve-bundle-tax(param-tax, parent-tax, norm) = {
+  let infer-tax = norm.at("infer-tax", default: (..) => panic(
+    "item::tax can not be of type `ratio`.",
+  ))
+  if param-tax != auto {
+    if type(param-tax) == ratio { infer-tax(param-tax) } else { m-tax.to-tax(param-tax) }
+  } else if parent-tax == none {
+    m-tax.zero()
+  } else if type(parent-tax) == ratio {
+    infer-tax(parent-tax)
+  } else {
+    parent-tax
+  }
+}
 
 /// A container used to group multiple items together under a single overarching item.
 /// It aggregates the totals and dates of its bundled children and acts as a virtual item
@@ -83,9 +98,38 @@
 
   types.require(body, "bundle::body", none, content)
 
-  compute-motif(
-    name: "bundle",
-    scope: ctx => loom.mutator.batch(ctx, {
+  let bundle-scope = if v2 {
+    let q-dec = coercion.to-decimal(quantity)
+    let bq-dec = coercion.to-decimal(base-quantity)
+    let tax-op = if tax != auto and type(tax) != ratio {
+      (sc.put)("tax", m-tax.to-tax(tax))
+    } else if tax != auto {
+      (sc.put)("tax", (sc.compute)((sc.from)("locale", "normalize"), norm => _resolve-bundle-tax(tax, none, norm)))
+    } else {
+      (sc.put)("tax", (sc.compute)((sc.from)("tax"), (sc.from)("locale", "normalize"), (pt, norm) => _resolve-bundle-tax(auto, pt, norm)))
+    }
+    (sc.build)(
+      (sc.get)("__parent"),
+      (sc.put)("__parent", "bundle"),
+      (sc.get)("locale", "normalize"),
+      (sc.bind)("bundle-description", (sc.from)("description", default: description)),
+      (sc.put)("description", if description == auto { (sc.from)("description", default: none) } else { description }),
+      (sc.drop)("quantity"),
+      (sc.derive)("bundle-quantity", q-dec, default: decimal("1")),
+      (sc.drop)("base-quantity"),
+      (sc.derive)("bundle-base-quantity", bq-dec, default: decimal("1")),
+      (sc.derive)("unit", (sc.compute)((sc.from)("locale", "strings"), ls => m-unit.resolve(unit, ls, default: m-unit.pcs))),
+      (sc.bind)("bundle-date", (sc.from)("date", default: date)),
+      (sc.put)("date", if date == auto { (sc.from)("date", default: none) } else { date }),
+      (sc.put)("input-gross", if input-gross == auto { (sc.from)("input-gross", default: false) } else { input-gross }),
+      (sc.derive)("tax-mode", auto, default: "exclusive"),
+      tax-op,
+      (sc.derive)("item-id", item-id),
+      (sc.derive)("reference", reference),
+      (sc.drop)("modifier"),
+    )
+  } else {
+    ctx => loom.mutator.batch(ctx, {
       import loom.mutator: *
 
       derive("description", description)
@@ -155,9 +199,14 @@
           ))
         })
       })
-    }),
+    })
+  }
+
+  compute-motif(
+    name: "bundle",
+    scope: bundle-scope,
     measure: (ctx, children) => {
-      loom.guards.assert-direct-parent(ctx, "line-items", "bundle")
+      assert-direct-parent(ctx, "line-items", "bundle")
       return calculate-bundle(ctx, children, name)
     },
     (

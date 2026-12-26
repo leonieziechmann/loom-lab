@@ -1,6 +1,16 @@
-#import "../loom-wrapper.typ": data-motif, loom
+#import "../loom-wrapper.typ": assert-direct-parent, data-motif, loom, sc, v2
 #import "../utils/types.typ"
 #import "../utils/coercion.typ"
+
+#let _modifier-scope = if v2 {
+  (sc.build)(
+    (sc.get)("__parent"),
+    (sc.get)("locale", "normalize"),
+    (sc.get)("modifier-amount"),
+    (sc.get)("description"),
+    (sc.get)("input-gross"),
+  )
+} else { none }
 
 /// Represents a modifier, such as a discount or a surcharge, to be applied to an item, a bundle, or the entire invoice.
 /// Modifiers can be either relative (percentage-based) or absolute (fixed monetary amount) depending on the data type of the `amount` provided.
@@ -40,6 +50,48 @@
     types.ratio-like,
   )
   types.require(input-gross, "modifier::input-gross", auto, bool)
+
+  if v2 {
+    return data-motif(
+      "modifier",
+      scope: _modifier-scope,
+      measure: ctx => {
+        assert-direct-parent(ctx, "line-items", "bundle")
+        let normalize = ctx.locale.normalize
+
+        let raw-amount = if amount != auto { amount } else {
+          ctx.at("modifier-amount", default: decimal("0"))
+        }
+        let resolved-desc = if description != auto { description } else {
+          ctx.at("description", default: none)
+        }
+        let resolved-gross = if input-gross != auto { input-gross } else {
+          ctx.at("input-gross", default: false)
+        }
+
+        let norm-amount = 0
+        let amount-type = none
+
+        if type(raw-amount) == ratio {
+          norm-amount = coercion.to-ratio(raw-amount)
+          amount-type = "relative"
+        } else {
+          norm-amount = (normalize.money)(raw-amount)
+          amount-type = "absolute"
+        }
+
+        return (
+          name: name,
+          description: resolved-desc,
+
+          type: amount-type,
+          amount: norm-amount,
+
+          is-gross: resolved-gross,
+        )
+      },
+    )
+  }
 
   data-motif(
     "modifier",

@@ -1,6 +1,15 @@
-#import "../loom-wrapper.typ": loom, managed-motif
+#import "../loom-wrapper.typ": loom, managed-motif, sc, v2
 #import "../utils/types.typ"
 #import "../utils/coercion.typ"
+
+#let _payment-goal-scope = if v2 {
+  (sc.build)(
+    (sc.get)("locale", "strings"),
+    (sc.get)("locale", "format"),
+    (sc.get)("theme", "payment-goal"),
+    (sc.get)("global", "total"),
+  )
+} else { none }
 
 /// Displays the payment deadline and terms for the invoice.
 ///
@@ -16,6 +25,23 @@
 ) = {
   types.require(days, "payment-goal::days", none, int)
   types.require(date, "payment-goal::date", none, datetime, str, content)
+
+  if v2 {
+    return managed-motif(
+      "payment-goal",
+      scope: _payment-goal-scope,
+      measure: (ctx, _) => {
+        let data = (
+          days: days,
+          date: date,
+          total: ctx.at("global", default: (:)).at("total", default: (:)).at("gross", default: 0),
+        )
+        (data, data)
+      },
+      draw: (ctx, _, view, ..) => (ctx.theme.payment-goal)(ctx, view),
+      none,
+    )
+  }
 
   managed-motif(
     "payment-goal",

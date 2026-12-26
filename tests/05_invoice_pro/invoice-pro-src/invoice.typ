@@ -1,4 +1,4 @@
-#import "loom-wrapper.typ": loom, weave
+#import "loom-wrapper.typ": loom, v2, weave
 #import "components/root.typ": root
 #import "data/tax.typ"
 #import "utils/types.typ"
@@ -203,8 +203,14 @@
   let weaved-body = weave(
     max-passes: 2,
     inputs: inputs,
-    injector: (ctx, payload) => {
-      ctx + (global: payload.first(default: (:)).at("signal", default: (:)))
+    injector: if v2 {
+      (_, payload) => (
+        global: payload.first(default: (:)).at("signal", default: (:)),
+      )
+    } else {
+      (ctx, payload) => {
+        ctx + (global: payload.first(default: (:)).at("signal", default: (:)))
+      }
     },
     root(body),
   )

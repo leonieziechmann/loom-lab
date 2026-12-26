@@ -1,6 +1,17 @@
-#import "../loom-wrapper.typ": loom, managed-motif
+#import "../loom-wrapper.typ": loom, managed-motif, sc, v2
 #import "../utils/types.typ"
 #import "../utils/coercion.typ"
+
+#let _bank-details-scope = if v2 {
+  (sc.build)(
+    (sc.get)("sender", "name"),
+    (sc.get)("invoice-nr"),
+    (sc.get)("theme", "bank-details"),
+    (sc.get)("locale", "strings"),
+    (sc.get)("locale", "currency"),
+    (sc.get)("global", "total"),
+  )
+} else { none }
 
 /// Defines and renders the bank account information for payments.
 ///
@@ -65,6 +76,52 @@
   if payment-amount == none { payment-amount = 0 }
   if payment-amount != auto {
     payment-amount = coercion.to-decimal(payment-amount)
+  }
+
+  if v2 {
+    return managed-motif(
+      "bank-details",
+      scope: _bank-details-scope,
+      measure: (ctx, _) => {
+        let resolved-name = if name != auto { name } else {
+          ctx.at("sender", default: (:)).at("name", default: "")
+        }
+        let resolved-ref = if reference != auto { reference } else {
+          ctx.at("invoice-nr", default: none)
+        }
+        let data = (
+          sender: (
+            name: resolved-name,
+            bank: bank,
+            iban: iban,
+            bic: bic,
+          ),
+
+          qr-code: (
+            size: qr-code.at("size", default: 5em),
+            display: qr-code.at("display", default: true),
+          ),
+
+          reference: resolved-ref,
+          show-reference: show-reference,
+          payment-amount: if payment-amount == auto {
+            ctx.at("global", default: (:)).at("total", default: (:)).at("gross", default: 0)
+          } else {
+            payment-amount
+          },
+        )
+
+        let public = (
+          iban: iban,
+          bic: bic,
+          reference: resolved-ref,
+        )
+
+        (public, data)
+      },
+      draw: (ctx, _, view, ..) => (ctx.theme.bank-details)(ctx, view),
+      none,
+    )
   }
 
   managed-motif(

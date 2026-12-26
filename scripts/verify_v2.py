@@ -5,7 +5,7 @@ Checks:
   1. Core v2 semantic unit tests (tests/v2/01..07)
   2. Negative error guards (tests/v2/08_error_guards.typ: closure, op, path)
   3. Generator & benchmark correctness + PDF bit-parity vs. escalating
-     across 01, 02, 03, 04, 06, 07, 08, 09, 10, 11
+     across 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11
   4. Live typst watch comemo locality regression guard (O(1) measure misses on k=1 edit)
 
 Usage: python3 scripts/verify_v2.py [--quick]
@@ -53,6 +53,7 @@ PARITY_DOCS = [
     ("02_static_pruning",          "tests/02_static_pruning/main.typ",          {}),
     ("03_dense_motifs",            "tests/03_dense_motifs/main.typ",            {}),
     ("04_deep_nesting",            "tests/04_deep_nesting/main.typ",            {}),
+    ("05_invoice_pro",             "tests/05_invoice_pro/main.typ",             {}),
     ("08_fixpoint_relaxation",     "tests/08_fixpoint_relaxation/main.typ",     {}),
     ("09_fixpoint_dag",            "tests/09_fixpoint_dag/main.typ",            {}),
     ("10_fixpoint_complex_layout", "tests/10_fixpoint_complex_layout/main.typ", {}),

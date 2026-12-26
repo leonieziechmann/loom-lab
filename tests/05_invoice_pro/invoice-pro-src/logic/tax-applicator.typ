@@ -1,6 +1,13 @@
-#import "../loom-wrapper.typ": compute-motif, loom
+#import "../loom-wrapper.typ": compute-motif, loom, make-frame, sc, v2
 #import "../utils/coercion.typ"
 #import "group-by-tax.typ": group-by-tax
+
+#let _tax-applicator-scope = if v2 {
+  (sc.build)(
+    (sc.get)("locale", "normalize"),
+    (sc.bind)("tax-mode", (sc.from)("tax-mode", default: "exclusive")),
+  )
+} else { none }
 
 #let calculate-taxes(ctx, children) = {
   let norm-money = ctx.locale.normalize.money
@@ -118,31 +125,28 @@
   body,
 ) = {
   compute-motif(
-    scope: ctx => loom.mutator.batch(ctx, {
-      import loom.mutator: *
+    scope: if v2 { _tax-applicator-scope } else {
+      ctx => loom.mutator.batch(ctx, {
+        import loom.mutator: *
 
-      nest("locale", {
-        nest("normalize", {
-          ensure("money", (..) => panic(
-            "locale::normalize::money is not provided",
-          ))
-          ensure("money-fine", (..) => panic(
-            "locale::normalize::money-fine is not provided",
-          ))
+        nest("locale", {
+          nest("normalize", {
+            ensure("money", (..) => panic(
+              "locale::normalize::money is not provided",
+            ))
+            ensure("money-fine", (..) => panic(
+              "locale::normalize::money-fine is not provided",
+            ))
+          })
         })
       })
-    }),
+    },
     measure: (ctx, children) => {
       let data = calculate-taxes(ctx, children)
 
       return (
         (
-          loom.frame.new(
-            kind: "tax-applicator",
-            key: loom.path.current(ctx),
-            path: loom.path.get(ctx),
-            signal: data,
-          ),
+          make-frame("tax-applicator", ctx, data),
         )
           + children
       )

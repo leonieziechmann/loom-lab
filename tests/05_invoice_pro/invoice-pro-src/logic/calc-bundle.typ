@@ -1,4 +1,4 @@
-#import "../loom-wrapper.typ": loom
+#import "../loom-wrapper.typ": loom, make-frame
 #import "../utils/coercion.typ"
 #import "../logic/group-by-tax.typ": group-by-tax
 #import "../data/tax.typ"
@@ -68,12 +68,7 @@
     reference: ctx.reference,
   )
 
-  return loom.frame.new(
-    kind: "item",
-    key: loom.path.current(ctx),
-    path: loom.path.get(ctx),
-    signal: virtual-item-data,
-  )
+  return make-frame("item", ctx, virtual-item-data)
 }
 
 #let calculate-description(ctx, items) = {

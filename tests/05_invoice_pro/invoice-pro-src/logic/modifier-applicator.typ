@@ -1,6 +1,13 @@
-#import "../loom-wrapper.typ": compute-motif, loom
+#import "../loom-wrapper.typ": compute-motif, loom, make-frame, sc, v2
 #import "../utils/coercion.typ"
 #import "group-by-tax.typ": group-by-tax
+
+#let _modifier-applicator-scope = if v2 {
+  (sc.build)(
+    (sc.get)("locale", "normalize"),
+    (sc.bind)("tax-mode", (sc.from)("tax-mode", default: "exclusive")),
+  )
+} else { none }
 
 #let apply-mod(ctx, tax-groups, modifier) = {
   let normalize = ctx.locale.normalize
@@ -189,20 +196,22 @@
   body,
 ) = {
   compute-motif(
-    scope: ctx => loom.mutator.batch(ctx, {
-      import loom.mutator: *
+    scope: if v2 { _modifier-applicator-scope } else {
+      ctx => loom.mutator.batch(ctx, {
+        import loom.mutator: *
 
-      nest("locale", {
-        nest("normalize", {
-          ensure("money", (..) => panic(
-            "locale::normalize::money is not provided",
-          ))
-          ensure("money-fine", (..) => panic(
-            "locale::normalize::money-fine is not provided",
-          ))
+        nest("locale", {
+          nest("normalize", {
+            ensure("money", (..) => panic(
+              "locale::normalize::money is not provided",
+            ))
+            ensure("money-fine", (..) => panic(
+              "locale::normalize::money-fine is not provided",
+            ))
+          })
         })
       })
-    }),
+    },
     measure: (ctx, children) => {
       let data = calculate-modifier(ctx, children)
 
@@ -212,12 +221,7 @@
 
       return (
         (
-          loom.frame.new(
-            kind: "modifier-applicator",
-            key: loom.path.current(ctx),
-            path: loom.path.get(ctx),
-            signal: data,
-          ),
+          make-frame("modifier-applicator", ctx, data),
         )
           + filtered-children
       )

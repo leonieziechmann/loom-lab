@@ -1,4 +1,4 @@
-#import "../loom-wrapper.typ": loom, managed-motif
+#import "../loom-wrapper.typ": loom, managed-motif, sc, v2
 #import "../logic/modifier-applicator.typ": modifier-applicator
 #import "../logic/tax-applicator.typ": tax-applicator
 #import "../utils/coercion.typ"
@@ -72,9 +72,35 @@
     show-column-default
   }
 
-  managed-motif(
-    "line-items",
-    scope: ctx => loom.mutator.batch(ctx, {
+  let line-items-scope = if v2 {
+    (sc.build)(
+      (sc.put)("__parent", "line-items"),
+      (sc.put)("input-gross", if input-gross == auto {
+        (sc.from)("input-gross", default: tax-mode == "inclusive")
+      } else { input-gross }),
+      (sc.put)("tax", if tax == auto {
+        (sc.from)("tax", default: m-tax.zero())
+      } else { tax }),
+      (sc.derive)("tax-mode", tax-mode, default: "exclusive"),
+      (sc.derive)("tax-exempt-small-biz", auto, default: false),
+      (sc.bind)("show-column", (sc.compute)(
+        (sc.from)("show-column", default: (:)),
+        base-col => if type(base-col) == dictionary { base-col + show-column } else { show-column },
+      )),
+      (sc.bind)("show-total", if show-total == auto {
+        (sc.from)("show-total", default: true)
+      } else { show-total }),
+      (sc.bind)("show-information", if show-information == auto {
+        (sc.from)("show-information", default: true)
+      } else { show-information }),
+      (sc.get)("locale", "format"),
+      (sc.get)("locale", "strings"),
+      (sc.get)("locale", "meta"),
+      (sc.get)("locale", "tax"),
+      (sc.get)("theme", "line-items"),
+    )
+  } else {
+    ctx => loom.mutator.batch(ctx, {
       import loom.mutator: *
 
       derive("input-gross", input-gross, default: tax-mode == "inclusive")
@@ -119,7 +145,12 @@
       nest("theme", {
         ensure("line-items", (..) => [Line Items])
       })
-    }),
+    })
+  }
+
+  managed-motif(
+    "line-items",
+    scope: line-items-scope,
     measure: (ctx, children) => {
       let modifier-applicator = loom.query.find-signal(
         children,
@@ -362,7 +393,10 @@
 
       return (public, view)
     },
-    draw: (ctx, _, view, body) => (ctx.theme.line-items)(ctx, view, body),
+    draw: (ctx, _, view, body) => {
+      let render = ctx.at("theme", default: (:)).at("line-items", default: (..) => [Line Items])
+      render(ctx, view, body)
+    },
     (
       modifier-applicator,
       tax-applicator,

@@ -1,5 +1,13 @@
-#import "../loom-wrapper.typ": loom, managed-motif
+#import "../loom-wrapper.typ": loom, managed-motif, motif, sc, v2
 #import "../utils/types.typ"
+
+#let _signature-scope = if v2 {
+  (sc.build)(
+    (sc.get)("sender", "name"),
+    (sc.get)("locale", "strings"),
+    (sc.get)("theme", "signature"),
+  )
+} else { none }
 
 /// Renders a signature block for the sender.
 ///
@@ -15,6 +23,25 @@
 ) = {
   types.require(name, "signature::name", none, auto, str, content)
   types.require(signature, "signature::signature", none, content)
+
+  if v2 {
+    return motif(
+      scope: _signature-scope,
+      draw: (ctx, _, _, _) => {
+        let data = (
+          name: if name == auto {
+            ctx.at("sender", default: (:)).at("name", default: "")
+          } else { name },
+          signature: signature,
+        )
+        let render = ctx
+          .at("theme", default: (:))
+          .at("signature", default: (..) => panic("theme::signature is not provided"))
+        render(ctx, data)
+      },
+      none,
+    )
+  }
 
   managed-motif(
     "signature",
