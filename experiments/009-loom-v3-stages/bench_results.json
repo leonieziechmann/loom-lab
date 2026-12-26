@@ -1,0 +1,1807 @@
+{
+  "engine_call_lines": {
+    "extract": 832,
+    "flatten": 833,
+    "pre": 835,
+    "reorder_root": 344,
+    "reorder_child": 354,
+    "intertwine": 872,
+    "post": 899,
+    "draw": 903
+  },
+  "verified_demos": {
+    "invoice_pro_v3": {
+      "stats": {
+        "nodes": 132,
+        "passes": 1,
+        "extra-local-rounds": 0,
+        "rounds-by-kind": {
+          "invoice": 1,
+          "payment-goal": 1,
+          "line-items": 1,
+          "bundle": 25,
+          "item": 77,
+          "discount": 26,
+          "bank-details": 1
+        },
+        "measures": 132,
+        "link-edges": 0,
+        "reordered-containers": 0,
+        "schema-errors": []
+      },
+      "zugferd": {
+        "nr": "RE-2026-042",
+        "net": "decimal(\"16671.96\")",
+        "gross": "decimal(\"19436.95\")",
+        "iban": "DE89370400440532013000",
+        "due-days": 14
+      },
+      "debug": {
+        "schemas": {
+          "invoice": 1,
+          "payment-goal": 1,
+          "line-items": 1,
+          "bundle": 25,
+          "item": 77,
+          "discount": 26,
+          "bank-details": 1
+        },
+        "agg-edges": [
+          "line-items -> invoice",
+          "bank-details -> invoice",
+          "payment-goal -> invoice",
+          "item -> line-items",
+          "bundle -> line-items",
+          "discount -> line-items",
+          "item -> bundle",
+          "bundle -> bundle",
+          "discount -> bundle"
+        ],
+        "post-edges": [
+          "line-items -[one]-> payment-goal",
+          "line-items -[one]-> bank-details"
+        ],
+        "link-edges": 0,
+        "reordered-containers": 0
+      }
+    },
+    "exam_v3": {
+      "stats": {
+        "nodes": 10,
+        "passes": 1,
+        "extra-local-rounds": 0,
+        "rounds-by-kind": {
+          "klausur": 1,
+          "deckblatt": 1,
+          "aufgabe": 3,
+          "teilaufgabe": 5
+        },
+        "measures": 9,
+        "link-edges": 0,
+        "reordered-containers": 0,
+        "schema-errors": []
+      },
+      "result": {
+        "total": 40,
+        "aufgaben": [
+          {
+            "nr": 1,
+            "title": "Baeume",
+            "pts": 10
+          },
+          {
+            "nr": 2,
+            "title": "Graphen",
+            "pts": 15
+          },
+          {
+            "nr": 3,
+            "title": "Dynamische Programmierung",
+            "pts": 15
+          }
+        ]
+      }
+    },
+    "ledger_v3": {
+      "stats": {
+        "nodes": 9,
+        "passes": 1,
+        "extra-local-rounds": 0,
+        "rounds-by-kind": {
+          "auszug": 1,
+          "monat": 2,
+          "buchung": 6
+        },
+        "measures": 9,
+        "link-edges": 0,
+        "reordered-containers": 0,
+        "schema-errors": []
+      },
+      "result": {
+        "end": 416.0,
+        "min": -184.0
+      }
+    }
+  },
+  "reorder_sweep": [
+    {
+      "scenario": "S40_l0.0_back",
+      "inputs": {
+        "subprojects": "40",
+        "links": "0.0",
+        "link-dir": "back",
+        "work": "0"
+      },
+      "modes": {
+        "none": {
+          "clean_ms": 430.25,
+          "clean_samples": [
+            306.37,
+            435.67,
+            430.25
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 132,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 172,
+              "task": 2220
+            },
+            "measures": 2393,
+            "link-edges": 389,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 302.14,
+            "extract_ms": 22.12,
+            "pre_ms": 17.62,
+            "pre_excl_reorder_ms": 9.95,
+            "reorder_ms": 7.68,
+            "reorder_calls": 41,
+            "intertwine_ms": 228.35,
+            "post_ms": 0.95,
+            "draw_ms": 31.78
+          }
+        },
+        "program": {
+          "clean_ms": 331.17,
+          "clean_samples": [
+            293.09,
+            544.95,
+            331.17
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 132,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 172,
+              "task": 2220
+            },
+            "measures": 2393,
+            "link-edges": 389,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 297.07,
+            "extract_ms": 22.12,
+            "pre_ms": 17.27,
+            "pre_excl_reorder_ms": 9.51,
+            "reorder_ms": 7.77,
+            "reorder_calls": 41,
+            "intertwine_ms": 224.62,
+            "post_ms": 1.0,
+            "draw_ms": 30.87
+          }
+        },
+        "all": {
+          "clean_ms": 241.69,
+          "clean_samples": [
+            228.57,
+            241.69,
+            353.02
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 40,
+              "task": 414
+            },
+            "measures": 455,
+            "link-edges": 389,
+            "reordered-containers": 40,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 150.54,
+            "extract_ms": 21.8,
+            "pre_ms": 29.9,
+            "pre_excl_reorder_ms": 9.81,
+            "reorder_ms": 20.08,
+            "reorder_calls": 41,
+            "intertwine_ms": 66.84,
+            "post_ms": 1.22,
+            "draw_ms": 29.57
+          }
+        }
+      }
+    },
+    {
+      "scenario": "S160_l0.0_back",
+      "inputs": {
+        "subprojects": "160",
+        "links": "0.0",
+        "link-dir": "back",
+        "work": "0"
+      },
+      "modes": {
+        "none": {
+          "clean_ms": 865.49,
+          "clean_samples": [
+            826.87,
+            865.49,
+            867.83
+          ],
+          "stats": {
+            "nodes": 1744,
+            "passes": 1,
+            "extra-local-rounds": 518,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 678,
+              "task": 8224
+            },
+            "measures": 8903,
+            "link-edges": 1419,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 1012.72,
+            "extract_ms": 69.54,
+            "pre_ms": 65.37,
+            "pre_excl_reorder_ms": 40.69,
+            "reorder_ms": 24.68,
+            "reorder_calls": 161,
+            "intertwine_ms": 780.41,
+            "post_ms": 2.98,
+            "draw_ms": 93.01
+          }
+        },
+        "program": {
+          "clean_ms": 812.45,
+          "clean_samples": [
+            812.45,
+            835.01,
+            810.41
+          ],
+          "stats": {
+            "nodes": 1744,
+            "passes": 1,
+            "extra-local-rounds": 518,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 678,
+              "task": 8224
+            },
+            "measures": 8903,
+            "link-edges": 1419,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 721.87,
+            "extract_ms": 50.99,
+            "pre_ms": 48.44,
+            "pre_excl_reorder_ms": 29.97,
+            "reorder_ms": 18.47,
+            "reorder_calls": 161,
+            "intertwine_ms": 547.69,
+            "post_ms": 2.54,
+            "draw_ms": 70.97
+          }
+        },
+        "all": {
+          "clean_ms": 493.85,
+          "clean_samples": [
+            493.85,
+            502.14,
+            490.54
+          ],
+          "stats": {
+            "nodes": 1744,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 160,
+              "task": 1583
+            },
+            "measures": 1744,
+            "link-edges": 1419,
+            "reordered-containers": 160,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 356.65,
+            "extract_ms": 51.41,
+            "pre_ms": 72.98,
+            "pre_excl_reorder_ms": 30.29,
+            "reorder_ms": 42.69,
+            "reorder_calls": 161,
+            "intertwine_ms": 152.96,
+            "post_ms": 2.72,
+            "draw_ms": 75.49
+          }
+        }
+      }
+    },
+    {
+      "scenario": "S20_l0.3_back",
+      "inputs": {
+        "subprojects": "20",
+        "links": "0.3",
+        "link-dir": "back",
+        "work": "0"
+      },
+      "modes": {
+        "none": {
+          "clean_ms": 242.8,
+          "clean_samples": [
+            240.26,
+            242.8,
+            280.53
+          ],
+          "stats": {
+            "nodes": 242,
+            "passes": 1,
+            "extra-local-rounds": 287,
+            "rounds-by-kind": {
+              "program": 4,
+              "subproject": 364,
+              "task": 5296
+            },
+            "measures": 5664,
+            "link-edges": 223,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 158.87,
+            "extract_ms": 7.26,
+            "pre_ms": 5.58,
+            "pre_excl_reorder_ms": 3.03,
+            "reorder_ms": 2.55,
+            "reorder_calls": 21,
+            "intertwine_ms": 132.44,
+            "post_ms": 0.57,
+            "draw_ms": 12.22
+          }
+        },
+        "program": {
+          "clean_ms": 218.07,
+          "clean_samples": [
+            214.36,
+            218.07,
+            239.12
+          ],
+          "stats": {
+            "nodes": 242,
+            "passes": 1,
+            "extra-local-rounds": 71,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 91,
+              "task": 1324
+            },
+            "measures": 1416,
+            "link-edges": 223,
+            "reordered-containers": 1,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 134.89,
+            "extract_ms": 7.77,
+            "pre_ms": 6.82,
+            "pre_excl_reorder_ms": 3.5,
+            "reorder_ms": 3.32,
+            "reorder_calls": 21,
+            "intertwine_ms": 105.68,
+            "post_ms": 0.59,
+            "draw_ms": 13.14
+          }
+        },
+        "all": {
+          "clean_ms": 165.87,
+          "clean_samples": [
+            154.24,
+            165.87,
+            190.47
+          ],
+          "stats": {
+            "nodes": 242,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 20,
+              "task": 221
+            },
+            "measures": 242,
+            "link-edges": 223,
+            "reordered-containers": 21,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 54.47,
+            "extract_ms": 8.32,
+            "pre_ms": 10.98,
+            "pre_excl_reorder_ms": 3.22,
+            "reorder_ms": 7.77,
+            "reorder_calls": 21,
+            "intertwine_ms": 24.39,
+            "post_ms": 0.4,
+            "draw_ms": 9.55
+          }
+        }
+      }
+    },
+    {
+      "scenario": "S40_l0.3_back",
+      "inputs": {
+        "subprojects": "40",
+        "links": "0.3",
+        "link-dir": "back",
+        "work": "0"
+      },
+      "modes": {
+        "none": {
+          "clean_ms": 389.26,
+          "clean_samples": [
+            381.4,
+            389.26,
+            409.95
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 664,
+            "rounds-by-kind": {
+              "program": 5,
+              "subproject": 860,
+              "task": 11100
+            },
+            "measures": 11965,
+            "link-edges": 404,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 273.41,
+            "extract_ms": 14.86,
+            "pre_ms": 10.84,
+            "pre_excl_reorder_ms": 5.91,
+            "reorder_ms": 4.94,
+            "reorder_calls": 41,
+            "intertwine_ms": 228.09,
+            "post_ms": 0.71,
+            "draw_ms": 18.1
+          }
+        },
+        "program": {
+          "clean_ms": 317.03,
+          "clean_samples": [
+            317.03,
+            327.21,
+            305.64
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 132,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 172,
+              "task": 2220
+            },
+            "measures": 2393,
+            "link-edges": 404,
+            "reordered-containers": 1,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 194.51,
+            "extract_ms": 13.2,
+            "pre_ms": 11.18,
+            "pre_excl_reorder_ms": 5.94,
+            "reorder_ms": 5.24,
+            "reorder_calls": 41,
+            "intertwine_ms": 148.01,
+            "post_ms": 0.7,
+            "draw_ms": 20.59
+          }
+        },
+        "all": {
+          "clean_ms": 223.29,
+          "clean_samples": [
+            254.77,
+            223.29,
+            209.68
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 40,
+              "task": 414
+            },
+            "measures": 455,
+            "link-edges": 404,
+            "reordered-containers": 41,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 95.33,
+            "extract_ms": 13.69,
+            "pre_ms": 18.68,
+            "pre_excl_reorder_ms": 6.13,
+            "reorder_ms": 12.55,
+            "reorder_calls": 41,
+            "intertwine_ms": 43.88,
+            "post_ms": 0.68,
+            "draw_ms": 17.46
+          }
+        }
+      }
+    },
+    {
+      "scenario": "S80_l0.3_back",
+      "inputs": {
+        "subprojects": "80",
+        "links": "0.3",
+        "link-dir": "back",
+        "work": "0"
+      },
+      "modes": {
+        "none": {
+          "clean_ms": 677.98,
+          "clean_samples": [
+            677.98,
+            635.34,
+            679.79
+          ],
+          "stats": {
+            "nodes": 911,
+            "passes": 1,
+            "extra-local-rounds": 1344,
+            "rounds-by-kind": {
+              "program": 5,
+              "subproject": 1740,
+              "task": 22610
+            },
+            "measures": 24355,
+            "link-edges": 795,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 520.96,
+            "extract_ms": 25.71,
+            "pre_ms": 24.73,
+            "pre_excl_reorder_ms": 13.2,
+            "reorder_ms": 11.53,
+            "reorder_calls": 81,
+            "intertwine_ms": 428.25,
+            "post_ms": 1.49,
+            "draw_ms": 39.97
+          }
+        },
+        "program": {
+          "clean_ms": 565.68,
+          "clean_samples": [
+            542.02,
+            594.27,
+            565.68
+          ],
+          "stats": {
+            "nodes": 911,
+            "passes": 1,
+            "extra-local-rounds": 268,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 348,
+              "task": 4522
+            },
+            "measures": 4871,
+            "link-edges": 795,
+            "reordered-containers": 1,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 404.8,
+            "extract_ms": 25.84,
+            "pre_ms": 31.58,
+            "pre_excl_reorder_ms": 16.41,
+            "reorder_ms": 15.17,
+            "reorder_calls": 81,
+            "intertwine_ms": 305.61,
+            "post_ms": 1.37,
+            "draw_ms": 39.41
+          }
+        },
+        "all": {
+          "clean_ms": 352.27,
+          "clean_samples": [
+            337.45,
+            360.9,
+            352.27
+          ],
+          "stats": {
+            "nodes": 911,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 80,
+              "task": 830
+            },
+            "measures": 911,
+            "link-edges": 795,
+            "reordered-containers": 81,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 201.7,
+            "extract_ms": 27.44,
+            "pre_ms": 42.12,
+            "pre_excl_reorder_ms": 15.92,
+            "reorder_ms": 26.21,
+            "reorder_calls": 81,
+            "intertwine_ms": 92.64,
+            "post_ms": 1.49,
+            "draw_ms": 37.03
+          }
+        }
+      }
+    },
+    {
+      "scenario": "S160_l0.3_back",
+      "inputs": {
+        "subprojects": "160",
+        "links": "0.3",
+        "link-dir": "back",
+        "work": "0"
+      },
+      "modes": {
+        "none": {
+          "clean_ms": 1075.24,
+          "clean_samples": [
+            1075.24,
+            1066.27,
+            1081.53
+          ],
+          "stats": {
+            "nodes": 1744,
+            "passes": 1,
+            "extra-local-rounds": 3113,
+            "rounds-by-kind": {
+              "program": 6,
+              "subproject": 4068,
+              "task": 49344
+            },
+            "measures": 53418,
+            "link-edges": 1467,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 1060.64,
+            "extract_ms": 55.14,
+            "pre_ms": 58.09,
+            "pre_excl_reorder_ms": 36.9,
+            "reorder_ms": 21.19,
+            "reorder_calls": 161,
+            "intertwine_ms": 864.79,
+            "post_ms": 2.97,
+            "draw_ms": 78.75
+          }
+        },
+        "program": {
+          "clean_ms": 865.12,
+          "clean_samples": [
+            837.67,
+            865.12,
+            909.25
+          ],
+          "stats": {
+            "nodes": 1744,
+            "passes": 1,
+            "extra-local-rounds": 518,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 678,
+              "task": 8224
+            },
+            "measures": 8903,
+            "link-edges": 1467,
+            "reordered-containers": 1,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 713.72,
+            "extract_ms": 51.27,
+            "pre_ms": 52.18,
+            "pre_excl_reorder_ms": 31.43,
+            "reorder_ms": 20.75,
+            "reorder_calls": 161,
+            "intertwine_ms": 534.69,
+            "post_ms": 2.8,
+            "draw_ms": 71.63
+          }
+        },
+        "all": {
+          "clean_ms": 527.71,
+          "clean_samples": [
+            527.71,
+            519.14,
+            716.94
+          ],
+          "stats": {
+            "nodes": 1744,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 160,
+              "task": 1583
+            },
+            "measures": 1744,
+            "link-edges": 1467,
+            "reordered-containers": 161,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 369.35,
+            "extract_ms": 53.09,
+            "pre_ms": 76.53,
+            "pre_excl_reorder_ms": 32.08,
+            "reorder_ms": 44.45,
+            "reorder_calls": 161,
+            "intertwine_ms": 159.27,
+            "post_ms": 2.85,
+            "draw_ms": 76.38
+          }
+        }
+      }
+    },
+    {
+      "scenario": "S40_l0.3_fwd",
+      "inputs": {
+        "subprojects": "40",
+        "links": "0.3",
+        "link-dir": "forward",
+        "work": "0"
+      },
+      "modes": {
+        "none": {
+          "clean_ms": 362.75,
+          "clean_samples": [
+            363.93,
+            351.95,
+            362.75
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 664,
+            "rounds-by-kind": {
+              "program": 5,
+              "subproject": 860,
+              "task": 11100
+            },
+            "measures": 11965,
+            "link-edges": 404,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 268.6,
+            "extract_ms": 13.39,
+            "pre_ms": 11.5,
+            "pre_excl_reorder_ms": 6.57,
+            "reorder_ms": 4.93,
+            "reorder_calls": 41,
+            "intertwine_ms": 224.01,
+            "post_ms": 0.83,
+            "draw_ms": 17.92
+          }
+        },
+        "program": {
+          "clean_ms": 287.33,
+          "clean_samples": [
+            287.33,
+            286.66,
+            293.53
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 132,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 172,
+              "task": 2220
+            },
+            "measures": 2393,
+            "link-edges": 404,
+            "reordered-containers": 1,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 199.9,
+            "extract_ms": 14.13,
+            "pre_ms": 12.2,
+            "pre_excl_reorder_ms": 6.33,
+            "reorder_ms": 5.88,
+            "reorder_calls": 41,
+            "intertwine_ms": 152.88,
+            "post_ms": 0.7,
+            "draw_ms": 19.16
+          }
+        },
+        "all": {
+          "clean_ms": 200.17,
+          "clean_samples": [
+            193.68,
+            200.17,
+            200.68
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 40,
+              "task": 414
+            },
+            "measures": 455,
+            "link-edges": 404,
+            "reordered-containers": 41,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 101.99,
+            "extract_ms": 14.34,
+            "pre_ms": 18.63,
+            "pre_excl_reorder_ms": 6.34,
+            "reorder_ms": 12.3,
+            "reorder_calls": 41,
+            "intertwine_ms": 49.11,
+            "post_ms": 0.73,
+            "draw_ms": 18.26
+          }
+        }
+      }
+    },
+    {
+      "scenario": "S80_l0.3_fwd",
+      "inputs": {
+        "subprojects": "80",
+        "links": "0.3",
+        "link-dir": "forward",
+        "work": "0"
+      },
+      "modes": {
+        "none": {
+          "clean_ms": 592.31,
+          "clean_samples": [
+            580.58,
+            599.28,
+            592.31
+          ],
+          "stats": {
+            "nodes": 911,
+            "passes": 1,
+            "extra-local-rounds": 1344,
+            "rounds-by-kind": {
+              "program": 5,
+              "subproject": 1740,
+              "task": 22610
+            },
+            "measures": 24355,
+            "link-edges": 795,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 522.46,
+            "extract_ms": 27.74,
+            "pre_ms": 26.48,
+            "pre_excl_reorder_ms": 14.95,
+            "reorder_ms": 11.54,
+            "reorder_calls": 81,
+            "intertwine_ms": 429.54,
+            "post_ms": 1.4,
+            "draw_ms": 36.36
+          }
+        },
+        "program": {
+          "clean_ms": 494.06,
+          "clean_samples": [
+            494.06,
+            484.21,
+            511.84
+          ],
+          "stats": {
+            "nodes": 911,
+            "passes": 1,
+            "extra-local-rounds": 268,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 348,
+              "task": 4522
+            },
+            "measures": 4871,
+            "link-edges": 795,
+            "reordered-containers": 1,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 394.36,
+            "extract_ms": 26.04,
+            "pre_ms": 24.83,
+            "pre_excl_reorder_ms": 13.63,
+            "reorder_ms": 11.2,
+            "reorder_calls": 81,
+            "intertwine_ms": 297.9,
+            "post_ms": 1.44,
+            "draw_ms": 43.18
+          }
+        },
+        "all": {
+          "clean_ms": 319.98,
+          "clean_samples": [
+            320.51,
+            319.98,
+            304.64
+          ],
+          "stats": {
+            "nodes": 911,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 80,
+              "task": 830
+            },
+            "measures": 911,
+            "link-edges": 795,
+            "reordered-containers": 81,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 189.11,
+            "extract_ms": 26.05,
+            "pre_ms": 39.98,
+            "pre_excl_reorder_ms": 14.49,
+            "reorder_ms": 25.48,
+            "reorder_calls": 81,
+            "intertwine_ms": 84.9,
+            "post_ms": 1.37,
+            "draw_ms": 35.82
+          }
+        }
+      }
+    },
+    {
+      "scenario": "S160_l0.3_fwd",
+      "inputs": {
+        "subprojects": "160",
+        "links": "0.3",
+        "link-dir": "forward",
+        "work": "0"
+      },
+      "modes": {
+        "none": {
+          "clean_ms": 1045.84,
+          "clean_samples": [
+            1056.66,
+            1045.84,
+            1031.58
+          ],
+          "stats": {
+            "nodes": 1744,
+            "passes": 1,
+            "extra-local-rounds": 3113,
+            "rounds-by-kind": {
+              "program": 6,
+              "subproject": 4068,
+              "task": 49344
+            },
+            "measures": 53418,
+            "link-edges": 1466,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 1042.05,
+            "extract_ms": 51.47,
+            "pre_ms": 54.5,
+            "pre_excl_reorder_ms": 33.39,
+            "reorder_ms": 21.11,
+            "reorder_calls": 161,
+            "intertwine_ms": 848.71,
+            "post_ms": 3.18,
+            "draw_ms": 83.27
+          }
+        },
+        "program": {
+          "clean_ms": 817.34,
+          "clean_samples": [
+            817.34,
+            810.33,
+            830.62
+          ],
+          "stats": {
+            "nodes": 1744,
+            "passes": 1,
+            "extra-local-rounds": 518,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 678,
+              "task": 8224
+            },
+            "measures": 8903,
+            "link-edges": 1466,
+            "reordered-containers": 1,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 731.7,
+            "extract_ms": 52.62,
+            "pre_ms": 55.96,
+            "pre_excl_reorder_ms": 33.21,
+            "reorder_ms": 22.75,
+            "reorder_calls": 161,
+            "intertwine_ms": 549.3,
+            "post_ms": 2.67,
+            "draw_ms": 70.01
+          }
+        },
+        "all": {
+          "clean_ms": 503.72,
+          "clean_samples": [
+            502.83,
+            503.72,
+            513.92
+          ],
+          "stats": {
+            "nodes": 1744,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 160,
+              "task": 1583
+            },
+            "measures": 1744,
+            "link-edges": 1466,
+            "reordered-containers": 161,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 392.28,
+            "extract_ms": 53.68,
+            "pre_ms": 80.84,
+            "pre_excl_reorder_ms": 32.94,
+            "reorder_ms": 47.91,
+            "reorder_calls": 161,
+            "intertwine_ms": 172.98,
+            "post_ms": 2.92,
+            "draw_ms": 80.67
+          }
+        }
+      }
+    },
+    {
+      "scenario": "S40_l0.6_fwd",
+      "inputs": {
+        "subprojects": "40",
+        "links": "0.6",
+        "link-dir": "forward",
+        "work": "0"
+      },
+      "modes": {
+        "none": {
+          "clean_ms": 471.63,
+          "clean_samples": [
+            461.23,
+            471.63,
+            485.82
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 930,
+            "rounds-by-kind": {
+              "program": 7,
+              "subproject": 1204,
+              "task": 15540
+            },
+            "measures": 16751,
+            "link-edges": 412,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 375.32,
+            "extract_ms": 14.03,
+            "pre_ms": 11.61,
+            "pre_excl_reorder_ms": 6.38,
+            "reorder_ms": 5.24,
+            "reorder_calls": 41,
+            "intertwine_ms": 329.35,
+            "post_ms": 0.73,
+            "draw_ms": 18.72
+          }
+        },
+        "program": {
+          "clean_ms": 314.76,
+          "clean_samples": [
+            306.12,
+            315.64,
+            314.76
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 132,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 172,
+              "task": 2220
+            },
+            "measures": 2393,
+            "link-edges": 412,
+            "reordered-containers": 1,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 201.96,
+            "extract_ms": 13.54,
+            "pre_ms": 12.57,
+            "pre_excl_reorder_ms": 6.56,
+            "reorder_ms": 6.01,
+            "reorder_calls": 41,
+            "intertwine_ms": 154.42,
+            "post_ms": 0.73,
+            "draw_ms": 19.84
+          }
+        },
+        "all": {
+          "clean_ms": 205.62,
+          "clean_samples": [
+            200.42,
+            221.72,
+            205.62
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 40,
+              "task": 414
+            },
+            "measures": 455,
+            "link-edges": 412,
+            "reordered-containers": 41,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 108.15,
+            "extract_ms": 13.82,
+            "pre_ms": 18.68,
+            "pre_excl_reorder_ms": 6.25,
+            "reorder_ms": 12.43,
+            "reorder_calls": 41,
+            "intertwine_ms": 55.74,
+            "post_ms": 0.76,
+            "draw_ms": 18.29
+          }
+        }
+      }
+    },
+    {
+      "scenario": "S80_l0.6_fwd",
+      "inputs": {
+        "subprojects": "80",
+        "links": "0.6",
+        "link-dir": "forward",
+        "work": "0"
+      },
+      "modes": {
+        "none": {
+          "clean_ms": 806.89,
+          "clean_samples": [
+            823.3,
+            802.12,
+            806.89
+          ],
+          "stats": {
+            "nodes": 911,
+            "passes": 1,
+            "extra-local-rounds": 1613,
+            "rounds-by-kind": {
+              "program": 6,
+              "subproject": 2088,
+              "task": 27132
+            },
+            "measures": 29226,
+            "link-edges": 813,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 763.68,
+            "extract_ms": 27.11,
+            "pre_ms": 26.19,
+            "pre_excl_reorder_ms": 14.8,
+            "reorder_ms": 11.39,
+            "reorder_calls": 81,
+            "intertwine_ms": 668.4,
+            "post_ms": 1.6,
+            "draw_ms": 39.43
+          }
+        },
+        "program": {
+          "clean_ms": 525.72,
+          "clean_samples": [
+            525.72,
+            512.25,
+            526.22
+          ],
+          "stats": {
+            "nodes": 911,
+            "passes": 1,
+            "extra-local-rounds": 268,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 348,
+              "task": 4522
+            },
+            "measures": 4871,
+            "link-edges": 813,
+            "reordered-containers": 1,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 406.24,
+            "extract_ms": 26.41,
+            "pre_ms": 26.16,
+            "pre_excl_reorder_ms": 14.17,
+            "reorder_ms": 12.0,
+            "reorder_calls": 81,
+            "intertwine_ms": 308.6,
+            "post_ms": 1.58,
+            "draw_ms": 42.4
+          }
+        },
+        "all": {
+          "clean_ms": 325.99,
+          "clean_samples": [
+            338.78,
+            325.99,
+            321.44
+          ],
+          "stats": {
+            "nodes": 911,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 80,
+              "task": 830
+            },
+            "measures": 911,
+            "link-edges": 813,
+            "reordered-containers": 81,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 190.37,
+            "extract_ms": 25.84,
+            "pre_ms": 38.47,
+            "pre_excl_reorder_ms": 13.65,
+            "reorder_ms": 24.81,
+            "reorder_calls": 81,
+            "intertwine_ms": 86.83,
+            "post_ms": 1.5,
+            "draw_ms": 36.59
+          }
+        }
+      }
+    },
+    {
+      "scenario": "S40_l0.3_fwd_w20",
+      "inputs": {
+        "subprojects": "40",
+        "links": "0.3",
+        "link-dir": "forward",
+        "work": "20"
+      },
+      "modes": {
+        "none": {
+          "clean_ms": 372.71,
+          "clean_samples": [
+            400.93,
+            372.71,
+            361.71
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 664,
+            "rounds-by-kind": {
+              "program": 5,
+              "subproject": 860,
+              "task": 11100
+            },
+            "measures": 11965,
+            "link-edges": 404,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 262.52,
+            "extract_ms": 12.97,
+            "pre_ms": 11.31,
+            "pre_excl_reorder_ms": 6.01,
+            "reorder_ms": 5.3,
+            "reorder_calls": 41,
+            "intertwine_ms": 217.74,
+            "post_ms": 0.7,
+            "draw_ms": 19.03
+          }
+        },
+        "program": {
+          "clean_ms": 291.97,
+          "clean_samples": [
+            291.97,
+            288.97,
+            302.29
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 132,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 172,
+              "task": 2220
+            },
+            "measures": 2393,
+            "link-edges": 404,
+            "reordered-containers": 1,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 215.6,
+            "extract_ms": 16.01,
+            "pre_ms": 13.72,
+            "pre_excl_reorder_ms": 7.5,
+            "reorder_ms": 6.21,
+            "reorder_calls": 41,
+            "intertwine_ms": 164.42,
+            "post_ms": 0.87,
+            "draw_ms": 19.59
+          }
+        },
+        "all": {
+          "clean_ms": 195.27,
+          "clean_samples": [
+            195.27,
+            198.87,
+            192.3
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 40,
+              "task": 414
+            },
+            "measures": 455,
+            "link-edges": 404,
+            "reordered-containers": 41,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 98.95,
+            "extract_ms": 13.52,
+            "pre_ms": 19.51,
+            "pre_excl_reorder_ms": 6.12,
+            "reorder_ms": 13.39,
+            "reorder_calls": 41,
+            "intertwine_ms": 45.41,
+            "post_ms": 0.73,
+            "draw_ms": 18.87
+          }
+        }
+      }
+    },
+    {
+      "scenario": "S40_l0.3_fwd_w50",
+      "inputs": {
+        "subprojects": "40",
+        "links": "0.3",
+        "link-dir": "forward",
+        "work": "50"
+      },
+      "modes": {
+        "none": {
+          "clean_ms": 387.12,
+          "clean_samples": [
+            457.17,
+            387.12,
+            382.8
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 664,
+            "rounds-by-kind": {
+              "program": 5,
+              "subproject": 860,
+              "task": 11100
+            },
+            "measures": 11965,
+            "link-edges": 404,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 278.93,
+            "extract_ms": 13.96,
+            "pre_ms": 11.58,
+            "pre_excl_reorder_ms": 6.22,
+            "reorder_ms": 5.36,
+            "reorder_calls": 41,
+            "intertwine_ms": 233.79,
+            "post_ms": 0.74,
+            "draw_ms": 18.01
+          }
+        },
+        "program": {
+          "clean_ms": 318.29,
+          "clean_samples": [
+            303.43,
+            319.58,
+            318.29
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 132,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 172,
+              "task": 2220
+            },
+            "measures": 2393,
+            "link-edges": 404,
+            "reordered-containers": 1,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 198.3,
+            "extract_ms": 13.34,
+            "pre_ms": 11.57,
+            "pre_excl_reorder_ms": 6.01,
+            "reorder_ms": 5.56,
+            "reorder_calls": 41,
+            "intertwine_ms": 153.16,
+            "post_ms": 0.73,
+            "draw_ms": 18.5
+          }
+        },
+        "all": {
+          "clean_ms": 201.14,
+          "clean_samples": [
+            209.47,
+            201.14,
+            199.41
+          ],
+          "stats": {
+            "nodes": 455,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "program": 1,
+              "subproject": 40,
+              "task": 414
+            },
+            "measures": 455,
+            "link-edges": 404,
+            "reordered-containers": 41,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 98.0,
+            "extract_ms": 14.28,
+            "pre_ms": 19.01,
+            "pre_excl_reorder_ms": 6.45,
+            "reorder_ms": 12.56,
+            "reorder_calls": 41,
+            "intertwine_ms": 44.85,
+            "post_ms": 0.67,
+            "draw_ms": 18.28
+          }
+        }
+      }
+    }
+  ],
+  "invoice_v3": [
+    {
+      "bundles": 25,
+      "modes": {
+        "false": {
+          "clean_ms": 115.23,
+          "samples": [
+            135.17,
+            110.73,
+            115.23
+          ],
+          "stats": {
+            "nodes": 132,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "invoice": 1,
+              "payment-goal": 1,
+              "line-items": 1,
+              "bundle": 25,
+              "item": 77,
+              "discount": 26,
+              "bank-details": 1
+            },
+            "measures": 132,
+            "link-edges": 0,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 30.74,
+            "extract_ms": 5.63,
+            "pre_ms": 1.58,
+            "pre_excl_reorder_ms": 1.29,
+            "reorder_ms": 0.29,
+            "reorder_calls": 27,
+            "intertwine_ms": 13.67,
+            "post_ms": 1.6,
+            "draw_ms": 8.14
+          }
+        },
+        "true": {
+          "clean_ms": 117.09,
+          "samples": [
+            116.5,
+            121.69,
+            117.09
+          ],
+          "stats": {
+            "nodes": 132,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "invoice": 1,
+              "payment-goal": 1,
+              "line-items": 1,
+              "bundle": 25,
+              "item": 77,
+              "discount": 26,
+              "bank-details": 1
+            },
+            "measures": 132,
+            "link-edges": 0,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 34.74,
+            "extract_ms": 5.37,
+            "pre_ms": 2.02,
+            "pre_excl_reorder_ms": 1.74,
+            "reorder_ms": 0.28,
+            "reorder_calls": 27,
+            "intertwine_ms": 16.16,
+            "post_ms": 1.72,
+            "draw_ms": 8.62
+          }
+        }
+      }
+    },
+    {
+      "bundles": 100,
+      "modes": {
+        "false": {
+          "clean_ms": 213.1,
+          "samples": [
+            205.84,
+            214.14,
+            213.1
+          ],
+          "stats": {
+            "nodes": 507,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "invoice": 1,
+              "payment-goal": 1,
+              "line-items": 1,
+              "bundle": 100,
+              "item": 302,
+              "discount": 101,
+              "bank-details": 1
+            },
+            "measures": 507,
+            "link-edges": 0,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 112.35,
+            "extract_ms": 20.08,
+            "pre_ms": 7.19,
+            "pre_excl_reorder_ms": 5.82,
+            "reorder_ms": 1.36,
+            "reorder_calls": 102,
+            "intertwine_ms": 46.54,
+            "post_ms": 7.11,
+            "draw_ms": 31.24
+          }
+        },
+        "true": {
+          "clean_ms": 221.46,
+          "samples": [
+            228.44,
+            221.46,
+            220.74
+          ],
+          "stats": {
+            "nodes": 507,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "invoice": 1,
+              "payment-goal": 1,
+              "line-items": 1,
+              "bundle": 100,
+              "item": 302,
+              "discount": 101,
+              "bank-details": 1
+            },
+            "measures": 507,
+            "link-edges": 0,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 131.92,
+            "extract_ms": 21.26,
+            "pre_ms": 8.48,
+            "pre_excl_reorder_ms": 7.31,
+            "reorder_ms": 1.17,
+            "reorder_calls": 102,
+            "intertwine_ms": 61.79,
+            "post_ms": 5.91,
+            "draw_ms": 31.39
+          }
+        }
+      }
+    },
+    {
+      "bundles": 250,
+      "modes": {
+        "false": {
+          "clean_ms": 393.05,
+          "samples": [
+            395.58,
+            393.05,
+            385.55
+          ],
+          "stats": {
+            "nodes": 1257,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "invoice": 1,
+              "payment-goal": 1,
+              "line-items": 1,
+              "bundle": 250,
+              "item": 752,
+              "discount": 251,
+              "bank-details": 1
+            },
+            "measures": 1257,
+            "link-edges": 0,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 298.24,
+            "extract_ms": 53.66,
+            "pre_ms": 18.92,
+            "pre_excl_reorder_ms": 15.63,
+            "reorder_ms": 3.29,
+            "reorder_calls": 252,
+            "intertwine_ms": 124.43,
+            "post_ms": 16.78,
+            "draw_ms": 84.11
+          }
+        },
+        "true": {
+          "clean_ms": 421.25,
+          "samples": [
+            421.02,
+            445.35,
+            421.25
+          ],
+          "stats": {
+            "nodes": 1257,
+            "passes": 1,
+            "extra-local-rounds": 0,
+            "rounds-by-kind": {
+              "invoice": 1,
+              "payment-goal": 1,
+              "line-items": 1,
+              "bundle": 250,
+              "item": 752,
+              "discount": 251,
+              "bank-details": 1
+            },
+            "measures": 1257,
+            "link-edges": 0,
+            "reordered-containers": 0,
+            "schema-errors": []
+          },
+          "timings": {
+            "weave_ms": 372.8,
+            "extract_ms": 61.76,
+            "pre_ms": 24.75,
+            "pre_excl_reorder_ms": 21.12,
+            "reorder_ms": 3.63,
+            "reorder_calls": 252,
+            "intertwine_ms": 167.15,
+            "post_ms": 15.11,
+            "draw_ms": 95.77
+          }
+        }
+      }
+    }
+  ],
+  "engine_def_lines": {
+    "extract": 54,
+    "flatten": 89,
+    "pre": 266,
+    "reorder": 174,
+    "intertwine": 490,
+    "post": 679,
+    "draw": 743,
+    "weave": 821
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "s1_exam": {
+    "a2": {
+      "ok": true,
+      "lines": 92,
+      "value": {
+        "total": 50,
+        "aufgaben": [
+          {
+            "nr": 1,
+            "title": "Sortierverfahren",
+            "points": 20
+          },
+          {
+            "nr": 2,
+            "title": "Graphen",
+            "points": 30
+          }
+        ],
+        "teile": [
+          {
+            "label": "1a",
+            "points": 8,
+            "percent": 16.0,
+            "show-sol": false
+          },
+          {
+            "label": "1b",
+            "points": 12,
+            "percent": 24.0,
+            "show-sol": false
+          },
+          {
+            "label": "2a",
+            "points": 10,
+            "percent": 20.0,
+            "show-sol": true
+          },
+          {
+            "label": "2b",
+            "points": 20,
+            "percent": 40.0,
+            "show-sol": true
+          }
+        ]
+      }
+    },
+    "d2": {
+      "ok": true,
+      "lines": 106,
+      "value": {
+        "total": 50,
+        "aufgaben": [
+          {
+            "nr": 1,
+            "title": "Sortierverfahren",
+            "points": 20
+          },
+          {
+            "nr": 2,
+            "title": "Graphen",
+            "points": 30
+          }
+        ],
+        "teile": [
+          {
+            "label": "1a",
+            "points": 8,
+            "percent": 16.0,
+            "show-sol": false
+          },
+          {
+            "label": "1b",
+            "points": 12,
+            "percent": 24.0,
+            "show-sol": false
+          },
+          {
+            "label": "2a",
+            "points": 10,
+            "percent": 20.0,
+            "show-sol": true
+          },
+          {
+            "label": "2b",
+            "points": 20,
+            "percent": 40.0,
+            "show-sol": true
+          }
+        ]
+      }
+    }
+  },
+  "s2_project": {
+    "a2": {
+      "ok": true,
+      "lines": 91,
+      "value": {
+        "duration": 17,
+        "subprojects": [
+          {
+            "id": "TP-B",
+            "start": 8,
+            "end": 15
+          },
+          {
+            "id": "TP-A",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "id": "TP-C",
+            "start": 15,
+            "end": 17
+          }
+        ],
+        "tasks": [
+          {
+            "id": "b1",
+            "es": 8,
+            "ef": 12,
+            "slack": 0,
+            "critical": true
+          },
+          {
+            "id": "b2",
+            "es": 8,
+            "ef": 10,
+            "slack": 2,
+            "critical": false
+          },
+          {
+            "id": "b3",
+            "es": 12,
+            "ef": 15,
+            "slack": 0,
+            "critical": true
+          },
+          {
+            "id": "a1",
+            "es": 0,
+            "ef": 3,
+            "slack": 0,
+            "critical": true
+          },
+          {
+            "id": "a2",
+            "es": 3,
+            "ef": 8,
+            "slack": 0,
+            "critical": true
+          },
+          {
+            "id": "c1",
+            "es": 15,
+            "ef": 17,
+            "slack": 0,
+            "critical": true
+          }
+        ]
+      }
+    },
+    "d2": {
+      "ok": true,
+      "lines": 102,
+      "value": {
+        "duration": 17,
+        "subprojects": [
+          {
+            "id": "TP-B",
+            "start": 8,
+            "end": 15
+          },
+          {
+            "id": "TP-A",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "id": "TP-C",
+            "start": 15,
+            "end": 17
+          }
+        ],
+        "tasks": [
+          {
+            "id": "b1",
+            "es": 8,
+            "ef": 12,
+            "slack": 0,
+            "critical": true
+          },
+          {
+            "id": "b2",
+            "es": 8,
+            "ef": 10,
+            "slack": 2,
+            "critical": false
+          },
+          {
+            "id": "b3",
+            "es": 12,
+            "ef": 15,
+            "slack": 0,
+            "critical": true
+          },
+          {
+            "id": "a1",
+            "es": 0,
+            "ef": 3,
+            "slack": 0,
+            "critical": true
+          },
+          {
+            "id": "a2",
+            "es": 3,
+            "ef": 8,
+            "slack": 0,
+            "critical": true
+          },
+          {
+            "id": "c1",
+            "es": 15,
+            "ef": 17,
+            "slack": 0,
+            "critical": true
+          }
+        ]
+      }
+    }
+  },
+  "s3_mix": {
+    "a2": {
+      "ok": true,
+      "lines": 134,
+      "value": {
+        "acros": [
+          {
+            "key": "API",
+            "first": true
+          },
+          {
+            "key": "SSO",
+            "first": true
+          },
+          {
+            "key": "API",
+            "first": false
+          },
+          {
+            "key": "SSO",
+            "first": false
+          }
+        ],
+        "used-acros": [
+          "API",
+          "SSO"
+        ],
+        "pkg-ends": {
+          "spec": 2,
+          "auth": 6
+        },
+        "invoice-gross": 5926.0,
+        "payment-goal-gross": 5926.0,
+        "cross-nest": {
+          "a2": 11,
+          "b1": 21
+        }
+      }
+    },
+    "d2": {
+      "ok": true,
+      "lines": 135,
+      "value": {
+        "acros": [
+          {
+            "key": "API",
+            "first": true
+          },
+          {
+            "key": "SSO",
+            "first": true
+          },
+          {
+            "key": "API",
+            "first": false
+          },
+          {
+            "key": "SSO",
+            "first": false
+          }
+        ],
+        "used-acros": [
+          "API",
+          "SSO"
+        ],
+        "pkg-ends": {
+          "spec": 2,
+          "auth": 6
+        },
+        "invoice-gross": 5926.0,
+        "payment-goal-gross": 5926.0,
+        "cross-nest": {
+          "a2": 11,
+          "b1": 21
+        }
+      }
+    }
+  },
+  "s4_ledger_budget": {
+    "a2": {
+      "ok": true,
+      "lines": 116,
+      "value": {
+        "ledger": {
+          "months": [
+            {
+              "name": "Januar",
+              "start": 1000,
+              "end": 700
+            },
+            {
+              "name": "Februar",
+              "start": 700,
+              "end": 1000
+            }
+          ],
+          "balances": [
+            1500,
+            700,
+            550,
+            1000
+          ],
+          "end": 1000,
+          "min": 550
+        },
+        "budget": {
+          "scale": 0.64,
+          "allocs": [
+            {
+              "name": "Hero",
+              "alloc": 128.0
+            },
+            {
+              "name": "Metrics",
+              "alloc": 115.0
+            },
+            {
+              "name": "Footer",
+              "alloc": 58.0
+            }
+          ]
+        }
+      }
+    },
+    "d2": {
+      "ok": true,
+      "lines": 110,
+      "value": {
+        "ledger": {
+          "months": [
+            {
+              "name": "Januar",
+              "start": 1000,
+              "end": 700
+            },
+            {
+              "name": "Februar",
+              "start": 700,
+              "end": 1000
+            }
+          ],
+          "balances": [
+            1500,
+            700,
+            550,
+            1000
+          ],
+          "end": 1000,
+          "min": 550
+        },
+        "budget": {
+          "scale": 0.64,
+          "allocs": [
+            {
+              "name": "Hero",
+              "alloc": 128.0
+            },
+            {
+              "name": "Metrics",
+              "alloc": 115.0
+            },
+            {
+              "name": "Footer",
+              "alloc": 58.0
+            }
+          ]
+        }
+      }
+    }
+  }
+}
